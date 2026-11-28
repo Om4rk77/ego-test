@@ -106,9 +106,9 @@ export const POSICOES = [
   txt:"Você aguenta a pressão sozinho(a). Fica frio no momento decisivo e confia no reflexo pra salvar o time."},
 ];
 export const GENIO = {
- genio:{nome:"Gênio",ex:["b05_seishiro-nagi","b09_ryusei-shidou","b02_meguru-bachira","n1_sae-itoshi"],
+ genio:{nome:"Gênio",ex:["b07_shoei-barou","b08_rin-itoshi","b09_ryusei-shidou","b02_meguru-bachira"],
   txt:"Você resolve no instinto e faz parecer fácil. O perigo é parar de evoluir no dia em que só o talento não bastar."},
- aprendiz:{nome:"Aprendiz talentoso",ex:["b01_yoichi-isagi","b04_rensuke-kunigami","b06_reo-mikage","b03_hyoma-chigiri"],
+ aprendiz:{nome:"Aprendiz talentoso",ex:["b01_yoichi-isagi","b06_reo-mikage","b13_yo-hiori","n2_michael-kaiser"],
   txt:"Você cresce errando, estudando e corrigindo. Cada derrota vira uma peça nova. O perigo é se comparar demais com quem parece ter nascido pronto."},
 };
 

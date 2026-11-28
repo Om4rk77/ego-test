@@ -473,7 +473,7 @@ function pitchSVG(p1, p2) {
 function fieldBlock(res) {
   if (!res.pos || !res.gen) return "";
   const [a, b] = res.pos, P1 = POSICOES.find(p => p.id === a.id), P2 = POSICOES.find(p => p.id === b.id), G = GENIO[res.gen.tipo];
-  const av = ids => `<div class="exs">${ids.map(id => `<button data-id="${id}" aria-label="${esc(BY_ID[id].nome)}"><img src="${A(id)}" alt="" width="44" height="44" loading="lazy"></button>`).join("")}</div>`;
+  const av = (ids, hl) => `<div class="exs">${ids.map(id => `<button class="${id === hl ? "hl" : ""}" data-id="${id}" aria-label="${esc(BY_ID[id].nome)}"><img src="${A(id)}" alt="" width="44" height="44" loading="lazy"></button>`).join("")}</div>`;
   const gp = res.gen.pct;
   return `<section class="fieldx">
    <div class="card glass fpos"><div>${pitchSVG(P1, P2)}</div><div>
@@ -484,8 +484,10 @@ function fieldBlock(res) {
    <div class="card glass fgen"><span class="chip gold">Gênio ou aprendiz?</span><h3 class="disp pnm">${G.nome}</h3>
     <div class="gmeter" role="img" aria-label="${gp}% gênio, ${100 - gp}% aprendiz talentoso"><span>Aprendiz talentoso</span><div class="gtr"><i style="left:${gp}%"></i></div><span>Gênio</span></div>
     <p style="margin:12px 0 10px">${esc(G.txt)}</p>
-    <p class="muted" style="margin:0 0 4px;font-size:14px">${gp >= 50 ? `${gp}% gênio, ${100 - gp}% aprendiz` : `${100 - gp}% aprendiz, ${gp}% gênio`}. Isso sai do quanto você confia no instinto e do quanto você corre atrás de evoluir.</p>
-    <span class="muted" style="font-size:13px">Exemplos</span>${av(G.ex)}</div>
+    <p class="muted" style="margin:0 0 4px;font-size:14px">${gp >= 50 ? `${gp}% gênio, ${100 - gp}% aprendiz` : `${100 - gp}% aprendiz, ${gp}% gênio`}. A conta compara seu perfil com os quatro gênios e os quatro aprendizes abaixo.</p>
+    ${res.gen.perto ? `<p style="margin:0 0 8px;font-size:15px">Entre os ${res.gen.tipo === "genio" ? "gênios" : "aprendizes"}, quem mais parece com você é <b>${esc(BY_ID[res.gen.perto].nome)}</b>.</p>` : ""}
+    <span class="muted" style="font-size:13px">Gênios</span>${av(GENIO.genio.ex, res.gen.perto)}
+    <span class="muted" style="font-size:13px;margin-top:8px">Aprendizes talentosos</span>${av(GENIO.aprendiz.ex, res.gen.perto)}</div>
   </section>`;
 }
 
