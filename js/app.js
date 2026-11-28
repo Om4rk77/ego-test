@@ -1,4 +1,5 @@
 // EGO TEST — telas, resultado, galeria e compartilhamento
+import { VITRINE, vitrineResult, listSaved, saveTest, removeSaved } from "./salvos.js";
 import { CHARACTERS, BY_ID, DIM, DIMS, PDIMS, CDIMS, MESTRE, MODES, FRASES_INTERVALO, TEACH, POOLS, POSICOES, GENIO } from "./data.js";
 import { buildResult, precision, similarity, mu } from "./score.js";
 import { Session } from "./engine.js";
@@ -97,6 +98,7 @@ function home() {
     ${M.slice(0, 5).map((id, i) => `<div class="piece" style="left:${pos[i][0]}%;top:${pos[i][1]}%;--r:${pos[i][2]}deg;transform:rotate(${pos[i][2]}deg)"><div class="pz"><img src="${A(id)}" alt="" width="256" height="256"></div></div>`).join("")}
    </div>
   </section>
+  ${savedBlock()}
   <section class="how">
    <div class="glass"><b>Mestres</b><span class="muted">O Mestre que mais te faria evoluir e o Mestre que pensa mais parecido com você.</span></div>
    <div class="glass"><b>New Gen</b><span class="muted">O jogador do New Gen World XI com o seu jeito e o que jogaria melhor do seu lado.</span></div>
@@ -113,6 +115,7 @@ function home() {
   app.querySelector("#last") && (app.querySelector("#last").onclick = () => showResult(last.res, last.meta));
   app.querySelector("#resume") && (app.querySelector("#resume").onclick = async () => { await bankP; S.ses = Session.restore(BANK, saved); startTest(); });
   app.querySelectorAll(".strip [data-id]").forEach(b => b.onclick = () => detail(b.dataset.id));
+  bindSaved();
   scrollTo(0, 0);
 }
 
@@ -410,14 +413,15 @@ function decode(h) {
   return { u, meta };
 }
 
-function showResult(res, meta, shared = false) {
+function showResult(res, meta, shared = false, opts = {}) {
   S.inTest = false; S.res = res; S.meta = meta; S.shared = shared; S.filt = { mestre: "P", newgen: "P", bluelock: "P" };
-  setHash(encode(res, meta));
+  setHash(res.vitrine || encode(res, meta));
+  const dono = opts.nome || (res.vitrine ? VITRINE.nome : "");
   const u = res.u, dom = BY_ID[res.arq[0].id], abs = BY_ID[res.arq[res.arq.length - 1].id], mode = MODES.find(m => m.n === meta.mode);
   app.innerHTML = `<div class="res view">
-   <div class="lt" id="lt"><div class="wrap"><h1>Seu Ego</h1><div style="display:flex;gap:8px"><button class="ib" id="gal" aria-label="Ver todos os personagens">${ICON.grid}</button><button class="ib" id="shr" aria-label="Compartilhar">${ICON.share}</button></div></div></div>
+   <div class="lt" id="lt"><div class="wrap"><h1>${dono ? "Ego de " + esc(dono) : "Seu Ego"}</h1><div style="display:flex;gap:8px"><button class="ib" id="gal" aria-label="Ver todos os personagens">${ICON.grid}</button><button class="ib" id="shr" aria-label="Compartilhar">${ICON.share}</button></div></div></div>
    <div class="wrap">
-    ${shared ? `<div class="shared glass"><span>Você está vendo o resultado de outra pessoa.</span><button class="btn pri" id="mine">Fazer o meu teste</button></div>` : ""}
+    ${shared || dono ? `<div class="shared glass"><span>${dono ? `Este é o teste de <b>${esc(dono)}</b>.` : "Você está vendo o resultado de outra pessoa."}</span><button class="btn pri" id="mine">Fazer o meu teste</button></div>` : ""}
     <section class="rhero glass"><div class="bigpz" id="bp"><div class="pz"><img src="${A(dom.id)}" alt="${esc(dom.nome)}" width="256" height="256"></div></div>
      <div><span class="chip">Seu arquétipo dominante</span><h2 class="arq">${esc(MESTRE[dom.id].arq)}</h2><p>${esc(MESTRE[dom.id].frase)} Você é mais parecido(a) com o jeito de ${esc(dom.nome)}.</p>
       <div class="badges"><span class="chip gold">Precisão do resultado: ${meta.prec}%</span><span class="chip">${esc(mode ? mode.nome : "")} · ${meta.mode} situações</span></div>
@@ -428,7 +432,7 @@ function showResult(res, meta, shared = false) {
     <div class="panes" id="panes"></div>
     <h2 class="sec-t">Seu perfil</h2>
     <section class="profile glass"><div>${radar(u)}</div><div class="bars">${bars(u)}</div></section>
-    <div class="actions"><button class="btn pri" id="shr2">${ICON.share.replace("<svg", '<svg width="20" height="20"')} Compartilhar</button><button class="btn sec" id="again">Refazer teste</button><button class="btn sec" id="gal2">Ver todos os personagens</button></div>
+    <div class="actions"><button class="btn pri" id="shr2">${ICON.share.replace("<svg", '<svg width="20" height="20"')} Compartilhar</button>${res.vitrine || opts.saved ? "" : `<button class="btn sec" id="save">Salvar teste</button>`}<button class="btn sec" id="again">Refazer teste</button><button class="btn sec" id="gal2">Ver todos os personagens</button></div>
    </div><footer class="foot">Projeto de fã, sem fins lucrativos. Blue Lock © Muneyuki Kaneshiro, Yusuke Nomura / Kodansha.</footer></div>`;
   scrollTo(0, 0);
   // correntes quebrando
@@ -460,6 +464,7 @@ function showResult(res, meta, shared = false) {
   app.querySelector("#shr").onclick = app.querySelector("#shr2").onclick = shareSheet;
   app.querySelector("#gal").onclick = app.querySelector("#gal2").onclick = gallery;
   app.querySelector("#again").onclick = () => { setHash(""); modeSheet(); };
+  app.querySelector("#save") && (app.querySelector("#save").onclick = () => saveSheet(res, meta));
   app.querySelector("#mine") && (app.querySelector("#mine").onclick = () => { home(); modeSheet(); });
 }
 
@@ -472,7 +477,9 @@ function pitchSVG(p1, p2) {
 }
 function fieldBlock(res) {
   if (!res.pos || !res.gen) return "";
-  const [a, b] = res.pos, P1 = POSICOES.find(p => p.id === a.id), P2 = POSICOES.find(p => p.id === b.id), G = GENIO[res.gen.tipo];
+  const [a, b] = res.pos, G = GENIO[res.gen.tipo];
+  const withSide = (r) => { const p = POSICOES.find(x => x.id === r.id); return r.lado ? { ...p, nome: p.nome + " " + r.lado, num: p.id === "lateral" ? (r.lado === "direito" ? 2 : 6) : p.num, x: r.lado === "direito" ? 100 - Math.min(p.x, 100 - p.x) : Math.min(p.x, 100 - p.x) } : p; };
+  const P1 = withSide(a), P2 = withSide(b);
   const av = (ids, hl) => `<div class="exs">${ids.map(id => `<button class="${id === hl ? "hl" : ""}" data-id="${id}" aria-label="${esc(BY_ID[id].nome)}"><img src="${A(id)}" alt="" width="44" height="44" loading="lazy"></button>`).join("")}</div>`;
   const gp = res.gen.pct;
   return `<section class="fieldx">
@@ -540,21 +547,55 @@ async function shareSheet() {
     g.textAlign = "right"; g.fillStyle = "#FFC83D"; g.font = F(900, 64); g.fillText(fmt(r.s) + "%", 960, y + 120);
     y += 230;
   }
-  const P0 = POSICOES.find(p => p.id === res.pos[0].id), G0 = GENIO[res.gen.tipo];
-  g.textAlign = "center"; g.fillStyle = "#3FD0FF"; g.font = F(800, 56); g.fillText(`${P0.nome.toUpperCase()} · ${G0.nome.toUpperCase()}`, 540, 1720);
+  const P0 = posName(res.pos[0]), G0 = GENIO[res.gen.tipo];
+  g.textAlign = "center"; g.fillStyle = "#3FD0FF"; g.font = F(800, 56); g.fillText(`${P0.toUpperCase()} · ${G0.nome.toUpperCase()}`, 540, 1720);
   g.fillStyle = "rgba(235,240,255,.6)"; g.font = "600 32px -apple-system, Segoe UI, Roboto, sans-serif";
   g.fillText(`${meta.mode} perguntas · precisão ${meta.prec}%`, 540, 1800); g.fillText("Faça o seu: EGO TEST", 540, 1856);
   const url = cv.toDataURL("image/png");
-  const txt = `Meu EGO TEST: ${MESTRE[res.arq[0].id].arq}. Mestre ideal: ${BY_ID[res.ideal[0].id].nome}. New Gen: ${BY_ID[res.newgen.P[0].id].nome}. Blue Lock: ${BY_ID[res.bluelock.P[0].id].nome}. Posição: ${POSICOES.find(p => p.id === res.pos[0].id).nome}. Tipo: ${GENIO[res.gen.tipo].nome}.`;
+  const txt = `${res.vitrine ? "EGO TEST do " + VITRINE.nome : "Meu EGO TEST"}: ${MESTRE[res.arq[0].id].arq}. Mestre ideal: ${BY_ID[res.ideal[0].id].nome}. New Gen: ${BY_ID[res.newgen.P[0].id].nome}. Blue Lock: ${BY_ID[res.bluelock.P[0].id].nome}. Posição: ${posName(res.pos[0])}. Tipo: ${GENIO[res.gen.tipo].nome}.`;
   el.innerHTML = `<div class="grab"></div><h3>Compartilhar</h3><img class="share-img" src="${url}" alt="Card do seu resultado">
    <p class="muted" style="text-align:center;margin:0 0 14px">No celular, toque e segure a imagem para salvar. No computador, clique com o botão direito.</p>
    <button class="btn pri wide" id="cp">Copiar resultado em texto</button>`;
   el.querySelector("#cp").onclick = async () => { try { await navigator.clipboard.writeText(txt); toast("Copiado!"); } catch (e) { toast("Não deu para copiar aqui."); } };
 }
 
+// ---------- salvar ----------
+const posName = r => POSICOES.find(p => p.id === r.id).nome + (r.lado ? " " + r.lado : "");
+function saveSheet(res, meta) {
+  const { el, close } = sheet(`<h3>Salvar teste</h3><p class="muted" style="margin:0 0 12px">O teste fica guardado neste aparelho e aparece na tela inicial, em "Testes salvos".</p>
+   <input id="nm" class="field" maxlength="24" placeholder="Nome (ex.: meu teste, Pedro)" aria-label="Nome do teste">
+   <div class="sheet-nav"><button class="btn sec" id="cx">Cancelar</button><button class="btn pri" id="ok">Salvar</button></div>`);
+  const nm = el.querySelector("#nm"); setTimeout(() => nm.focus(), 300);
+  const go = () => { const n = nm.value.trim() || "Meu teste"; const ok = saveTest(n, res, meta); close(); toast(ok ? "Teste salvo. Ele aparece na tela inicial." : "Não deu pra salvar neste navegador."); };
+  el.querySelector("#ok").onclick = go; nm.onkeydown = e => { if (e.key === "Enter") go(); };
+  el.querySelector("#cx").onclick = close;
+}
+function openVitrine() { showResult(vitrineResult(), VITRINE.meta, true); }
+function savedBlock() {
+  const l = listSaved(), v = vitrineResult();
+  const card = (id, nome, res, extra, pin) => `<div class="svd glass"><button class="svo" data-open="${id}"><img src="${A(res.arq[0].id)}" alt="" width="56" height="56">
+    <span><b>${esc(nome)}</b>${pin ? ` <span class="chip gold">Fixado</span>` : ""}<span class="muted">${esc(MESTRE[res.arq[0].id].arq)} · ${esc(posName(res.pos[0]))} · ${esc(GENIO[res.gen.tipo].nome)}</span>${extra}</span></button>
+    ${pin ? "" : `<button class="ib svx" data-del="${id}" aria-label="Apagar ${esc(nome)}">×</button>`}</div>`;
+  return `<section class="saved"><div class="rowh"><h2>Testes salvos</h2><span class="muted">${l.length + 1}</span></div><div class="svl">
+   ${card("m4rk", "Teste do " + VITRINE.nome, v, `<span class="muted" style="font-size:12px">Blue Lock completo · 250 perguntas</span>`, true)}
+   ${l.map(s => card(s.id, s.nome, s.res, `<span class="muted" style="font-size:12px">${new Date(s.t).toLocaleDateString("pt-BR")} · ${s.meta.mode} perguntas</span>`, false)).join("")}</div></section>`;
+}
+function bindSaved() {
+  app.querySelectorAll("[data-open]").forEach(b => b.onclick = () => {
+    const id = b.dataset.open; if (id === "m4rk") return openVitrine();
+    const s = listSaved().find(x => x.id === id); s && showResult(s.res, s.meta, false, { nome: s.nome, saved: true });
+  });
+  app.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
+    const s = listSaved().find(x => x.id === b.dataset.del); if (!s) return;
+    const { el, close } = sheet(`<h3>Apagar "${esc(s.nome)}"?</h3><p class="muted">Esse teste salvo some deste aparelho e não dá pra recuperar.</p><div class="sheet-nav"><button class="btn sec" id="n">Cancelar</button><button class="btn pri" id="y">Apagar</button></div>`);
+    el.querySelector("#n").onclick = close; el.querySelector("#y").onclick = () => { removeSaved(s.id); close(); home(); };
+  });
+}
+
 // ---------- início ----------
 (function boot() {
   const h = location.hash.slice(1);
+  if (h === VITRINE.id) return openVitrine();
   const d = h ? decode(h) : null;
   if (d) {
     const res = buildResult(d.u, Object.fromEntries(DIMS.map(k => [k, .8])), d.meta);
@@ -562,4 +603,4 @@ async function shareSheet() {
     showResult(res, d.meta, !mine);
   } else home();
 })();
-addEventListener("hashchange", () => { const d = decode(location.hash.slice(1)); if (d && (!S.res || encode(S.res, S.meta) !== location.hash.slice(1))) showResult(buildResult(d.u, {}, d.meta), d.meta, true); });
+addEventListener("hashchange", () => { if (location.hash.slice(1) === VITRINE.id) { if (!S.res || S.res.vitrine !== VITRINE.id) openVitrine(); return; } const d = decode(location.hash.slice(1)); if (d && (!S.res || encode(S.res, S.meta) !== location.hash.slice(1))) showResult(buildResult(d.u, {}, d.meta), d.meta, true); });

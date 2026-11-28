@@ -67,6 +67,8 @@ export const POOLS = {
  newgen: CHARACTERS.filter(c=>c.cat==="newgen").map(c=>c.id),
  bluelock: CHARACTERS.filter(c=>c.cat==="bluelock" && !HIDDEN.includes(c.id)).map(c=>c.id),
 };
+// no sorteio do Blue Lock também entram os New Gen (a lista do início continua só com o elenco)
+export const POOL_IDS = { mestre: POOLS.mestre, newgen: POOLS.newgen, bluelock: [...POOLS.bluelock, ...POOLS.newgen] };
 export const BY_ID = Object.fromEntries(CHARACTERS.map(c=>[c.id,c]));
 
 export const MODES = [
