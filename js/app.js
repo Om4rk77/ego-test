@@ -1,5 +1,5 @@
 // EGO TEST — telas, resultado, galeria e compartilhamento
-import { CHARACTERS, BY_ID, DIM, DIMS, PDIMS, CDIMS, MESTRE, MODES, FRASES_INTERVALO, TEACH, POOLS } from "./data.js";
+import { CHARACTERS, BY_ID, DIM, DIMS, PDIMS, CDIMS, MESTRE, MODES, FRASES_INTERVALO, TEACH, POOLS, POSICOES, GENIO } from "./data.js";
 import { buildResult, precision, similarity, mu } from "./score.js";
 import { Session } from "./engine.js";
 import { renderQuestion, LABEL, esc, buzz } from "./ui-q.js";
@@ -76,49 +76,35 @@ let wallY = 0;
 const nudgeWall = (dy) => { wallY = dy; wall.style.transform = `translateY(${wallY}px)`; };
 addEventListener("scroll", () => { if (!S.inTest) nudgeWall(-Math.min(30, scrollY * .05)); }, { passive: true });
 
-// correntes de verdade: elos alternados ao longo de curvas
-function chainSVG() {
-  const curve = (p0, p1, p2) => { const out = []; let len = 0, prev = p0; const pts = [];
-    for (let i = 0; i <= 400; i++) { const t = i / 400, x = (1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0], y = (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]; len += Math.hypot(x - prev[0], y - prev[1]); pts.push([x, y, len]); prev = [x, y]; }
-    for (let d = 0, k = 0; d < len; d += 15, k++) { const i = pts.findIndex(p => p[2] >= d), a = pts[Math.max(0, i - 1)], b2 = pts[Math.min(pts.length - 1, i + 1)]; out.push([pts[i][0], pts[i][1], Math.atan2(b2[1] - a[1], b2[0] - a[0]) * 180 / Math.PI, k]); }
-    return out; };
-  const links = [...curve([-30, 110], [260, 230], [620, 40]), ...curve([-30, 520], [300, 380], [620, 560])];
-  return `<svg class="chains" viewBox="0 0 600 600" aria-hidden="true">${links.map(([x, y, a, k]) => {
-    const thin = k % 2 === 1, w = 22, h = thin ? 5 : 12, del = (k * .035).toFixed(2);
-    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})"><rect class="lk" x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${h / 2}" style="animation-delay:${del}s"/><rect class="lk2" x="${-w / 2 + 1}" y="${-h / 2 - 1}" width="${w - 2}" height="${h}" rx="${h / 2}" style="animation-delay:${del}s"/></g>`;
-  }).join("")}</svg>`;
-}
-
 // ---------- INÍCIO ----------
 function home() {
   S.inTest = false; setHash("");
   const saved = Session.loadSaved();
   const last = (() => { try { return JSON.parse(localStorage.getItem(LAST_KEY)); } catch (e) { return null; } })();
-  const M = POOLS.mestre;
+  const M = ["b01_yoichi-isagi", "b05_seishiro-nagi", "b02_meguru-bachira", "b08_rin-itoshi", "b09_ryusei-shidou"];
   const pos = [[2, 6, -6], [52, 0, 5], [30, 34, -3], [0, 60, 4], [58, 50, -5]];
   app.innerHTML = `<div class="view">
   <div class="wrap"><section class="hero">
    <div>
     <span class="chip">Teste de personalidade · tema Blue Lock</span>
     <h1 class="brand" style="margin-top:18px">EGO<span>TEST</span></h1>
-    <p class="tagline">300 talentos entraram. Só um ego sai. Qual é o seu?</p>
-    <p class="lead">Situações do dia a dia, mini-jogos e escolhas difíceis revelam quem você é e como você joga para vencer. No fim: seu Mestre ideal, seu New Gen e seu personagem de Blue Lock.</p>
+    <p class="tagline">300 atacantes entraram no Blue Lock. Qual deles tem o seu ego?</p>
+    <p class="lead">Você responde situações do dia a dia, algumas decisões rápidas de jogo e umas frases sobre você. No fim aparecem o Mestre que mais combina pra te treinar, seu New Gen, seu personagem do Blue Lock, sua posição em campo e se você é mais gênio ou aprendiz.</p>
     <div class="cta-row"><button class="btn pri" id="start">Começar o teste</button>${last ? `<button class="btn sec" id="last">Ver meu último resultado</button>` : ""}</div>
     ${saved ? `<button class="resume glass" id="resume"><span class="dot">▶</span><span><b>Continuar de onde parou</b><span class="muted">${MODES.find(m => m.n === saved.mode)?.nome || saved.mode} · ${saved.history.length} de ${saved.mode} respondidas</span></span></button>` : ""}
    </div>
    <div class="stage" aria-hidden="true">
     ${M.slice(0, 5).map((id, i) => `<div class="piece" style="left:${pos[i][0]}%;top:${pos[i][1]}%;--r:${pos[i][2]}deg;transform:rotate(${pos[i][2]}deg)"><div class="pz"><img src="${A(id)}" alt="" width="256" height="256"></div></div>`).join("")}
-    ${chainSVG()}
    </div>
   </section>
   <section class="how">
-   <div class="glass"><b>Mestres</b><span class="muted">Quem é o seu Mestre ideal para te treinar, e com qual dos 7 você mais se parece.</span></div>
-   <div class="glass"><b>New Gen</b><span class="muted">Qual dos New Gen World XI tem o seu jeito, e com qual você jogaria melhor.</span></div>
-   <div class="glass"><b>Blue Lock</b><span class="muted">Seu personagem no elenco inteiro, com filtro de personalidade e de pensamento competitivo.</span></div>
+   <div class="glass"><b>Mestres</b><span class="muted">O Mestre que mais te faria evoluir e o Mestre que pensa mais parecido com você.</span></div>
+   <div class="glass"><b>New Gen</b><span class="muted">O jogador do New Gen World XI com o seu jeito e o que jogaria melhor do seu lado.</span></div>
+   <div class="glass"><b>Blue Lock</b><span class="muted">Seu parecido no elenco do Blue Lock, separado por personalidade e por jeito de competir.</span></div>
   </section>
   <section class="rows">
    ${[["Mestres", "mestre"], ["New Gen World XI", "newgen"], ["Blue Lock", "bl"]].map(([t, k]) => {
-    const ids = k === "bl" ? CHARACTERS.filter(c => c.cat === "bluelock").map(c => c.id) : POOLS[k];
+    const ids = k === "bl" ? POOLS.bluelock : POOLS[k];
     return `<div class="rowh"><h2>${t}</h2><span class="muted">${ids.length} perfis</span></div><div class="strip">${ids.map(id => `<button data-id="${id}"><img src="${A(id)}" alt="" loading="lazy" decoding="async" width="96" height="96">${esc(BY_ID[id].nome)}</button>`).join("")}</div>`;
   }).join("")}
   </section></div>
@@ -187,26 +173,30 @@ function updateBar() {
   const p = s.points;
   if (pts && +pts.textContent !== p) { pts.textContent = p; const box = app.querySelector("#pts"); box.classList.remove("pop"); void box.offsetWidth; box.classList.add("pop"); }
 }
-function showQ(forced) {
+function showQ(forced, prev) {
   const s = S.ses, q = forced || s.next();
   if (!q) return finish();
   const qc = app.querySelector("#qc");
   const first = s.history.length === 0;
   const title = q.tipo === "escolha" ? "Qual frase é mais você?" : q.texto;
-  qc.className = "qcard glass in" + (S.glow ? " streak" : ""); S.glow = false;
+  qc.className = "qcard glass " + (prev !== undefined ? "qslide-back" : "in") + (S.glow ? " streak" : ""); S.glow = false;
   qc.innerHTML = `<div class="qhead"><span class="chip">${LABEL[q.tipo]}</span><button class="help ${first ? "pulse" : ""}" id="help" aria-label="Explicação desta pergunta">?</button></div>
-   ${q.tipo === "swipe" ? `<h2 class="qtext sr">${esc(q.texto)}</h2>` : `<h2 class="qtext">${esc(title)}</h2>`}<div id="qb"></div>`;
+   ${q.tipo === "swipe" ? `<h2 class="qtext sr">${esc(q.texto)}</h2>` : `<h2 class="qtext">${esc(title)}</h2>`}${prev ? `<p class="prevnote">Sua resposta anterior está marcada. Pode manter ou trocar.</p>` : ""}<div id="qb"></div>`;
   requestAnimationFrame(() => requestAnimationFrame(() => qc.classList.remove("in")));
   T = { q, t0: performance.now(), paused: 0, tok: ++TOK };
-  T.h = renderQuestion(q, qc.querySelector("#qb"), (raw, pts) => onAnswer(q, raw, pts), ctx) || {};
+  T.h = renderQuestion(q, qc.querySelector("#qb"), (raw, pts) => onAnswer(q, raw, pts), { ...ctx, prev: prev || null }) || {};
   qc.querySelector("#help").onclick = () => helpSheet(q);
 }
+function freezeLance() {
+  if (!T.q || T.q.tipo !== "lance" || !T.h || !T.h.stop) return null;
+  T.h.stop(); const q = T.q; return () => { if (S.inTest && app.querySelector("#qc") && T.q === q) showQ(q); };
+}
 function helpSheet(q) {
-  const t = performance.now();
+  const t = performance.now(), replay = freezeLance();
   const sh = sheet(`<h3>Explicando</h3><p style="font-size:18px;line-height:1.5;margin:6px 0 14px">${esc(q.explica)}</p>
-   ${q.tipo === "jogo" ? `<p class="chip gold" style="margin:0 0 14px">É um mini-jogo: jogue do jeito que você agiria de verdade.</p>` : ""}
+   ${q.tipo === "jogo" || q.tipo === "lance" ? `<p class="chip gold" style="margin:0 0 14px">Aqui o tempo conta. Quando você fechar esta explicação, o lance recomeça do zero.</p>` : ""}
    <p class="muted" style="margin:0 0 18px">Não existe resposta certa. Responda como você age de verdade, não como gostaria de agir.</p>
-   <button class="btn pri wide" data-x>Entendi</button>`, { onClose: () => { T.paused += performance.now() - t; } });
+   <button class="btn pri wide" data-x>Entendi</button>`, { onClose: () => { T.paused += performance.now() - t; replay && replay(); } });
   sh.el.querySelector("[data-x]").onclick = sh.close;
 }
 function onAnswer(q, raw, pts = 10) {
@@ -227,7 +217,8 @@ function onAnswer(q, raw, pts = 10) {
       if (T.tok !== tok) return;
       const n = s.history.length;
       if (s.done) return finish();
-      if (n % 25 === 0) return interval(n / 25);
+      s.iv = s.iv || [];
+      if (n % 25 === 0 && !s.iv.includes(n)) { s.iv.push(n); s.save(); return interval(n / 25); }
       showQ();
     }, 260);
   }, delay);
@@ -235,19 +226,22 @@ function onAnswer(q, raw, pts = 10) {
 function back() {
   const s = S.ses;
   if (!s.history.length) return confirmExit();
-  const q = s.undo(); S.streak = 0; updateBar(); sound("tap");
+  if (T.h && T.h.stop) T.h.stop();
+  T.tok = ++TOK; // cancela qualquer transição pendente
+  const { q, raw } = s.undo(); S.streak = 0; updateBar(); sound("tap");
   const qc = app.querySelector("#qc"); qc.classList.add("out");
-  setTimeout(() => showQ(q), 220);
+  const tok = T.tok;
+  setTimeout(() => { if (T.tok === tok) showQ(q, q.tipo === "jogo" ? null : raw); }, 220);
 }
 function confirmExit() {
   const { el, close } = sheet(`<h3>Voltar ao início?</h3><p class="muted">Você ainda não respondeu nada.</p><div class="sheet-nav"><button class="btn sec" id="n">Ficar</button><button class="btn pri" id="y">Ir pro início</button></div>`);
   el.querySelector("#n").onclick = close; el.querySelector("#y").onclick = () => { close(); Session.clearSave(); home(); };
 }
 function pauseSheet() {
-  const s = S.ses, t = performance.now();
+  const s = S.ses, t = performance.now(), replay = freezeLance();
   const { el, close } = sheet(`<h3>Pausado</h3><p class="muted">Você respondeu ${s.history.length} de ${s.mode}. Seu progresso fica salvo neste aparelho e navegador.</p>
    <div style="display:grid;gap:10px;margin-top:14px"><button class="btn pri" id="c">Continuar agora</button><button class="btn sec" id="h">Sair e continuar depois</button>
-   <div class="toggle"><span><b>Sons</b></span><button class="sw" role="switch" aria-checked="${S.sound}" id="snd" aria-label="Sons"></button></div></div>`, { onClose: () => { T.paused += performance.now() - t; } });
+   <div class="toggle"><span><b>Sons</b></span><button class="sw" role="switch" aria-checked="${S.sound}" id="snd" aria-label="Sons"></button></div></div>`, { onClose: () => { T.paused += performance.now() - t; replay && replay(); } });
   el.querySelector("#c").onclick = close;
   el.querySelector("#h").onclick = () => { close(); home(); };
   const snd = el.querySelector("#snd"); snd.onclick = () => { S.sound = !S.sound; snd.setAttribute("aria-checked", S.sound); };
@@ -332,8 +326,7 @@ function charCard(id, pct, u, dims, extra = "") {
   const c = BY_ID[id], t = traits(c, u, dims);
   const byDiff = dims.slice().sort((a, b) => Math.abs(c.v[a] - u[a]) - Math.abs(c.v[b] - u[b]));
   const near = byDiff.slice(0, 2), far = byDiff[byDiff.length - 1];
-  const badge = c.cat === "mestre" && S.res && S.curTab === "bluelock" ? `<span class="chip gold mbadge">MESTRE</span>` : id === "b28_jinpachi-ego" ? `<span class="chip gold mbadge">Também é Mestre</span>` : "";
-  return `<div class="cc"><div class="art ${c.cat === "mestre" ? "paper" : ""}">${badge}<img src="${C(id)}" alt="${esc(c.nome)}" width="320" height="400" decoding="async"><div class="pct">${ring(pct)}</div></div>
+  return `<div class="cc"><div class="art ${c.cat === "mestre" ? "paper" : ""}"><img src="${C(id)}" alt="${esc(c.nome)}" width="320" height="400" decoding="async"><div class="pct">${ring(pct)}</div></div>
    <div><h4 class="cname">${esc(c.nome)}</h4><p class="ctag">${esc(c.tag)}</p>
    <dl class="facts"><div><dt>Personalidade</dt><dd>${esc(c.pers)}</dd></div><div><dt>No jogo</dt><dd>${esc(c.comp)}</dd></div>
     <div><dt>Lado brilhante</dt><dd>${esc(t.b)}</dd></div><div><dt>Armadilha</dt><dd>${esc(t.x)}</dd></div><div><dt>Seu desafio</dt><dd>${esc(challenge(c, u, dims))}</dd></div></dl>
@@ -357,7 +350,7 @@ function compatReason(u, c) {
   const roles = ["C1", "C3", "P1"].map(d => ({ d, s: 1 - Math.abs(u[d] + c.v[d] - 10) / 10 })).sort((a, b) => b.s - a.s)[0];
   const v = vals.d, r = roles.d;
   const a = `Vocês dois são ${pole((u[v] + c.v[v]) / 2, v, "c")} no que importa`;
-  const b = Math.abs(u[r] - c.v[r]) >= 2 ? `, e ele é ${pole(c.v[r], r, "c")} enquanto você é ${pole(u[r], r, "u")}: um completa o outro.` : `, e jogam no mesmo tom: ${pole(c.v[r], r, "c")}.`;
+  const b = Math.abs(u[r] - c.v[r]) >= 2 ? `, e ele é ${pole(c.v[r], r, "c")} enquanto você é ${pole(u[r], r, "u")}, e isso faz um cobrir o outro.` : `, e os dois jogam de um jeito ${pole(c.v[r], r, "c")}.`;
   return a + b;
 }
 function compatCard(list, u, title) {
@@ -372,8 +365,8 @@ function idealCard(res) {
   return `<section class="card glass goldc"><h3>Seu Mestre ideal<span class="chip gold">${fmt(top.s)}% de encaixe</span></h3>
    <div class="detail"><img src="${C(top.id)}" alt="${esc(m.nome)}" width="320" height="400" style="background:#f3f1ea;padding:6px">
    <div><h4 class="cname">${esc(m.nome)}</h4><p class="ctag">${esc(m.tag)}</p>
-   <p style="margin:0 0 10px"><b>Seu Mestre ideal é ${esc(m.nome)}.</b> Ele trabalha exatamente o que falta em você: ${esc(M.ensina.charAt(0).toLowerCase() + M.ensina.slice(1))}</p>
-   <p class="muted" style="margin:0 0 12px">Você já é ${pole(u[strong], strong, "u")}; ele te daria um lado mais ${pole(top.alvoV, top.alvo, "u")}.</p>
+   <p style="margin:0 0 10px"><b>Seu Mestre ideal é ${esc(m.nome)}.</b> Ele treina justamente o que você tem menos: ${esc(M.ensina.charAt(0).toLowerCase() + M.ensina.slice(1))}</p>
+   <p class="muted" style="margin:0 0 12px">Você já é ${pole(u[strong], strong, "u")}. Com ele, você ficaria mais ${pole(top.alvoV, top.alvo, "u")}.</p>
    </div></div>${runners(res.ideal, 1, 2)}</section>`;
 }
 function similarCard(res, pool, title) {
@@ -428,8 +421,9 @@ function showResult(res, meta, shared = false) {
     <section class="rhero glass"><div class="bigpz" id="bp"><div class="pz"><img src="${A(dom.id)}" alt="${esc(dom.nome)}" width="256" height="256"></div></div>
      <div><span class="chip">Seu arquétipo dominante</span><h2 class="arq">${esc(MESTRE[dom.id].arq)}</h2><p>${esc(MESTRE[dom.id].frase)} Você é mais parecido(a) com o jeito de ${esc(dom.nome)}.</p>
       <div class="badges"><span class="chip gold">Precisão do resultado: ${meta.prec}%</span><span class="chip">${esc(mode ? mode.nome : "")} · ${meta.mode} situações</span></div>
-      ${meta.bonito ? `<p class="muted" style="font-size:13px;margin:10px 0 0">Algumas respostas pareceram "bonitas demais"; demos mais peso aos mini-jogos e às escolhas difíceis.</p>` : ""}
-      <div class="absent"><img src="${A(abs.id)}" alt="" width="52" height="52"><div><b>Arquétipo ausente: ${esc(MESTRE[abs.id].arq)}</b><br>O ego que te dá mais desconforto, e talvez sua maior chance de crescer.</div></div></div></section>
+      ${meta.bonito ? `<p class="muted" style="font-size:13px;margin:10px 0 0">Algumas respostas pareceram "bonitas demais"; por isso as decisões rápidas e as escolhas difíceis pesaram mais.</p>` : ""}
+      <div class="absent"><img src="${A(abs.id)}" alt="" width="52" height="52"><div><b>Arquétipo ausente: ${esc(MESTRE[abs.id].arq)}</b><br>É o jeito de jogar mais distante do seu. Pegar um pouco dele pode te ajudar a evoluir.</div></div></div></section>
+    ${fieldBlock(res)}
     <nav class="tabs glass" role="tablist"><button role="tab" data-t="mestre">Mestres</button><button role="tab" data-t="newgen">New Gen</button><button role="tab" data-t="bluelock">Blue Lock</button></nav>
     <div class="panes" id="panes"></div>
     <h2 class="sec-t">Seu perfil</h2>
@@ -454,6 +448,7 @@ function showResult(res, meta, shared = false) {
     });
     panes.querySelectorAll(".runner").forEach(b => b.onclick = () => detail(b.dataset.id));
   };
+  app.querySelectorAll(".fieldx [data-id]").forEach(b => b.onclick = () => detail(b.dataset.id));
   tabs.forEach(b => b.onclick = () => setTab(b.dataset.t));
   setTab("mestre");
   app.querySelectorAll(".rp").forEach(g => {
@@ -468,9 +463,35 @@ function showResult(res, meta, shared = false) {
   app.querySelector("#mine") && (app.querySelector("#mine").onclick = () => { home(); modeSheet(); });
 }
 
+// ---------- POSIÇÃO E GÊNIO ----------
+function pitchSVG(p1, p2) {
+  const dot = (p, cls) => `<g class="${cls}"><circle cx="${p.x}" cy="${p.y * 1.4}" r="${cls === "d1" ? 7 : 5}"/>${cls === "d1" ? `<circle class="pulse" cx="${p.x}" cy="${p.y * 1.4}" r="7"/>` : ""}</g>`;
+  return `<svg class="pitch" viewBox="0 0 100 140" aria-hidden="true"><rect x="2" y="2" width="96" height="136" rx="4"/>
+   <line x1="2" y1="70" x2="98" y2="70"/><circle cx="50" cy="70" r="12"/><rect x="24" y="2" width="52" height="20"/><rect x="38" y="2" width="24" height="8"/>
+   <rect x="24" y="118" width="52" height="20"/><rect x="38" y="130" width="24" height="8"/>${POSICOES.map(p => `<circle class="dz" cx="${p.x}" cy="${p.y * 1.4}" r="2"/>`).join("")}${dot(p2, "d2")}${dot(p1, "d1")}</svg>`;
+}
+function fieldBlock(res) {
+  if (!res.pos || !res.gen) return "";
+  const [a, b] = res.pos, P1 = POSICOES.find(p => p.id === a.id), P2 = POSICOES.find(p => p.id === b.id), G = GENIO[res.gen.tipo];
+  const av = ids => `<div class="exs">${ids.map(id => `<button data-id="${id}" aria-label="${esc(BY_ID[id].nome)}"><img src="${A(id)}" alt="" width="44" height="44" loading="lazy"></button>`).join("")}</div>`;
+  const gp = res.gen.pct;
+  return `<section class="fieldx">
+   <div class="card glass fpos"><div>${pitchSVG(P1, P2)}</div><div>
+    <span class="chip">Sua posição em campo</span><h3 class="disp pnm">${P1.nome}<span class="pnum">${P1.num}</span></h3>
+    <p style="margin:0 0 10px">${esc(P1.txt)}</p>
+    <p class="muted" style="margin:0 0 10px;font-size:14px">Segunda opção: <b>${P2.nome}</b>. Encaixe de ${fmt(a.s)}% na primeira e ${fmt(b.s)}% na segunda.</p>
+    <span class="muted" style="font-size:13px">Quem joga assim no Blue Lock</span>${av(P1.ex)}</div></div>
+   <div class="card glass fgen"><span class="chip gold">Gênio ou aprendiz?</span><h3 class="disp pnm">${G.nome}</h3>
+    <div class="gmeter" role="img" aria-label="${gp}% gênio, ${100 - gp}% aprendiz talentoso"><span>Aprendiz talentoso</span><div class="gtr"><i style="left:${gp}%"></i></div><span>Gênio</span></div>
+    <p style="margin:12px 0 10px">${esc(G.txt)}</p>
+    <p class="muted" style="margin:0 0 4px;font-size:14px">${gp >= 50 ? `${gp}% gênio, ${100 - gp}% aprendiz` : `${100 - gp}% aprendiz, ${gp}% gênio`}. Isso sai do quanto você confia no instinto e do quanto você corre atrás de evoluir.</p>
+    <span class="muted" style="font-size:13px">Exemplos</span>${av(G.ex)}</div>
+  </section>`;
+}
+
 // ---------- GALERIA ----------
 function gallery() {
-  const secs = [["Mestres", CHARACTERS.filter(c => c.cat === "mestre")], ["New Gen World XI", CHARACTERS.filter(c => c.cat === "newgen")], ["Blue Lock", CHARACTERS.filter(c => c.cat === "bluelock")]];
+  const secs = [["Mestres", POOLS.mestre], ["New Gen World XI", POOLS.newgen], ["Blue Lock", POOLS.bluelock]].map(([t, ids]) => [t, ids.map(id => BY_ID[id])]);
   const { el, close } = sheet(`<h3>Todos os personagens</h3>${secs.map(([t, l]) => `<h4 class="disp" style="font-size:20px;margin:16px 0 10px">${t}</h4><div class="gal">${l.map(c => `<button data-id="${c.id}"><img src="${A(c.id)}" alt="" loading="lazy" width="96" height="96">${esc(c.nome)}</button>`).join("")}</div>`).join("")}`, { wide: true });
   el.querySelectorAll("[data-id]").forEach(b => b.onclick = () => { close(); setTimeout(() => detail(b.dataset.id), 300); });
 }
@@ -479,7 +500,7 @@ function detail(id) {
   const pool = c.cat === "mestre" ? "mestre" : c.cat === "newgen" ? "newgen" : "bluelock";
   let combo = "";
   if (u) {
-    const p = similarity(u, c.v, PDIMS, mu(pool, PDIMS)), k = similarity(u, c.v, CDIMS, mu(pool, CDIMS));
+    const p = similarity(u, c.v, PDIMS, pool), k = similarity(u, c.v, CDIMS, pool);
     combo = `<div class="badges" style="margin:10px 0"><span class="chip">Personalidade: ${fmt(p)}%</span><span class="chip">Competitivo: ${fmt(k)}%</span></div>`;
   }
   const t = traits(c, u || c.v, DIMS);
@@ -517,10 +538,12 @@ async function shareSheet() {
     g.textAlign = "right"; g.fillStyle = "#FFC83D"; g.font = F(900, 64); g.fillText(fmt(r.s) + "%", 960, y + 120);
     y += 230;
   }
-  g.textAlign = "center"; g.fillStyle = "rgba(235,240,255,.6)"; g.font = "600 32px -apple-system, Segoe UI, Roboto, sans-serif";
-  g.fillText(`${meta.mode} situações · precisão ${meta.prec}%`, 540, 1740); g.fillText("Faça o seu: EGO TEST", 540, 1800);
+  const P0 = POSICOES.find(p => p.id === res.pos[0].id), G0 = GENIO[res.gen.tipo];
+  g.textAlign = "center"; g.fillStyle = "#3FD0FF"; g.font = F(800, 56); g.fillText(`${P0.nome.toUpperCase()} · ${G0.nome.toUpperCase()}`, 540, 1720);
+  g.fillStyle = "rgba(235,240,255,.6)"; g.font = "600 32px -apple-system, Segoe UI, Roboto, sans-serif";
+  g.fillText(`${meta.mode} perguntas · precisão ${meta.prec}%`, 540, 1800); g.fillText("Faça o seu: EGO TEST", 540, 1856);
   const url = cv.toDataURL("image/png");
-  const txt = `Meu EGO TEST: ${MESTRE[res.arq[0].id].arq}. Mestre ideal: ${BY_ID[res.ideal[0].id].nome}. New Gen: ${BY_ID[res.newgen.P[0].id].nome}. Blue Lock: ${BY_ID[res.bluelock.P[0].id].nome}.`;
+  const txt = `Meu EGO TEST: ${MESTRE[res.arq[0].id].arq}. Mestre ideal: ${BY_ID[res.ideal[0].id].nome}. New Gen: ${BY_ID[res.newgen.P[0].id].nome}. Blue Lock: ${BY_ID[res.bluelock.P[0].id].nome}. Posição: ${POSICOES.find(p => p.id === res.pos[0].id).nome}. Tipo: ${GENIO[res.gen.tipo].nome}.`;
   el.innerHTML = `<div class="grab"></div><h3>Compartilhar</h3><img class="share-img" src="${url}" alt="Card do seu resultado">
    <p class="muted" style="text-align:center;margin:0 0 14px">No celular, toque e segure a imagem para salvar. No computador, clique com o botão direito.</p>
    <button class="btn pri wide" id="cp">Copiar resultado em texto</button>`;

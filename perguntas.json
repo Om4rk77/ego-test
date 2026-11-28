@@ -4490,182 +4490,9 @@
   {
    "id": "JG01",
    "tipo": "jogo",
-   "subtipo": "balao",
-   "prioridade": 1,
-   "texto": "Balão do risco: cada toque enche o balão e vale 1 ponto. Ele pode estourar a qualquer momento, e aí você perde os pontos daquele balão. Pare quando quiser.",
-   "explica": "É como apostar: quanto mais você enche, mais ganha, mas pode perder tudo daquele balão. Não existe jeito certo: faça como você faria na vida.",
-   "config": {
-    "baloes": 3,
-    "estouroMin": 4,
-    "estouroMax": 24
-   },
-   "pontuacao": "média de toques nos balões que NÃO estouraram: 0–3 toques → C6=1; 20+ → C6=10 (linear). Peso 1.5. Se estourou e no balão seguinte bombeou MAIS: +0.5 em C6 e C5=7 (peso 0.4).",
-   "nucleo": true
-  },
-  {
-   "id": "JG02",
-   "tipo": "jogo",
-   "subtipo": "agora_ou_depois",
-   "prioridade": 2,
-   "texto": "Agora ou depois? Escolha em cada rodada.",
-   "explica": "Você escolhe entre ganhar algo pequeno agora ou algo maior mais tarde. É como guardar dinheiro ou gastar logo.",
-   "config": {
-    "rodadas": [
-     [
-      "50 pontos agora",
-      "80 pontos daqui a 5 perguntas"
-     ],
-     [
-      "50 pontos agora",
-      "100 pontos daqui a 10 perguntas"
-     ],
-     [
-      "50 pontos agora",
-      "150 pontos daqui a 20 perguntas"
-     ]
-    ]
-   },
-   "pontuacao": "nº de escolhas 'depois' (0–3): 0 → P3=9, P5=7; 3 → P3=1, P5=2 (linear). Peso 1.0. Os pontos aparecem de verdade no placar do teste (gamificação) e são entregues no momento prometido.",
-   "nucleo": false
-  },
-  {
-   "id": "JG03",
-   "tipo": "jogo",
-   "subtipo": "desafio",
-   "prioridade": 2,
-   "texto": "Escolha o nível do seu desafio.",
-   "explica": "Quanto mais difícil, mais pontos, mas menor a chance de conseguir. Depois de ver o resultado você decide se tenta de novo.",
-   "config": {
-    "niveis": [
-     [
-      "Fácil",
-      0.9,
-      1
-     ],
-     [
-      "Médio",
-      0.5,
-      3
-     ],
-     [
-      "Difícil",
-      0.2,
-      8
-     ],
-     [
-      "Impossível",
-      0.05,
-      25
-     ]
-    ],
-    "segundaRodada": [
-     "Tentar de novo no mesmo nível",
-     "Subir de nível",
-     "Descer de nível",
-     "Parar por aqui"
-    ]
-   },
-   "pontuacao": "Nível escolhido → C6: Fácil 1, Médio 4, Difícil 7, Impossível 10 (peso 1.2). Resultado sorteado com a chance mostrada. 2ª rodada: se FALHOU e escolheu 'mesmo nível' ou 'subir' → C5=9 (peso 0.8); 'descer' → C5=4; 'parar' → C5=2. Se ACERTOU e escolheu 'subir' → C6=9 (peso 0.5).",
-   "nucleo": false
-  },
-  {
-   "id": "JG04",
-   "tipo": "jogo",
-   "subtipo": "campo",
-   "prioridade": 1,
-   "texto": "Jogada 1: você está com a bola perto da área. Toque onde quer que a bola vá. Você tem 6 segundos.",
-   "explica": "É um mini campo visto de cima. Toque no gol pra chutar, num companheiro pra passar, na seta pra driblar ou atrás pra recuar. Se não souber de futebol, vá no que parecer certo pra você.",
-   "config": {
-    "cena": "atacante na meia-lua, 1 zagueiro na frente, 1 companheiro livre à direita, goleiro adiantado",
-    "alvos": {
-     "gol": {
-      "C1": 9,
-      "C6": 6
-     },
-     "companheiro": {
-      "C1": 2,
-      "C2": 3
-     },
-     "driblar": {
-      "C6": 9,
-      "C2": 9
-     },
-     "recuar": {
-      "C6": 1,
-      "C2": 1
-     }
-    },
-    "tempo": 6
-   },
-   "pontuacao": "Alvo tocado → efeitos (peso 1.2). Tempo de decisão < 1,5 s → C2=9 (peso 0.4); > 4 s → C2=2 (peso 0.4). Se o tempo acabar → C2=1, C6=2 (peso 0.8).",
-   "nucleo": true
-  },
-  {
-   "id": "JG05",
-   "tipo": "jogo",
-   "subtipo": "campo",
-   "prioridade": 3,
-   "texto": "Jogada 2: contra-ataque, você está no meio-campo com espaço. Toque onde quer que a bola vá.",
-   "explica": "Mesmo mini campo. Agora você pode lançar longe, tocar curto, conduzir sozinho(a) ou segurar e esperar o time.",
-   "config": {
-    "cena": "meio-campista com bola, 2 companheiros correndo (um longe, um perto), defesa desorganizada",
-    "alvos": {
-     "lancamento_longo": {
-      "C6": 8,
-      "C2": 3
-     },
-     "toque_curto": {
-      "C1": 2,
-      "C6": 2
-     },
-     "conduzir": {
-      "C1": 9,
-      "C3": 8
-     },
-     "segurar": {
-      "C2": 1,
-      "C3": 2
-     }
-    },
-    "tempo": 6
-   },
-   "pontuacao": "Igual à Jogada 1.",
-   "nucleo": false
-  },
-  {
-   "id": "JG06",
-   "tipo": "jogo",
-   "subtipo": "penalti",
-   "prioridade": 2,
-   "texto": "Pênalti decisivo. Toque onde quer bater.",
-   "explica": "Um gol dividido em 6 partes e o goleiro no meio. Também dá pra bater de cavadinha ou pedir pra outra pessoa bater.",
-   "config": {
-    "zonas": {
-     "angulo_superior": {
-      "C6": 8
-     },
-     "canto_baixo": {
-      "C6": 4
-     },
-     "meio_cavadinha": {
-      "C6": 10,
-      "C3": 8
-     },
-     "pedir_outro": {
-      "C1": 1,
-      "C6": 1
-     }
-    }
-   },
-   "pontuacao": "Zona → efeitos (peso 1.0). Depois mostra se foi gol com chances fixas (ângulo 70%, canto 75%, cavadinha 60%), só pra diversão.",
-   "nucleo": false
-  },
-  {
-   "id": "JG07",
-   "tipo": "jogo",
    "subtipo": "relampago",
    "prioridade": 3,
-   "texto": "Rodada relâmpago: 5 perguntas, 3 segundos cada. Vá no primeiro impulso!",
+   "texto": "Rodada relâmpago: 5 pares, 3 segundos cada. Vá no primeiro impulso.",
    "explica": "Não pense: toque na primeira que vier. Não existe resposta errada.",
    "config": {
     "itens": [
@@ -4711,35 +4538,327 @@
      }
     }
    },
-   "pontuacao": "Efeitos das escolhas com peso 0.5. Tempo médio de resposta: < 1 s → C2=9; > 2 s → C2=3 (peso 0.6). Itens sem efeito servem para aquecer e esconder o que está sendo medido.",
+   "pontuacao": "Efeitos das escolhas com peso 0.5. Tempo médio de resposta: < 1 s → C2=9; > 2 s → C2=3 (peso 0.6), linear entre os dois.",
    "nucleo": false
   },
   {
-   "id": "JG08",
+   "id": "JG02",
    "tipo": "jogo",
-   "subtipo": "meu_dia",
-   "prioridade": 4,
-   "texto": "Monte seu sábado ideal: arraste blocos pros 6 horários.",
-   "explica": "Arraste as atividades pros horários do dia. Pode deixar horário vazio como 'improviso'.",
+   "subtipo": "relampago",
+   "prioridade": 2,
+   "texto": "Relâmpago 2: mais 5 pares, 3 segundos cada.",
+   "explica": "Não pense: toque na primeira que vier. Não existe resposta errada.",
    "config": {
-    "blocos": [
-     "Treino",
-     "Amigos",
-     "Descanso",
-     "Projeto meu",
-     "Família",
-     "Rolê novo"
+    "itens": [
+     [
+      "Noite",
+      "Dia"
+     ],
+     [
+      "Correr",
+      "Pensar"
+     ],
+     [
+      "Líder",
+      "Parceiro"
+     ],
+     [
+      "Risco",
+      "Garantia"
+     ],
+     [
+      "Silêncio",
+      "Barulho"
+     ]
     ],
-    "horarios": [
-     "8h",
-     "10h",
-     "13h",
-     "16h",
-     "19h",
-     "22h"
-    ]
+    "efeitosItens": {
+     "Correr": {
+      "C2": 8
+     },
+     "Pensar": {
+      "C2": 2
+     },
+     "Líder": {
+      "C3": 8
+     },
+     "Parceiro": {
+      "C1": 2
+     },
+     "Risco": {
+      "C6": 9
+     },
+     "Garantia": {
+      "C6": 1
+     },
+     "Silêncio": {
+      "P1": 2
+     },
+     "Barulho": {
+      "P1": 8
+     }
+    }
    },
-   "pontuacao": "Horários vazios (improviso): 0 → P3=1; 3+ → P3=9. Amigos/Rolê novo ≥ 2 → P1=8 (peso 0.6). Projeto meu ≥ 2 → P4=2 (peso 0.5). Rolê novo → C6=7 (peso 0.4). Peso base 0.8.",
+   "pontuacao": "Efeitos das escolhas com peso 0.5. Tempo médio de resposta: < 1 s → C2=9; > 2 s → C2=3 (peso 0.6), linear entre os dois.",
+   "nucleo": false
+  },
+  {
+   "id": "JG03",
+   "tipo": "jogo",
+   "subtipo": "relampago",
+   "prioridade": 3,
+   "texto": "Relâmpago 3: o último, sem pensar.",
+   "explica": "Não pense: toque na primeira que vier. Não existe resposta errada.",
+   "config": {
+    "itens": [
+     [
+      "Gol",
+      "Assistência"
+     ],
+     [
+      "Treino",
+      "Talento"
+     ],
+     [
+      "Sozinho",
+      "Com o time"
+     ],
+     [
+      "Plano A",
+      "Plano B"
+     ],
+     [
+      "Calma",
+      "Fogo"
+     ]
+    ],
+    "efeitosItens": {
+     "Gol": {
+      "C1": 9
+     },
+     "Assistência": {
+      "C1": 1
+     },
+     "Treino": {
+      "C5": 9
+     },
+     "Talento": {
+      "C5": 2
+     },
+     "Sozinho": {
+      "P4": 2
+     },
+     "Com o time": {
+      "P4": 8
+     },
+     "Calma": {
+      "P5": 2
+     },
+     "Fogo": {
+      "P5": 9
+     }
+    }
+   },
+   "pontuacao": "Efeitos das escolhas com peso 0.5. Tempo médio de resposta: < 1 s → C2=9; > 2 s → C2=3 (peso 0.6), linear entre os dois.",
+   "nucleo": false
+  },
+  {
+   "id": "LA01",
+   "tipo": "lance",
+   "prioridade": 1,
+   "texto": "Contra-ataque, três contra dois. A bola chega em você no meio-campo.",
+   "explica": "Imagine o lance na sua frente. Não precisa saber de futebol: escolha o que você faria por instinto.",
+   "tempo": 8,
+   "pontuacao": "Efeitos da opção com peso 1.0. Decidiu em menos de 2,5 s → C2=8 (peso 0.4); mais de 6 s → C2=3 (peso 0.4). Se o tempo acabar: C2=2 e C6=3 (peso 0.6).",
+   "opcoes": [
+    {
+     "texto": "Arranco sozinho pro gol.",
+     "efeitos": {
+      "C1": 9,
+      "C6": 8
+     }
+    },
+    {
+     "texto": "Toco pro companheiro que vem correndo.",
+     "efeitos": {
+      "C1": 2,
+      "C2": 6
+     }
+    },
+    {
+     "texto": "Seguro e espero o time chegar.",
+     "efeitos": {
+      "C6": 1,
+      "C2": 2
+     }
+    },
+    {
+     "texto": "Lanço longo nas costas da zaga.",
+     "efeitos": {
+      "C6": 8,
+      "C2": 4
+     }
+    }
+   ],
+   "nucleo": true
+  },
+  {
+   "id": "LA02",
+   "tipo": "lance",
+   "prioridade": 1,
+   "texto": "Você está de frente pro goleiro, mas um companheiro está ainda mais livre.",
+   "explica": "Um chute seu pode entrar ou não. O passe deixa o gol quase garantido, mas o gol é dele.",
+   "tempo": 8,
+   "pontuacao": "Efeitos da opção com peso 1.0. Decidiu em menos de 2,5 s → C2=8 (peso 0.4); mais de 6 s → C2=3 (peso 0.4). Se o tempo acabar: C2=2 e C6=3 (peso 0.6).",
+   "opcoes": [
+    {
+     "texto": "Chuto. Eu resolvo.",
+     "efeitos": {
+      "C1": 10,
+      "C3": 7
+     }
+    },
+    {
+     "texto": "Passo pra ele.",
+     "efeitos": {
+      "C1": 1,
+      "P6": 7
+     }
+    },
+    {
+     "texto": "Finjo o passe e chuto.",
+     "efeitos": {
+      "C6": 9,
+      "C2": 9
+     }
+    },
+    {
+     "texto": "Espero o goleiro sair primeiro.",
+     "efeitos": {
+      "C2": 1,
+      "P5": 2
+     }
+    }
+   ],
+   "nucleo": true
+  },
+  {
+   "id": "LA03",
+   "tipo": "lance",
+   "prioridade": 2,
+   "texto": "Último minuto, falta perto da área. Quem bate?",
+   "explica": "O time está olhando pra você esperando uma decisão.",
+   "tempo": 8,
+   "pontuacao": "Efeitos da opção com peso 1.0. Decidiu em menos de 2,5 s → C2=8 (peso 0.4); mais de 6 s → C2=3 (peso 0.4). Se o tempo acabar: C2=2 e C6=3 (peso 0.6).",
+   "opcoes": [
+    {
+     "texto": "Eu, sem discussão.",
+     "efeitos": {
+      "C1": 9,
+      "C3": 9
+     }
+    },
+    {
+     "texto": "Quem mais treinou essa batida.",
+     "efeitos": {
+      "C2": 1,
+      "C3": 1
+     }
+    },
+    {
+     "texto": "Rolo curto pra uma jogada ensaiada.",
+     "efeitos": {
+      "C6": 7,
+      "C2": 2
+     }
+    },
+    {
+     "texto": "Quem estiver mais confiante agora.",
+     "efeitos": {
+      "P6": 7,
+      "C1": 3
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "LA04",
+   "tipo": "lance",
+   "prioridade": 2,
+   "texto": "Seu time perde por um gol e o técnico grita pra todo mundo ter calma e trocar passes.",
+   "explica": "Faltam poucos minutos. O plano do técnico é seguro, mas lento.",
+   "tempo": 8,
+   "pontuacao": "Efeitos da opção com peso 1.0. Decidiu em menos de 2,5 s → C2=8 (peso 0.4); mais de 6 s → C2=3 (peso 0.4). Se o tempo acabar: C2=2 e C6=3 (peso 0.6).",
+   "opcoes": [
+    {
+     "texto": "Sigo o plano dele.",
+     "efeitos": {
+      "C3": 1,
+      "P3": 1
+     }
+    },
+    {
+     "texto": "Arrisco mesmo assim.",
+     "efeitos": {
+      "C6": 9,
+      "C3": 8
+     }
+    },
+    {
+     "texto": "Chamo o time pra acelerar.",
+     "efeitos": {
+      "P1": 8,
+      "C3": 7
+     }
+    },
+    {
+     "texto": "Tento uma saída nova e mostro em campo.",
+     "efeitos": {
+      "C5": 8,
+      "C2": 7
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "LA05",
+   "tipo": "lance",
+   "prioridade": 3,
+   "texto": "Um adversário te provoca depois de uma falta dura.",
+   "explica": "Ele falou baixinho, só você ouviu. O jogo continua.",
+   "tempo": 8,
+   "pontuacao": "Efeitos da opção com peso 1.0. Decidiu em menos de 2,5 s → C2=8 (peso 0.4); mais de 6 s → C2=3 (peso 0.4). Se o tempo acabar: C2=2 e C6=3 (peso 0.6).",
+   "opcoes": [
+    {
+     "texto": "Respondo na hora.",
+     "efeitos": {
+      "P5": 10,
+      "P6": 2
+     }
+    },
+    {
+     "texto": "Ignoro e me vingo jogando.",
+     "efeitos": {
+      "C4": 8,
+      "P5": 4
+     }
+    },
+    {
+     "texto": "Dou risada.",
+     "efeitos": {
+      "P5": 1,
+      "P1": 7
+     }
+    },
+    {
+     "texto": "Aviso o juiz.",
+     "efeitos": {
+      "P3": 2,
+      "P5": 2
+     }
+    }
+   ],
    "nucleo": false
   }
  ]

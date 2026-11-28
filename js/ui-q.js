@@ -1,40 +1,42 @@
 // Componentes de pergunta (um por tipo)
-import { renderGame } from "./ui-games.js";
+import { renderGame, lance } from "./ui-games.js";
 
 export const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 export const buzz = (ms = 8) => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) { } };
 export function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
-export const LABEL = { escala: "Concorda?", validade: "Concorda?", swipe: "Rapidinha", slider: "Onde você fica?", escolha: "Qual é mais você?", situacao: "Situação", ranking: "Ordene", fichas: "Distribua", jogo: "Mini-jogo" };
+export const LABEL = { escala: "Concorda?", validade: "Concorda?", swipe: "Rapidinha", slider: "Onde você fica?", escolha: "Qual é mais você?", situacao: "Situação", ranking: "Ordene", fichas: "Distribua", jogo: "Relâmpago", lance: "Lance rápido" };
 
 /** Desenha a pergunta em `el`. done(raw, pts) quando a pessoa responde. Retorna {key(k)} para atalhos. */
 export function renderQuestion(q, el, done, ctx) {
   let locked = false;
   const fin = (raw, pts) => { if (locked) return; locked = true; buzz(); ctx.sound("tap"); done(raw, pts); };
+  const p = ctx.prev || null; // resposta anterior, quando a pessoa voltou
   switch (q.tipo) {
-    case "escala": case "validade": return likert(el, fin);
-    case "swipe": return swipe(q, el, fin);
-    case "slider": return slider(q, el, fin);
-    case "escolha": return escolha(q, el, fin);
-    case "situacao": return situacao(q, el, fin);
-    case "ranking": return ranking(q, el, fin);
-    case "fichas": return fichas(q, el, fin);
+    case "escala": case "validade": return likert(el, fin, p);
+    case "swipe": return swipe(q, el, fin, p);
+    case "slider": return slider(q, el, fin, p);
+    case "escolha": return escolha(q, el, fin, p);
+    case "situacao": return situacao(q, el, fin, p);
+    case "lance": return lance(q, el, fin, p);
+    case "ranking": return ranking(q, el, fin, p);
+    case "fichas": return fichas(q, el, fin, p);
     case "jogo": return renderGame(q, el, fin, ctx);
   }
 }
 
-function likert(el, fin) {
+function likert(el, fin, p) {
   const L = ["Nada a ver comigo", "Pouco a ver", "Mais ou menos", "Tem a ver", "Sou eu total"];
-  el.innerHTML = `<div class="likert" role="radiogroup" aria-label="Quanto essa frase é você">${L.map((l, i) => `<button role="radio" aria-checked="false" aria-label="${l}" data-r="${i + 1}"></button>`).join("")}</div>
+  el.innerHTML = `<div class="likert" role="radiogroup" aria-label="Quanto essa frase é você">${L.map((l, i) => `<button role="radio" aria-checked="false" aria-label="${l}" data-r="${i + 1}"${p && p.r === i + 1 ? ' class="was"' : ""}></button>`).join("")}</div>
    <div class="lk-l"><span>Nada a ver comigo</span><span>Sou eu total</span></div>`;
   el.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { b.classList.add("on"); b.setAttribute("aria-checked", "true"); fin({ r: +b.dataset.r }); });
   return { key: k => { const b = el.querySelector(`[data-r="${k}"]`); b && b.click(); } };
 }
 
-function swipe(q, el, fin) {
+function swipe(q, el, fin, p) {
   el.innerHTML = `<div class="swipe"><div class="scard back2"></div><div class="scard back1"></div>
    <div class="scard" id="sc" tabindex="0" aria-label="${esc(q.texto)}"><span class="tag n">NÃO</span><span class="tag y">SOU EU</span><span class="tag m">ÀS VEZES</span><span>${esc(q.texto)}</span></div></div>
-   <div class="swbtns"><button class="n" data-v="nao">← Não sou eu</button><button class="m" data-v="as_vezes">Às vezes</button><button class="y" data-v="sim">Sou eu →</button></div>
+   <div class="swbtns">${[["n", "nao", "← Não sou eu"], ["m", "as_vezes", "Às vezes"], ["y", "sim", "Sou eu →"]].map(([c, v, l]) => `<button class="${c}${p && p.v === v ? " was" : ""}" data-v="${v}">${l}</button>`).join("")}</div>
    <p class="hint">Arraste a carta: → sou eu · ← não sou eu · ↑ às vezes</p>`;
   const c = el.querySelector("#sc"), tn = c.querySelector(".n"), ty = c.querySelector(".y"), tm = c.querySelector(".m");
   const fly = (v) => {
@@ -69,10 +71,11 @@ function faceSVG(p) {
    <ellipse cx="${44 + lean / 2}" cy="${eyeY}" rx="6" ry="${4 + t * 4}" fill="#0A0F2C"/><ellipse cx="${76 + lean / 2}" cy="${eyeY}" rx="6" ry="${4 + t * 4}" fill="#0A0F2C"/>
    <path d="M${60 - mouth / 2 - 8} 74 Q60 ${74 + 6 + t * 10 + open} ${60 + mouth / 2 + 8} 74" stroke="#0A0F2C" stroke-width="5" fill="${open ? "#0A0F2C" : "none"}" stroke-linecap="round"/></g></svg>`;
 }
-function slider(q, el, fin) {
-  el.innerHTML = `<div id="fw">${faceSVG(50)}</div><div class="range"><input type="range" min="0" max="100" value="50" aria-label="${esc(q.esquerda)} até ${esc(q.direita)}"></div>
+function slider(q, el, fin, p) {
+  const v0 = p && p.p != null ? p.p : 50;
+  el.innerHTML = `<div id="fw">${faceSVG(v0)}</div><div class="range"><input type="range" min="0" max="100" value="${v0}" aria-label="${esc(q.esquerda)} até ${esc(q.direita)}"></div>
    <div class="rl"><span>${esc(q.esquerda)}</span><span>${esc(q.direita)}</span></div>
-   <div style="margin-top:18px"><button class="btn pri wide" id="ok" disabled>Confirmar</button></div>`;
+   <div style="margin-top:18px"><button class="btn pri wide" id="ok"${p ? "" : " disabled"}>Confirmar</button></div>`;
   const r = el.querySelector("input"), ok = el.querySelector("#ok"), fw = el.querySelector("#fw");
   let last = 5;
   r.oninput = () => { ok.disabled = false; fw.innerHTML = faceSVG(+r.value); const s = Math.round(r.value / 10); if (s !== last) { last = s; buzz(4); } };
@@ -80,10 +83,10 @@ function slider(q, el, fin) {
   return { key: k => { if (k === "Enter" && !ok.disabled) ok.click(); } };
 }
 
-function escolha(q, el, fin) {
+function escolha(q, el, fin, p) {
   const swap = Math.random() < .5, L = swap ? "b" : "a", R = swap ? "a" : "b";
   el.innerHTML = `<div class="pair"><div id="pl"><b>A</b>${esc(q[L].texto)}</div><div id="pr"><b>B</b>${esc(q[R].texto)}</div></div>
-   <div class="seg4" role="radiogroup"><button data-x="L1">Muito A</button><button data-x="L0">Um pouco A</button><button data-x="R0">Um pouco B</button><button data-x="R1">Muito B</button></div>`;
+   <div class="seg4" role="radiogroup">${[["L1", "Muito A"], ["L0", "Um pouco A"], ["R0", "Um pouco B"], ["R1", "Muito B"]].map(([x, l]) => `<button data-x="${x}"${p && p.lado === (x[0] === "L" ? L : R) && !!p.forte === (x[1] === "1") ? ' class="was"' : ""}>${l}</button>`).join("")}</div>`;
   const pl = el.querySelector("#pl"), pr = el.querySelector("#pr");
   el.querySelectorAll("[data-x]").forEach(b => {
     const side = b.dataset.x[0];
@@ -94,16 +97,16 @@ function escolha(q, el, fin) {
   return { key: k => { const m = { "1": "L1", "2": "L0", "3": "R0", "4": "R1" }[k]; m && el.querySelector(`[data-x="${m}"]`).click(); } };
 }
 
-function situacao(q, el, fin) {
+function situacao(q, el, fin, p) {
   const order = shuffle(q.opcoes.map((o, i) => i));
-  el.innerHTML = `<div class="opts">${order.map((i, k) => `<button class="opt" data-i="${i}"><span class="k">${"ABCD"[k]}</span><span>${esc(q.opcoes[i].texto)}</span></button>`).join("")}</div>`;
+  el.innerHTML = `<div class="opts">${order.map((i, k) => `<button class="opt${p && p.i === i ? " was" : ""}" data-i="${i}"><span class="k">${"ABCD"[k]}</span><span>${esc(q.opcoes[i].texto)}</span></button>`).join("")}</div>`;
   const bs = [...el.querySelectorAll(".opt")];
   bs.forEach(b => b.onclick = () => { bs.forEach(o => o.classList.add(o === b ? "pick" : "fall")); fin({ i: +b.dataset.i }); });
   return { key: k => { const n = "ABCD".indexOf(k.toUpperCase()); if (n >= 0 && bs[n]) bs[n].click(); } };
 }
 
-function ranking(q, el, fin) {
-  let order = shuffle(q.itens.map((o, i) => i));
+function ranking(q, el, fin, p) {
+  let order = p && p.ordem ? p.ordem.slice() : shuffle(q.itens.map((o, i) => i));
   el.innerHTML = `<div class="rank-list" id="rl"></div><p class="hint" style="margin-top:-4px">Arraste ou use as setas. O de cima é o mais importante.</p><button class="btn pri wide" id="ok">Confirmar ordem</button>`;
   const rl = el.querySelector("#rl");
   const up = `<svg viewBox="0 0 20 20" width="18" height="18"><path d="M5 12l5-5 5 5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
@@ -133,8 +136,8 @@ function ranking(q, el, fin) {
   return { key: k => { if (k === "Enter") el.querySelector("#ok").click(); } };
 }
 
-function fichas(q, el, fin) {
-  const order = shuffle(q.opcoes.map((o, i) => i)), f = [0, 0, 0, 0], T = q.total || 10;
+function fichas(q, el, fin, p) {
+  const order = shuffle(q.opcoes.map((o, i) => i)), f = p && p.f ? p.f.slice() : [0, 0, 0, 0], T = q.total || 10;
   el.innerHTML = `<div class="chips-bank" id="bank" aria-live="polite"></div><div id="rows"></div><button class="btn pri wide" id="ok" disabled>Confirmar</button>`;
   const bank = el.querySelector("#bank"), rows = el.querySelector("#rows"), ok = el.querySelector("#ok");
   const draw = () => {

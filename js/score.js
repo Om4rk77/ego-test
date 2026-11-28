@@ -1,7 +1,7 @@
 // Motor de pontuação: funções puras (seção 5 do prompt)
-import { DIMS, PDIMS, CDIMS, CHARACTERS, BY_ID, POOLS, DUOS, TEACH } from "./data.js";
+import { DIMS, PDIMS, CDIMS, CHARACTERS, BY_ID, POOLS, DUOS, TEACH, POSICOES } from "./data.js";
 
-export const TYPE_W = { escala: .8, swipe: .6, slider: 1, escolha: 1.2, situacao: 1, ranking: 1, fichas: 1, jogo: 1.2, validade: 0 };
+export const TYPE_W = { escala: .8, swipe: .6, slider: 1, escolha: 1.2, situacao: 1, lance: 1.1, ranking: 1, fichas: 1, jogo: 1, validade: 0 };
 const cl = (x, a = 0, b = 10) => Math.max(a, Math.min(b, x));
 const lerp = (x, x0, x1, y0, y1) => y0 + (cl(x, Math.min(x0, x1), Math.max(x0, x1)) - x0) / (x1 - x0) * (y1 - y0);
 const avg = a => a.reduce((s, x) => s + x, 0) / (a.length || 1);
@@ -10,13 +10,14 @@ export function dimsOf(it) {
   switch (it.tipo) {
     case "escala": case "swipe": case "slider": return [it.dim];
     case "escolha": return [...new Set([it.a.dim, it.b.dim])];
-    case "situacao": case "fichas": return [...new Set(it.opcoes.flatMap(o => Object.keys(o.efeitos)))];
+    case "situacao": case "fichas": case "lance": return [...new Set(it.opcoes.flatMap(o => Object.keys(o.efeitos)))];
     case "ranking": return [...new Set(it.itens.flatMap(o => Object.keys(o.efeitos)))];
     case "jogo": {
       const c = it.config;
       if (it.subtipo === "campo") return [...new Set([...Object.values(c.alvos).flatMap(Object.keys), "C2"])];
       if (it.subtipo === "penalti") return [...new Set(Object.values(c.zonas).flatMap(Object.keys))];
-      return { balao: ["C6", "C5"], agora_ou_depois: ["P3", "P5"], desafio: ["C6", "C5"], relampago: ["C1", "P3", "P4", "C2"], meu_dia: ["P3", "P1", "P4", "C6"] }[it.subtipo] || [];
+      if (it.subtipo === "relampago") return [...new Set([...Object.values(c.efeitosItens).flatMap(Object.keys), "C2"])];
+      return [];
     }
   }
   return [];
@@ -38,6 +39,12 @@ export function contributions(it, a) {
       return [{ d: X.dim, v: X.alvo, w: .7 }];
     }
     case "situacao": return fx(it.opcoes[a.i].efeitos, 1);
+    case "lance": {
+      if (a.i == null) return [{ d: "C2", v: 2, w: .6 }, { d: "C6", v: 3, w: .6 }];
+      const out = fx(it.opcoes[a.i].efeitos, 1);
+      if (a.t < 2.5) out.push({ d: "C2", v: 8, w: .4 }); else if (a.t > 6) out.push({ d: "C2", v: 3, w: .4 });
+      return out;
+    }
     case "ranking": {
       const out = [];
       a.ordem.forEach((idx, pos) => {
@@ -123,29 +130,32 @@ export function computeScores(history, flags = {}) {
   return { u, conf, peso };
 }
 
-// ---------- similaridade ----------
-const muCache = {};
-export function mu(poolKey, dims) {
-  const k = poolKey + dims.join("");
-  if (!muCache[k]) {
-    const ids = POOLS[poolKey];
-    muCache[k] = Object.fromEntries(dims.map(d => [d, avg(ids.map(id => BY_ID[id].v[d]))]));
+// ---------- similaridade (padronizada) ----------
+// As respostas de uma pessoa nunca ficam tão extremas quanto os perfis dos personagens (médias puxam pro meio).
+// Por isso comparamos em escala padronizada: a pessoa contra a população de quem faz o teste (USER),
+// o personagem contra o próprio grupo. Assim personagens extremos (Bachira, Shidou, Hugo…) também são alcançáveis.
+import { USER, OFFSET } from "./calib.js";
+const statCache = {};
+export function poolStats(poolKey) {
+  if (!statCache[poolKey]) {
+    const ids = POOLS[poolKey], m = {}, s = {};
+    for (const d of DIMS) { const xs = ids.map(id => BY_ID[id].v[d]); m[d] = avg(xs); s[d] = Math.max(1, Math.sqrt(avg(xs.map(x => (x - m[d]) ** 2)))); }
+    statCache[poolKey] = { m, s };
   }
-  return muCache[k];
+  return statCache[poolKey];
 }
-export function similarity(u, v, dims, m) {
-  const a = dims.map(k => u[k] - m[k]), b = dims.map(k => v[k] - m[k]);
-  const dot = a.reduce((s, x, i) => s + x * b[i], 0);
-  const na = Math.hypot(...a), nb = Math.hypot(...b);
+export function mu(poolKey, dims) { const { m } = poolStats(poolKey); return Object.fromEntries(dims.map(d => [d, m[d]])); }
+export function similarity(u, v, dims, poolKey = "bluelock") {
+  const st = poolStats(poolKey);
+  const a = dims.map(k => (u[k] - USER.m[k]) / USER.s[k]), b = dims.map(k => (v[k] - st.m[k]) / st.s[k]);
+  const dot = a.reduce((s, x, i) => s + x * b[i], 0), na = Math.hypot(...a), nb = Math.hypot(...b);
   const pattern = (na && nb) ? (dot / (na * nb) + 1) / 2 : .5;
-  const d = Math.sqrt(dims.reduce((s, k) => s + (u[k] - v[k]) ** 2, 0) / dims.length);
-  const dist = Math.max(0, 1 - d / 7);
-  return 100 * (.7 * pattern + .3 * dist);
+  const d = Math.sqrt(a.reduce((s, x, i) => s + (x - b[i]) ** 2, 0) / dims.length);
+  return 100 * (.65 * pattern + .35 * Math.max(0, 1 - d / 3));
 }
 export function rankPool(u, poolKey, filtro) {
-  const dims = filtro === "P" ? PDIMS : filtro === "C" ? CDIMS : DIMS;
-  const m = mu(poolKey, dims);
-  return POOLS[poolKey].map(id => ({ id, s: similarity(u, BY_ID[id].v, dims, m) })).sort((x, y) => y.s - x.s);
+  const dims = filtro === "P" ? PDIMS : filtro === "C" ? CDIMS : DIMS, off = (OFFSET[poolKey + filtro] || {});
+  return POOLS[poolKey].map(id => ({ id, s: Math.max(0, Math.min(99, similarity(u, BY_ID[id].v, dims, poolKey) + (off[id] || 0))) })).sort((x, y) => y.s - x.s);
 }
 
 export function compat(u, c, topSimilarId) {
@@ -162,12 +172,12 @@ export function rankCompat(u, poolKey, excludeId, topSimilarId) {
 
 export function idealMaster(u) {
   const g = d => Math.max(0, 1 - Math.abs(d - 4) / 6);
-  const m = mu("mestre", DIMS);
   return POOLS.mestre.map(id => {
     const t = TEACH[id];
     const growth = avg(Object.entries(t).map(([k, v]) => g(Math.abs(u[k] - v))));
     const alvo = Object.entries(t).sort((a, b) => Math.abs(u[b[0]] - b[1]) - Math.abs(u[a[0]] - a[1]))[0];
-    return { id, s: 100 * (.6 * growth + .4 * similarity(u, BY_ID[id].v, DIMS, m) / 100), alvo: alvo[0], alvoV: alvo[1] };
+    const off = (OFFSET.ideal || {})[id] || 0;
+    return { id, s: Math.max(0, Math.min(99, 100 * (.6 * growth + .4 * similarity(u, BY_ID[id].v, DIMS, "mestre") / 100) + off)), alvo: alvo[0], alvoV: alvo[1] };
   }).sort((a, b) => b.s - a.s);
 }
 
@@ -179,8 +189,26 @@ export function precision(conf, consistencia, validade) {
 }
 
 /** Tudo o que a tela de resultado precisa. */
+// posição em campo: distância entre o perfil (padronizado) e o alvo de cada posição
+export function positions(u) {
+  const off = OFFSET.pos || {};
+  return POSICOES.map(p => {
+    const ks = Object.keys(p.alvo);
+    const d = Math.sqrt(ks.reduce((s, k) => s + (((u[k] - USER.m[k]) / USER.s[k]) - (p.alvo[k] - 5) / 2.2) ** 2, 0) / ks.length);
+    return { id: p.id, s: Math.max(5, Math.min(98, 100 - 22 * d + (off[p.id] || 0))) };
+  }).sort((a, b) => b.s - a.s);
+}
+// Gênio x Aprendiz talentoso: instinto e imposição puxam pro gênio, obsessão por evoluir puxa pro aprendiz
+export function genio(u) {
+  const z = k => (u[k] - USER.m[k]) / USER.s[k];
+  const g = z("C2") - .6 * z("C5") + .3 * z("C3") + .25 * z("P3") + (OFFSET.gen || 0);
+  const pct = Math.round(50 + 50 * Math.tanh(g / 1.4));
+  return { tipo: pct >= 50 ? "genio" : "aprendiz", pct };
+}
 export function buildResult(u, conf, meta = {}) {
   const out = { u, conf, meta };
+  out.pos = positions(u);
+  out.gen = genio(u);
   out.arq = rankPool(u, "mestre", "A");
   out.ideal = idealMaster(u);
   for (const pool of ["mestre", "newgen", "bluelock"]) {

@@ -123,15 +123,15 @@ export class Session {
     if (!h) return null;
     this.pending = this.pending.filter(p => p.from !== h.id);
     this.save();
-    return this.byId[h.id];
+    return { q: this.byId[h.id], raw: h.raw };
   }
 
-  save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ mode: this.mode, seed: this.seed, coreOrder: this.coreOrder, history: this.history, pending: this.pending, nextValidAt: this.nextValidAt, t: Date.now() })); } catch (e) { } }
+  save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ mode: this.mode, seed: this.seed, coreOrder: this.coreOrder, history: this.history, pending: this.pending, nextValidAt: this.nextValidAt, iv: this.iv || [], t: Date.now() })); } catch (e) { } }
   static clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) { } }
   static loadSaved() { try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); return s && s.history && s.history.length ? s : null; } catch (e) { return null; } }
   static restore(bank, s) {
     const ses = new Session(bank, s.mode, s.seed);
-    ses.coreOrder = s.coreOrder; ses.history = s.history; ses.pending = s.pending || []; ses.nextValidAt = s.nextValidAt;
+    ses.coreOrder = s.coreOrder; ses.history = s.history; ses.pending = s.pending || []; ses.nextValidAt = s.nextValidAt; ses.iv = s.iv || [];
     for (let i = 0; i < ses.history.length; i++) ses.rand(); // avança o gerador
     return ses;
   }
