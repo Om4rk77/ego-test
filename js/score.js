@@ -1,5 +1,5 @@
 // Motor de pontuação: funções puras (seção 5 do prompt)
-import { DIMS, PDIMS, CDIMS, CHARACTERS, BY_ID, POOLS, POOL_IDS, DUOS, TEACH, POSICOES, GENIO } from "./data.js";
+import { DIMS, PDIMS, CDIMS, CHARACTERS, BY_ID, POOLS, DUOS, TEACH, POSICOES, GENIO } from "./data.js";
 
 export const TYPE_W = { escala: .8, swipe: .6, slider: 1, escolha: 1.2, situacao: 1, lance: 1.1, ranking: 1, fichas: 1, jogo: 1, validade: 0 };
 const cl = (x, a = 0, b = 10) => Math.max(a, Math.min(b, x));
@@ -138,7 +138,7 @@ import { USER, OFFSET } from "./calib.js";
 const statCache = {};
 export function poolStats(poolKey) {
   if (!statCache[poolKey]) {
-    const ids = POOL_IDS[poolKey], m = {}, s = {};
+    const ids = POOLS[poolKey], m = {}, s = {};
     for (const d of DIMS) { const xs = ids.map(id => BY_ID[id].v[d]); m[d] = avg(xs); s[d] = Math.max(1, Math.sqrt(avg(xs.map(x => (x - m[d]) ** 2)))); }
     statCache[poolKey] = { m, s };
   }
@@ -155,7 +155,7 @@ export function similarity(u, v, dims, poolKey = "bluelock") {
 }
 export function rankPool(u, poolKey, filtro) {
   const dims = filtro === "P" ? PDIMS : filtro === "C" ? CDIMS : DIMS, off = (OFFSET[poolKey + filtro] || {});
-  return POOL_IDS[poolKey].map(id => ({ id, s: Math.max(0, Math.min(99, similarity(u, BY_ID[id].v, dims, poolKey) + (off[id] || 0))) })).sort((x, y) => y.s - x.s);
+  return POOLS[poolKey].map(id => ({ id, s: Math.max(0, Math.min(99, similarity(u, BY_ID[id].v, dims, poolKey) + (off[id] || 0))) })).sort((x, y) => y.s - x.s);
 }
 
 export function compat(u, c, topSimilarId) {
@@ -167,7 +167,7 @@ export function compat(u, c, topSimilarId) {
   return Math.min(1, s) * 100;
 }
 export function rankCompat(u, poolKey, excludeId, topSimilarId) {
-  return POOL_IDS[poolKey].filter(id => id !== excludeId).map(id => ({ id, s: compat(u, BY_ID[id], topSimilarId) })).sort((a, b) => b.s - a.s);
+  return POOLS[poolKey].filter(id => id !== excludeId).map(id => ({ id, s: compat(u, BY_ID[id], topSimilarId) })).sort((a, b) => b.s - a.s);
 }
 
 export function idealMaster(u) {

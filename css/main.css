@@ -406,15 +406,3 @@ img{display:block;max-width:100%}
 .fgen{display:flex;flex-direction:column}
 .lbar+.tbarline{margin-bottom:14px}
 .exs button.hl{border-color:#FFC83D;box-shadow:0 0 0 3px rgba(255,200,61,.35)}
-/* testes salvos */
-.saved{margin:8px 0 26px}
-.svl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.svd{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:var(--r2)}
-.svo{display:flex;align-items:center;gap:12px;flex:1;text-align:left;min-width:0;background:none;border:0;color:inherit;padding:0;cursor:pointer}
-.svo img{width:56px;height:56px;border-radius:16px;flex:none}
-.svo>span{display:flex;flex-direction:column;gap:2px;min-width:0}
-.svo .chip{display:inline-block;margin-left:4px;font-size:11px;padding:2px 8px;vertical-align:middle}
-.svx{flex:none;font-size:22px;line-height:1}
-.field{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:17px;margin-bottom:4px}
-.field:focus{outline:2px solid var(--c400,#5B8CFF);outline-offset:1px}
-.svo .chip{width:fit-content;align-self:flex-start;margin:2px 0}
