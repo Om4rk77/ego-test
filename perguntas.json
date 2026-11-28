@@ -1,0 +1,4746 @@
+{
+ "versao": 1,
+ "dimensoes": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5",
+  "P6",
+  "C1",
+  "C2",
+  "C3",
+  "C4",
+  "C5",
+  "C6"
+ ],
+ "paresConsistencia": [
+  [
+   "ES01",
+   "SW01"
+  ],
+  [
+   "ES07",
+   "SW03"
+  ],
+  [
+   "ES13",
+   "SW05"
+  ],
+  [
+   "ES19",
+   "SW07"
+  ],
+  [
+   "ES25",
+   "SW09"
+  ],
+  [
+   "ES31",
+   "SW11"
+  ],
+  [
+   "ES37",
+   "SW13"
+  ],
+  [
+   "ES43",
+   "SW15"
+  ],
+  [
+   "ES49",
+   "SW17"
+  ],
+  [
+   "ES55",
+   "SW19"
+  ],
+  [
+   "ES61",
+   "SW21"
+  ],
+  [
+   "ES67",
+   "SW23"
+  ]
+ ],
+ "perguntas": [
+  {
+   "id": "ES01",
+   "tipo": "escala",
+   "prioridade": 3,
+   "texto": "Num lugar onde não conheço ninguém, eu puxo conversa primeiro.",
+   "explica": "Pense num aniversário, numa sala nova ou num grupo novo: você chega falando ou espera alguém vir falar com você?",
+   "dim": "P1",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES02",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "Saio com mais energia de um rolê cheio de gente do que entrei.",
+   "explica": "Depois de uma festa ou de um dia com muita gente, você fica ligado(a) e animado(a) ou fica cansado(a)?",
+   "dim": "P1",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES03",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "Gosto de ser quem conta as histórias na roda de amigos.",
+   "explica": "Quando a galera está reunida, é você que fala e faz todo mundo rir, ou você curte mais ouvir?",
+   "dim": "P1",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES04",
+   "tipo": "escala",
+   "prioridade": 3,
+   "texto": "Depois de muito tempo com gente, preciso ficar sozinho(a) para recarregar.",
+   "explica": "Tipo depois de um dia inteiro de aula ou trabalho: você precisa de um tempo quieto(a), no seu canto, pra voltar ao normal?",
+   "dim": "P1",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES05",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "Em grupo grande, eu mais escuto do que falo.",
+   "explica": "Numa mesa com 8 pessoas, você participa falando bastante ou fica mais ouvindo e comentando de vez em quando?",
+   "dim": "P1",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES06",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "Um fim de semana inteiro em casa, sozinho(a), parece ótimo pra mim.",
+   "explica": "Se o seu sábado e domingo fossem só você, seu quarto e suas coisas, isso seria bom ou seria um tédio?",
+   "dim": "P1",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES07",
+   "tipo": "escala",
+   "prioridade": 3,
+   "texto": "Numa decisão importante, o que eu sinto pesa mais do que os prós e contras.",
+   "explica": "Escolher um curso, terminar um namoro, trocar de emprego: você vai mais pelo que sente ou pelo que faz sentido no papel?",
+   "dim": "P2",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES08",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "Me emociono fácil com filmes, músicas ou vídeos.",
+   "explica": "Aquele vídeo de reencontro, aquela música, aquela cena de filme: te pega fácil?",
+   "dim": "P2",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES09",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "Quando estou chateado(a), todo mundo percebe.",
+   "explica": "Se algo te deixou mal, dá pra ver na sua cara ou você consegue esconder bem?",
+   "dim": "P2",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES10",
+   "tipo": "escala",
+   "prioridade": 3,
+   "texto": "Consigo pensar com calma mesmo quando estou irritado(a).",
+   "explica": "No meio de uma discussão, você ainda consegue raciocinar direito ou a raiva toma conta?",
+   "dim": "P2",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES11",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "Antes de escolher algo, gosto de comparar preços, dados ou opiniões.",
+   "explica": "Tipo antes de comprar um celular: você pesquisa, compara e lê avaliação, ou compra o que te agradou?",
+   "dim": "P2",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES12",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "As pessoas já me disseram que eu sou frio(a) ou racional demais.",
+   "explica": "Já ouviu de alguém que você 'não sente nada' ou que 'só pensa'?",
+   "dim": "P2",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES13",
+   "tipo": "escala",
+   "prioridade": 3,
+   "texto": "Minhas melhores ideias aparecem quando eu paro de forçar.",
+   "explica": "Sabe quando a ideia vem no banho ou andando pela casa, e não sentado(a) tentando? É assim com você?",
+   "dim": "P3",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES14",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "Planos muito detalhados me deixam preso(a).",
+   "explica": "Quando alguém monta um roteiro de hora em hora, isso te tranquiliza ou te sufoca?",
+   "dim": "P3",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES15",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "Eu costumo resolver as coisas em cima da hora e geralmente dá certo.",
+   "explica": "Trabalho pra amanhã, prova na semana: você faz na véspera e mesmo assim se sai bem?",
+   "dim": "P3",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES16",
+   "tipo": "escala",
+   "prioridade": 3,
+   "texto": "Gosto de ter uma rotina fixa.",
+   "explica": "Acordar no mesmo horário, fazer as coisas na mesma ordem: isso te faz bem?",
+   "dim": "P3",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES17",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "Faço listas ou cronogramas para organizar o que preciso fazer.",
+   "explica": "Você anota tarefas, usa agenda ou aplicativo pra se organizar?",
+   "dim": "P3",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES18",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "Meu quarto ou minha mesa costumam estar organizados.",
+   "explica": "Se alguém abrir seu quarto agora, vai encontrar tudo no lugar ou um caos?",
+   "dim": "P3",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES19",
+   "tipo": "escala",
+   "prioridade": 2,
+   "texto": "A opinião de uma pessoa específica consegue mudar o meu dia inteiro.",
+   "explica": "Se alguém importante pra você (pai, mãe, amigo, crush, chefe) te elogia ou te critica, isso muda seu humor o dia todo?",
+   "dim": "P4",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES20",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "Fico inseguro(a) quando alguém importante demora pra me responder.",
+   "explica": "Mandou mensagem, a pessoa visualizou e não respondeu. Isso fica na sua cabeça?",
+   "dim": "P4",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES21",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "Eu me esforço mais quando tem alguém que eu admiro me olhando.",
+   "explica": "Tipo jogar melhor quando alguém especial está assistindo.",
+   "dim": "P4",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES22",
+   "tipo": "escala",
+   "prioridade": 3,
+   "texto": "Prefiro resolver as coisas sozinho(a) a pedir ajuda.",
+   "explica": "Travou num problema: você pede ajuda logo ou insiste sozinho(a) até resolver?",
+   "dim": "P4",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES23",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "Se um amigo próximo se afastasse, eu seguiria a vida sem muito drama.",
+   "explica": "Se um amigo de verdade sumisse aos poucos, você sofreria muito ou entenderia e seguiria?",
+   "dim": "P4",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES24",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "Não preciso que ninguém me diga que fiz um bom trabalho.",
+   "explica": "Você sabe quando mandou bem, mesmo que ninguém comente?",
+   "dim": "P4",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES25",
+   "tipo": "escala",
+   "prioridade": 3,
+   "texto": "Quando algo me provoca, eu reajo na hora.",
+   "explica": "Alguém te provocou ou foi injusto: você responde na hora ou deixa pra depois?",
+   "dim": "P5",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES26",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "Minhas emoções sobem e descem rápido.",
+   "explica": "Num mesmo dia você vai do muito feliz ao muito irritado(a) com facilidade?",
+   "dim": "P5",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES27",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "Eu fico muito agitado(a) em jogo, disputa ou discussão.",
+   "explica": "Jogando videogame, futebol ou discutindo, você esquenta?",
+   "dim": "P5",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES28",
+   "tipo": "escala",
+   "prioridade": 3,
+   "texto": "Sou difícil de tirar do sério.",
+   "explica": "As pessoas precisam se esforçar muito pra te deixar bravo(a)?",
+   "dim": "P5",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES29",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "Em situações de pressão, as pessoas me descrevem como tranquilo(a).",
+   "explica": "Prova difícil, jogo decisivo, problema sério: os outros te veem calmo(a)?",
+   "dim": "P5",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES30",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "Raramente levanto a voz.",
+   "explica": "Você quase nunca grita, mesmo quando está bravo(a)?",
+   "dim": "P5",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES31",
+   "tipo": "escala",
+   "prioridade": 3,
+   "texto": "Elogio de verdade quando alguém manda bem, mesmo sendo meu rival.",
+   "explica": "Se aquela pessoa que compete com você faz algo incrível, você reconhece de coração?",
+   "dim": "P6",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES32",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "Percebo rápido quando alguém está mal, mesmo sem a pessoa falar.",
+   "explica": "Você percebe pelo jeito, pelo olhar ou pela mensagem que um amigo não está bem?",
+   "dim": "P6",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES33",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "Prefiro perder uma discussão a magoar alguém de quem gosto.",
+   "explica": "Numa briga com quem você ama, você para antes de machucar, mesmo tendo razão?",
+   "dim": "P6",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES34",
+   "tipo": "escala",
+   "prioridade": 3,
+   "texto": "Prefiro ser direto(a) e duro(a) a poupar o sentimento de alguém.",
+   "explica": "Se o trabalho do amigo está ruim, você fala na lata ou suaviza?",
+   "dim": "P6",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES35",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "Não tenho paciência com quem é lento ou erra muito.",
+   "explica": "Quando alguém demora pra entender ou erra de novo, você se irrita?",
+   "dim": "P6",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES36",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "Acho que muita gente hoje é sensível demais.",
+   "explica": "Você sente que as pessoas se ofendem fácil demais com qualquer coisa?",
+   "dim": "P6",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES37",
+   "tipo": "escala",
+   "prioridade": 3,
+   "texto": "Num trabalho em grupo, quero que a ideia principal seja a minha.",
+   "explica": "Na hora de decidir o tema ou o caminho do trabalho, você quer que seja a sua ideia?",
+   "dim": "C1",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES38",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "Quando dá certo, gosto que saibam que fui eu.",
+   "explica": "Resolveu um problema grande: você quer que as pessoas saibam que foi você?",
+   "dim": "C1",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES39",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "Nos momentos decisivos, quero a responsabilidade comigo.",
+   "explica": "Último pênalti, última pergunta valendo tudo: você quer ser o(a) escolhido(a)?",
+   "dim": "C1",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES40",
+   "tipo": "escala",
+   "prioridade": 3,
+   "texto": "Me satisfaz mais ajudar alguém a brilhar do que brilhar.",
+   "explica": "Ver um amigo ganhar algo porque você ajudou te deixa mais feliz que ganhar sozinho(a)?",
+   "dim": "C1",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES41",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "Não ligo de ficar nos bastidores se o resultado for bom.",
+   "explica": "Se o projeto deu certo mas ninguém sabe que você fez metade, tudo bem pra você?",
+   "dim": "C1",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES42",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "Em grupo, eu costumo organizar e deixar o outro apresentar.",
+   "explica": "No trabalho de escola, você monta os slides e deixa outra pessoa falar?",
+   "dim": "C1",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES43",
+   "tipo": "escala",
+   "prioridade": 3,
+   "texto": "Em momentos decisivos, confio mais no instinto do que na análise.",
+   "explica": "Na hora H, você vai no 'sinto que é isso' ou para pra pensar em tudo?",
+   "dim": "C2",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES44",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "Muitas vezes faço a coisa certa sem saber explicar por quê.",
+   "explica": "Já acertou algo e quando perguntaram como, você só disse 'sei lá, senti'?",
+   "dim": "C2",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES45",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "Pensar demais me atrapalha.",
+   "explica": "Quando você pensa muito antes de agir, você erra mais?",
+   "dim": "C2",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES46",
+   "tipo": "escala",
+   "prioridade": 3,
+   "texto": "Antes de agir, gosto de prever os cenários possíveis.",
+   "explica": "Antes de uma conversa difícil, você imagina tudo que a pessoa pode responder?",
+   "dim": "C2",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES47",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "Eu estudo o adversário (ou a prova) antes de enfrentar.",
+   "explica": "Antes de jogar contra alguém ou fazer uma prova, você pesquisa como ela costuma ser?",
+   "dim": "C2",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES48",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "Gosto de entender o porquê das coisas antes de fazer.",
+   "explica": "Quando te ensinam algo, você precisa entender a lógica ou só faz?",
+   "dim": "C2",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES49",
+   "tipo": "escala",
+   "prioridade": 2,
+   "texto": "Prefiro que o ambiente se adapte a mim do que eu me adaptar a ele.",
+   "explica": "Num lugar novo, você muda seu jeito ou espera as pessoas se acostumarem com você?",
+   "dim": "C3",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES50",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "Quando entro num grupo, as coisas começam a girar em volta do meu jeito.",
+   "explica": "Depois de um tempo num grupo, as piadas, os rolês e as decisões ficam com a sua cara?",
+   "dim": "C3",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES51",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "Se eu sei que estou certo(a), não mudo de ideia nem com pressão.",
+   "explica": "Todo mundo discorda, mas você tem certeza: você segura firme?",
+   "dim": "C3",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES52",
+   "tipo": "escala",
+   "prioridade": 3,
+   "texto": "Mudo meu estilo sem drama quando o contexto pede outra coisa.",
+   "explica": "Se o jeito que você joga ou trabalha não está funcionando ali, você muda fácil?",
+   "dim": "C3",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES53",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "Consigo funcionar bem em qualquer função que me derem.",
+   "explica": "Te colocam de goleiro, de líder, de ajudante: você se vira em qualquer uma?",
+   "dim": "C3",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES54",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "Observo o que o grupo precisa antes de decidir meu papel.",
+   "explica": "Antes de escolher o que fazer num grupo, você vê o que está faltando?",
+   "dim": "C3",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES55",
+   "tipo": "escala",
+   "prioridade": 3,
+   "texto": "Uma das minhas maiores motivações é provar que alguém estava errado sobre mim.",
+   "explica": "Já treinou ou estudou com raiva de alguém que duvidou de você?",
+   "dim": "C4",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES56",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "Ganhar de uma pessoa específica me motiva mais do que ganhar de qualquer um.",
+   "explica": "Tem aquela pessoa que, se você ganhar dela, vale mais que um campeonato?",
+   "dim": "C4",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES57",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "Se ninguém visse meu esforço, eu perderia parte da vontade.",
+   "explica": "Se ninguém nunca soubesse que você treinou ou estudou tanto, você continuaria igual?",
+   "dim": "C4",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES58",
+   "tipo": "escala",
+   "prioridade": 3,
+   "texto": "Eu continuaria fazendo o que amo mesmo se ninguém nunca visse.",
+   "explica": "Se ninguém soubesse que você desenha, joga ou canta, você faria do mesmo jeito?",
+   "dim": "C4",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES59",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "O que me move é o prazer de fazer, não o prêmio.",
+   "explica": "Você joga, cria ou estuda porque gosta do processo, mais do que pelo troféu?",
+   "dim": "C4",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES60",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "Não preciso de rival pra dar meu máximo.",
+   "explica": "Mesmo sem ninguém pra superar, você se puxa ao limite?",
+   "dim": "C4",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES61",
+   "tipo": "escala",
+   "prioridade": 3,
+   "texto": "Quando perco, minha primeira pergunta é: o que eu ainda não sei fazer?",
+   "explica": "Depois de perder, você pensa no que aprender ou em quem teve culpa?",
+   "dim": "C5",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES62",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "Gosto de desafios que eu ainda não consigo vencer.",
+   "explica": "Fase difícil de jogo, matéria difícil: isso te atrai ou te afasta?",
+   "dim": "C5",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES63",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "Críticas duras me ajudam mais do que elogios.",
+   "explica": "Quando alguém aponta seu erro sem dó, você usa aquilo pra melhorar?",
+   "dim": "C5",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES64",
+   "tipo": "escala",
+   "prioridade": 1,
+   "texto": "Tem gente que nasce boa em certas coisas e não adianta treinar.",
+   "explica": "Você acha que talento é algo que a pessoa tem ou não tem?",
+   "dim": "C5",
+   "sinal": -1,
+   "nucleo": true
+  },
+  {
+   "id": "ES65",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "Quando alguém é muito melhor que eu numa coisa, prefiro mudar de área.",
+   "explica": "Se você descobre que tem alguém muito acima de você, você procura outra coisa pra ser bom?",
+   "dim": "C5",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES66",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "Eu evito tentar coisas em que posso passar vergonha.",
+   "explica": "Karaokê, dança, esporte novo: você evita pra não pagar mico?",
+   "dim": "C5",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES67",
+   "tipo": "escala",
+   "prioridade": 3,
+   "texto": "Prefiro tentar a jogada impossível a fazer a jogada segura.",
+   "explica": "No jogo, você arrisca o drible difícil ou toca de lado?",
+   "dim": "C6",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES68",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "Gosto de apostar alto quando o prêmio é grande, mesmo com chance pequena.",
+   "explica": "Se tivesse 10% de chance de ganhar muito, você arriscaria?",
+   "dim": "C6",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES69",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "Fico entediado(a) quando tudo é previsível.",
+   "explica": "Rotina sem surpresa te cansa?",
+   "dim": "C6",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "ES70",
+   "tipo": "escala",
+   "prioridade": 3,
+   "texto": "Eficiência vale mais do que espetáculo.",
+   "explica": "Ganhar de 1 a 0 jogando feio é melhor que perder jogando bonito?",
+   "dim": "C6",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES71",
+   "tipo": "escala",
+   "prioridade": 4,
+   "texto": "Antes de arriscar, preciso ter quase certeza.",
+   "explica": "Você só se joga numa ideia quando tem quase certeza de que vai dar certo?",
+   "dim": "C6",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "ES72",
+   "tipo": "escala",
+   "prioridade": 5,
+   "texto": "Prefiro um ganho pequeno garantido a um grande incerto.",
+   "explica": "R$ 100 garantidos ou 50% de chance de R$ 300?",
+   "dim": "C6",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "SW01",
+   "tipo": "swipe",
+   "prioridade": 3,
+   "texto": "Falo com estranhos sem problema.",
+   "explica": "Na fila, no ônibus, numa festa: puxar papo com quem você não conhece é tranquilo?",
+   "dim": "P1",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "SW02",
+   "tipo": "swipe",
+   "prioridade": 4,
+   "texto": "Prefiro ficar no canto da festa.",
+   "explica": "Numa festa, você fica mais num cantinho com poucas pessoas?",
+   "dim": "P1",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "SW03",
+   "tipo": "swipe",
+   "prioridade": 3,
+   "texto": "Sou uma pessoa sensível.",
+   "explica": "As coisas te tocam fácil, pro bem e pro mal?",
+   "dim": "P2",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "SW04",
+   "tipo": "swipe",
+   "prioridade": 4,
+   "texto": "Sou prático(a) acima de tudo.",
+   "explica": "Você resolve as coisas sem se prender muito ao que está sentindo?",
+   "dim": "P2",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "SW05",
+   "tipo": "swipe",
+   "prioridade": 3,
+   "texto": "Improviso bem.",
+   "explica": "Deu tudo errado no plano: você inventa outro na hora?",
+   "dim": "P3",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "SW06",
+   "tipo": "swipe",
+   "prioridade": 4,
+   "texto": "Sigo minha agenda à risca.",
+   "explica": "Se está marcado, você cumpre no horário?",
+   "dim": "P3",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "SW07",
+   "tipo": "swipe",
+   "prioridade": 3,
+   "texto": "Preciso de alguém pra dividir as coisas boas e ruins.",
+   "explica": "Aconteceu algo: você precisa contar pra alguém logo?",
+   "dim": "P4",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "SW08",
+   "tipo": "swipe",
+   "prioridade": 4,
+   "texto": "Eu me basto.",
+   "explica": "Você fica bem sozinho(a), sem precisar de ninguém do lado?",
+   "dim": "P4",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "SW09",
+   "tipo": "swipe",
+   "prioridade": 3,
+   "texto": "Explodo fácil.",
+   "explica": "Você perde a paciência rápido?",
+   "dim": "P5",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "SW10",
+   "tipo": "swipe",
+   "prioridade": 4,
+   "texto": "Sou zen.",
+   "explica": "Você quase nunca se estressa?",
+   "dim": "P5",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "SW11",
+   "tipo": "swipe",
+   "prioridade": 3,
+   "texto": "Sou de abraçar, cuidar, acolher.",
+   "explica": "Você é aquela pessoa que cuida dos amigos?",
+   "dim": "P6",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "SW12",
+   "tipo": "swipe",
+   "prioridade": 4,
+   "texto": "Sou casca-grossa.",
+   "explica": "Você é mais duro(a) e seco(a) no jeito de tratar?",
+   "dim": "P6",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "SW13",
+   "tipo": "swipe",
+   "prioridade": 3,
+   "texto": "Quero ser o destaque.",
+   "explica": "Você gosta de ser o nome principal?",
+   "dim": "C1",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "SW14",
+   "tipo": "swipe",
+   "prioridade": 4,
+   "texto": "Curto mais dar a assistência do que fazer o gol.",
+   "explica": "Fazer o passe perfeito te dá mais orgulho que marcar?",
+   "dim": "C1",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "SW15",
+   "tipo": "swipe",
+   "prioridade": 3,
+   "texto": "Vou no instinto.",
+   "explica": "Você decide no feeling?",
+   "dim": "C2",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "SW16",
+   "tipo": "swipe",
+   "prioridade": 4,
+   "texto": "Penso bastante antes de agir.",
+   "explica": "Você para e analisa antes?",
+   "dim": "C2",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "SW17",
+   "tipo": "swipe",
+   "prioridade": 3,
+   "texto": "Gosto de mandar.",
+   "explica": "Você gosta de ser quem decide?",
+   "dim": "C3",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "SW18",
+   "tipo": "swipe",
+   "prioridade": 4,
+   "texto": "Sou flexível.",
+   "explica": "Você se ajusta fácil ao que os outros querem?",
+   "dim": "C3",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "SW19",
+   "tipo": "swipe",
+   "prioridade": 3,
+   "texto": "Gosto de plateia.",
+   "explica": "Ter gente olhando te dá gás?",
+   "dim": "C4",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "SW20",
+   "tipo": "swipe",
+   "prioridade": 4,
+   "texto": "Faço por mim, não pelos outros.",
+   "explica": "Seus objetivos são seus, não pra mostrar pra ninguém?",
+   "dim": "C4",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "SW21",
+   "tipo": "swipe",
+   "prioridade": 3,
+   "texto": "Erro pra mim é aula.",
+   "explica": "Quando erra, você aprende algo?",
+   "dim": "C5",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "SW22",
+   "tipo": "swipe",
+   "prioridade": 4,
+   "texto": "Talento é de nascença.",
+   "explica": "Ou a pessoa nasce boa ou não nasce?",
+   "dim": "C5",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "SW23",
+   "tipo": "swipe",
+   "prioridade": 3,
+   "texto": "Adoro risco.",
+   "explica": "Arriscar te dá prazer?",
+   "dim": "C6",
+   "sinal": 1,
+   "nucleo": false
+  },
+  {
+   "id": "SW24",
+   "tipo": "swipe",
+   "prioridade": 4,
+   "texto": "Prefiro o garantido.",
+   "explica": "Na dúvida, você fica no seguro?",
+   "dim": "C6",
+   "sinal": -1,
+   "nucleo": false
+  },
+  {
+   "id": "VA01",
+   "tipo": "validade",
+   "prioridade": 1,
+   "texto": "Nunca senti inveja de ninguém.",
+   "explica": "Inveja é aquela vontade de ter o que o outro tem. Responda com sinceridade: nunca, nem um pouquinho?",
+   "nucleo": true
+  },
+  {
+   "id": "VA02",
+   "tipo": "validade",
+   "prioridade": 2,
+   "texto": "Nunca falei mal de alguém pelas costas.",
+   "explica": "Nem um comentário quando a pessoa não estava?",
+   "nucleo": false
+  },
+  {
+   "id": "VA03",
+   "tipo": "validade",
+   "prioridade": 3,
+   "texto": "Sempre cumpro 100% do que prometo.",
+   "explica": "Todas as promessas, sempre, sem nenhuma exceção?",
+   "nucleo": false
+  },
+  {
+   "id": "VA04",
+   "tipo": "validade",
+   "prioridade": 3,
+   "texto": "Nunca perdi a paciência com ninguém.",
+   "explica": "Nem com irmão, pai, mãe ou amigo?",
+   "nucleo": false
+  },
+  {
+   "id": "VA05",
+   "tipo": "validade",
+   "prioridade": 4,
+   "texto": "Gosto de todas as pessoas que conheço.",
+   "explica": "Todas, sem exceção?",
+   "nucleo": false
+  },
+  {
+   "id": "VA06",
+   "tipo": "validade",
+   "prioridade": 2,
+   "texto": "Nunca contei nem uma mentirinha.",
+   "explica": "Nem aquela 'tô chegando' quando ainda estava em casa?",
+   "nucleo": false
+  },
+  {
+   "id": "VA07",
+   "tipo": "validade",
+   "prioridade": 4,
+   "texto": "Nunca tive vontade de desistir de nada.",
+   "explica": "Nunca, de nada, nem por um segundo?",
+   "nucleo": false
+  },
+  {
+   "id": "VA08",
+   "tipo": "validade",
+   "prioridade": 5,
+   "texto": "Sempre aceito críticas numa boa.",
+   "explica": "Mesmo as injustas? Sempre?",
+   "nucleo": false
+  },
+  {
+   "id": "SL01",
+   "tipo": "slider",
+   "prioridade": 2,
+   "texto": "Depois de uma semana cheia, você recarrega…",
+   "explica": "Imagine a sexta-feira depois de uma semana pesada. O que te devolve a energia?",
+   "dim": "P1",
+   "esquerda": "sozinho(a), em casa",
+   "direita": "saindo com a galera",
+   "nucleo": false
+  },
+  {
+   "id": "SL02",
+   "tipo": "slider",
+   "prioridade": 4,
+   "texto": "Numa sala nova (escola, curso, trabalho)…",
+   "explica": "No primeiro dia num lugar novo, como você costuma estar no fim do dia?",
+   "dim": "P1",
+   "esquerda": "fico na minha, observando",
+   "direita": "já estou conversando com todo mundo",
+   "nucleo": false
+  },
+  {
+   "id": "SL03",
+   "tipo": "slider",
+   "prioridade": 5,
+   "texto": "Seu jeito de falar é mais…",
+   "explica": "Pense em como seus amigos te descreveriam quando você está à vontade.",
+   "dim": "P1",
+   "esquerda": "baixo e pouco",
+   "direita": "alto e muito",
+   "nucleo": false
+  },
+  {
+   "id": "SL04",
+   "tipo": "slider",
+   "prioridade": 3,
+   "texto": "Escolhendo curso ou emprego, você vai mais pela…",
+   "explica": "Se tivesse que escolher hoje o que fazer da vida, o que pesaria mais?",
+   "dim": "P2",
+   "esquerda": "cabeça (salário, lógica, dados)",
+   "direita": "coração (o que você sente)",
+   "nucleo": false
+  },
+  {
+   "id": "SL05",
+   "tipo": "slider",
+   "prioridade": 4,
+   "texto": "Numa discussão, você…",
+   "explica": "Briga com alguém próximo: o que sai primeiro da sua boca?",
+   "dim": "P2",
+   "esquerda": "argumenta com fatos",
+   "direita": "fala o que está sentindo",
+   "nucleo": false
+  },
+  {
+   "id": "SL06",
+   "tipo": "slider",
+   "prioridade": 5,
+   "texto": "Num filme triste, você…",
+   "explica": "Você fica pensando no roteiro ou chora junto?",
+   "dim": "P2",
+   "esquerda": "analiso a história",
+   "direita": "sinto tudo junto com o personagem",
+   "nucleo": false
+  },
+  {
+   "id": "SL07",
+   "tipo": "slider",
+   "prioridade": 2,
+   "texto": "Sua viagem ideal tem…",
+   "explica": "Pense numa viagem de férias com amigos.",
+   "dim": "P3",
+   "esquerda": "roteiro hora por hora",
+   "direita": "nada planejado, decide lá",
+   "nucleo": false
+  },
+  {
+   "id": "SL08",
+   "tipo": "slider",
+   "prioridade": 4,
+   "texto": "Você estuda ou trabalha…",
+   "explica": "Como você costuma fazer as coisas que precisa fazer?",
+   "dim": "P3",
+   "esquerda": "com método e horário fixo",
+   "direita": "no embalo, quando bate a vontade",
+   "nucleo": false
+  },
+  {
+   "id": "SL09",
+   "tipo": "slider",
+   "prioridade": 5,
+   "texto": "Sua mochila ou gaveta é…",
+   "explica": "Abra a sua mochila agora, mentalmente. Como ela está?",
+   "dim": "P3",
+   "esquerda": "tudo no lugar",
+   "direita": "caos (que só eu entendo)",
+   "nucleo": false
+  },
+  {
+   "id": "SL10",
+   "tipo": "slider",
+   "prioridade": 3,
+   "texto": "Quando conquista algo, você quer…",
+   "explica": "Passou na prova, ganhou o jogo, conseguiu o emprego. Primeiro impulso?",
+   "dim": "P4",
+   "esquerda": "curtir sozinho(a)",
+   "direita": "contar pra alguém na hora",
+   "nucleo": false
+  },
+  {
+   "id": "SL11",
+   "tipo": "slider",
+   "prioridade": 2,
+   "texto": "Quando tem um problema, você…",
+   "explica": "Algo deu errado na sua vida. O que você faz primeiro?",
+   "dim": "P4",
+   "esquerda": "resolvo sozinho(a)",
+   "direita": "preciso conversar com alguém",
+   "nucleo": false
+  },
+  {
+   "id": "SL12",
+   "tipo": "slider",
+   "prioridade": 4,
+   "texto": "A opinião dos outros sobre você…",
+   "explica": "Se descobrisse que falaram mal de você, quanto isso pesaria?",
+   "dim": "P4",
+   "esquerda": "quase não me afeta",
+   "direita": "me afeta bastante",
+   "nucleo": false
+  },
+  {
+   "id": "SL13",
+   "tipo": "slider",
+   "prioridade": 3,
+   "texto": "Quando perde um jogo (qualquer jogo)…",
+   "explica": "Videogame, futebol, carta, tanto faz. Como você fica depois de perder?",
+   "dim": "P5",
+   "esquerda": "esqueço rápido",
+   "direita": "fico pistola",
+   "nucleo": false
+  },
+  {
+   "id": "SL14",
+   "tipo": "slider",
+   "prioridade": 4,
+   "texto": "Seu humor no dia a dia é…",
+   "explica": "Pense na última semana.",
+   "dim": "P5",
+   "esquerda": "sempre parecido",
+   "direita": "uma montanha-russa",
+   "nucleo": false
+  },
+  {
+   "id": "SL15",
+   "tipo": "slider",
+   "prioridade": 5,
+   "texto": "Alguém fura a fila na sua frente. Você…",
+   "explica": "Mercado, lanchonete, show.",
+   "dim": "P5",
+   "esquerda": "deixo pra lá",
+   "direita": "falo na hora",
+   "nucleo": false
+  },
+  {
+   "id": "SL16",
+   "tipo": "slider",
+   "prioridade": 3,
+   "texto": "O feedback que você dá é…",
+   "explica": "Um amigo te mostra algo que fez. Como você comenta?",
+   "dim": "P6",
+   "esquerda": "seco e direto",
+   "direita": "cuidadoso e gentil",
+   "nucleo": false
+  },
+  {
+   "id": "SL17",
+   "tipo": "slider",
+   "prioridade": 4,
+   "texto": "Um amigo errou feio. Você…",
+   "explica": "Ele fez besteira e está mal.",
+   "dim": "P6",
+   "esquerda": "falo que ele errou",
+   "direita": "acolho primeiro, falo depois",
+   "nucleo": false
+  },
+  {
+   "id": "SL18",
+   "tipo": "slider",
+   "prioridade": 5,
+   "texto": "Alguém te pede ajuda com algo chato…",
+   "explica": "Mudança, trabalho, favor grande.",
+   "dim": "P6",
+   "esquerda": "ajudo se fizer sentido pra mim",
+   "direita": "ajudo mesmo sem ganhar nada",
+   "nucleo": false
+  },
+  {
+   "id": "SL19",
+   "tipo": "slider",
+   "prioridade": 3,
+   "texto": "Num gol (ou num projeto), você prefere ser…",
+   "explica": "Pense no momento da comemoração.",
+   "dim": "C1",
+   "esquerda": "quem dá o passe",
+   "direita": "quem faz o gol",
+   "nucleo": false
+  },
+  {
+   "id": "SL20",
+   "tipo": "slider",
+   "prioridade": 1,
+   "texto": "Na foto do time campeão, você está…",
+   "explica": "Onde você naturalmente se colocaria?",
+   "dim": "C1",
+   "esquerda": "no fundo, tranquilo(a)",
+   "direita": "no meio, segurando a taça",
+   "nucleo": true
+  },
+  {
+   "id": "SL21",
+   "tipo": "slider",
+   "prioridade": 4,
+   "texto": "Num trabalho em grupo, você é…",
+   "explica": "Qual papel você acaba ocupando quase sempre?",
+   "dim": "C1",
+   "esquerda": "quem faz o grupo funcionar",
+   "direita": "quem apresenta e leva o crédito",
+   "nucleo": false
+  },
+  {
+   "id": "SL22",
+   "tipo": "slider",
+   "prioridade": 3,
+   "texto": "Num jogo de estratégia ou videogame…",
+   "explica": "Xadrez, FIFA, Valorant, carta: como você joga?",
+   "dim": "C2",
+   "esquerda": "penso cada jogada",
+   "direita": "vou no feeling",
+   "nucleo": false
+  },
+  {
+   "id": "SL23",
+   "tipo": "slider",
+   "prioridade": 2,
+   "texto": "Numa prova de múltipla escolha…",
+   "explica": "Quando está em dúvida entre duas alternativas.",
+   "dim": "C2",
+   "esquerda": "faço a conta até ter certeza",
+   "direita": "vou na primeira impressão",
+   "nucleo": false
+  },
+  {
+   "id": "SL24",
+   "tipo": "slider",
+   "prioridade": 5,
+   "texto": "Antes de uma decisão grande…",
+   "explica": "Mudar de escola, de cidade, de emprego.",
+   "dim": "C2",
+   "esquerda": "listo prós e contras",
+   "direita": "sinto e decido",
+   "nucleo": false
+  },
+  {
+   "id": "SL25",
+   "tipo": "slider",
+   "prioridade": 3,
+   "texto": "Num time novo, você…",
+   "explica": "Pode ser time de futebol, de trabalho ou de jogo online.",
+   "dim": "C3",
+   "esquerda": "me encaixo no estilo do time",
+   "direita": "faço o time jogar do meu jeito",
+   "nucleo": false
+  },
+  {
+   "id": "SL26",
+   "tipo": "slider",
+   "prioridade": 4,
+   "texto": "Regras que não fazem sentido…",
+   "explica": "Na escola, no trabalho ou em casa.",
+   "dim": "C3",
+   "esquerda": "me adapto e sigo",
+   "direita": "bato de frente",
+   "nucleo": false
+  },
+  {
+   "id": "SL27",
+   "tipo": "slider",
+   "prioridade": 5,
+   "texto": "No grupo de amigos, quem escolhe o rolê?",
+   "explica": "Sábado à noite, o que fazer.",
+   "dim": "C3",
+   "esquerda": "vou no que o grupo quiser",
+   "direita": "eu decido",
+   "nucleo": false
+  },
+  {
+   "id": "SL28",
+   "tipo": "slider",
+   "prioridade": 3,
+   "texto": "O que mais te faz treinar ou estudar?",
+   "explica": "Seja sincero(a): o que te tira da cama?",
+   "dim": "C4",
+   "esquerda": "gostar do que faço",
+   "direita": "querer mostrar pros outros",
+   "nucleo": false
+  },
+  {
+   "id": "SL29",
+   "tipo": "slider",
+   "prioridade": 4,
+   "texto": "Ter um rival…",
+   "explica": "Alguém que te faz querer ser melhor.",
+   "dim": "C4",
+   "esquerda": "não preciso de um",
+   "direita": "preciso de alguém pra superar",
+   "nucleo": false
+  },
+  {
+   "id": "SL30",
+   "tipo": "slider",
+   "prioridade": 5,
+   "texto": "Reconhecimento é…",
+   "explica": "Elogio, curtida, troféu, nota.",
+   "dim": "C4",
+   "esquerda": "bom, mas dispensável",
+   "direita": "essencial pra mim",
+   "nucleo": false
+  },
+  {
+   "id": "SL31",
+   "tipo": "slider",
+   "prioridade": 2,
+   "texto": "Quando algo é muito difícil…",
+   "explica": "Aquela matéria, aquele esporte, aquele jogo.",
+   "dim": "C5",
+   "esquerda": "talvez não seja pra mim",
+   "direita": "é só questão de treino",
+   "nucleo": false
+  },
+  {
+   "id": "SL32",
+   "tipo": "slider",
+   "prioridade": 4,
+   "texto": "Quando recebe uma crítica…",
+   "explica": "Professor, chefe, técnico ou amigo apontou um erro.",
+   "dim": "C5",
+   "esquerda": "me sinto atacado(a)",
+   "direita": "anoto e uso",
+   "nucleo": false
+  },
+  {
+   "id": "SL33",
+   "tipo": "slider",
+   "prioridade": 1,
+   "texto": "Quando alguém te supera…",
+   "explica": "Alguém mais novo ou mais fraco passou você.",
+   "dim": "C5",
+   "esquerda": "me sinto menor",
+   "direita": "quero aprender com ele",
+   "nucleo": true
+  },
+  {
+   "id": "SL34",
+   "tipo": "slider",
+   "prioridade": 1,
+   "texto": "No pênalti decisivo, você…",
+   "explica": "Final do campeonato, tudo valendo.",
+   "dim": "C6",
+   "esquerda": "bato no canto seguro",
+   "direita": "tento a cavadinha",
+   "nucleo": true
+  },
+  {
+   "id": "SL35",
+   "tipo": "slider",
+   "prioridade": 4,
+   "texto": "Com dinheiro sobrando, você…",
+   "explica": "Imagine que caiu um dinheiro extra.",
+   "dim": "C6",
+   "esquerda": "guardo",
+   "direita": "invisto em algo arriscado",
+   "nucleo": false
+  },
+  {
+   "id": "SL36",
+   "tipo": "slider",
+   "prioridade": 5,
+   "texto": "Caminho pra casa…",
+   "explica": "Sabe aquele trajeto que você faz todo dia?",
+   "dim": "C6",
+   "esquerda": "sempre o mesmo",
+   "direita": "testo caminhos novos",
+   "nucleo": false
+  },
+  {
+   "id": "EF01",
+   "tipo": "escolha",
+   "prioridade": 2,
+   "texto": "Qual frase é mais você?",
+   "explica": "As duas são qualidades. Qual combina mais com o que as pessoas falam de você? As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Eu animo qualquer ambiente.",
+    "dim": "P1",
+    "alvo": 9
+   },
+   "b": {
+    "texto": "Eu sou quem todo mundo procura pra desabafar.",
+    "dim": "P6",
+    "alvo": 9
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF02",
+   "tipo": "escolha",
+   "prioridade": 3,
+   "texto": "Qual frase é mais você?",
+   "explica": "Pense em como você lida com a semana. As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Eu tenho um plano para quase tudo.",
+    "dim": "P3",
+    "alvo": 1
+   },
+   "b": {
+    "texto": "Eu me viro bem em qualquer imprevisto.",
+    "dim": "C3",
+    "alvo": 1
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF03",
+   "tipo": "escolha",
+   "prioridade": 1,
+   "texto": "Qual frase é mais você?",
+   "explica": "As duas são boas. Qual é mais o seu jeito? As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Eu decido com a cabeça fria.",
+    "dim": "P2",
+    "alvo": 1
+   },
+   "b": {
+    "texto": "Eu sinto as coisas com intensidade, e isso me move.",
+    "dim": "P2",
+    "alvo": 9
+   },
+   "nucleo": true
+  },
+  {
+   "id": "EF04",
+   "tipo": "escolha",
+   "prioridade": 2,
+   "texto": "Qual frase é mais você?",
+   "explica": "Pense nos seus melhores momentos em grupo. As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Eu brilho nos momentos decisivos.",
+    "dim": "C1",
+    "alvo": 9
+   },
+   "b": {
+    "texto": "Eu faço os outros renderem mais.",
+    "dim": "C1",
+    "alvo": 1
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF05",
+   "tipo": "escolha",
+   "prioridade": 1,
+   "texto": "Qual frase é mais você?",
+   "explica": "Qual é o seu superpoder? As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Eu leio a situação antes de todo mundo.",
+    "dim": "C2",
+    "alvo": 1
+   },
+   "b": {
+    "texto": "Eu reajo mais rápido que todo mundo.",
+    "dim": "C2",
+    "alvo": 9
+   },
+   "nucleo": true
+  },
+  {
+   "id": "EF06",
+   "tipo": "escolha",
+   "prioridade": 2,
+   "texto": "Qual frase é mais você?",
+   "explica": "Num jogo ou num grupo, qual é você? As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Eu imponho meu ritmo.",
+    "dim": "C3",
+    "alvo": 9
+   },
+   "b": {
+    "texto": "Eu me encaixo em qualquer ritmo.",
+    "dim": "C3",
+    "alvo": 1
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF07",
+   "tipo": "escolha",
+   "prioridade": 1,
+   "texto": "Qual frase é mais você?",
+   "explica": "O que te faz começar e continuar? As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Eu faço pelo prazer de fazer.",
+    "dim": "C4",
+    "alvo": 0
+   },
+   "b": {
+    "texto": "Eu faço pra provar do que sou capaz.",
+    "dim": "C4",
+    "alvo": 9
+   },
+   "nucleo": true
+  },
+  {
+   "id": "EF08",
+   "tipo": "escolha",
+   "prioridade": 2,
+   "texto": "Qual frase é mais você?",
+   "explica": "As duas ganham jogos. Qual é a sua? As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Eu ousaria o impossível.",
+    "dim": "C6",
+    "alvo": 9
+   },
+   "b": {
+    "texto": "Eu não desperdiço chances.",
+    "dim": "C6",
+    "alvo": 1
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF09",
+   "tipo": "escolha",
+   "prioridade": 1,
+   "texto": "Qual frase é mais você?",
+   "explica": "As duas são fortes. Qual é mais você? As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Sou independente: não preciso de ninguém pra seguir em frente.",
+    "dim": "P4",
+    "alvo": 1
+   },
+   "b": {
+    "texto": "Sou leal: dou tudo pelas pessoas que escolhi.",
+    "dim": "P4",
+    "alvo": 9
+   },
+   "nucleo": true
+  },
+  {
+   "id": "EF10",
+   "tipo": "escolha",
+   "prioridade": 1,
+   "texto": "Qual frase é mais você?",
+   "explica": "Num momento tenso, qual é você? As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Mantenho a calma quando todo mundo perde a cabeça.",
+    "dim": "P5",
+    "alvo": 1
+   },
+   "b": {
+    "texto": "Minha energia contagia quando o clima esquenta.",
+    "dim": "P5",
+    "alvo": 9
+   },
+   "nucleo": true
+  },
+  {
+   "id": "EF11",
+   "tipo": "escolha",
+   "prioridade": 1,
+   "texto": "Qual frase é mais você?",
+   "explica": "Como você costuma ser sincero(a)? As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Falo a verdade, mesmo que doa.",
+    "dim": "P6",
+    "alvo": 1
+   },
+   "b": {
+    "texto": "Sei falar a verdade sem machucar.",
+    "dim": "P6",
+    "alvo": 8
+   },
+   "nucleo": true
+  },
+  {
+   "id": "EF12",
+   "tipo": "escolha",
+   "prioridade": 2,
+   "texto": "Qual frase é mais você?",
+   "explica": "As duas são maduras. Qual é você? As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Aprendo rápido com quem é melhor que eu.",
+    "dim": "C5",
+    "alvo": 9
+   },
+   "b": {
+    "texto": "Conheço meus limites e não perco tempo com o que não é pra mim.",
+    "dim": "C5",
+    "alvo": 2
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF13",
+   "tipo": "escolha",
+   "prioridade": 1,
+   "texto": "Qual frase é mais você?",
+   "explica": "Se tivesse que escolher só uma pra te descrever. As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Sou disciplinado(a).",
+    "dim": "P3",
+    "alvo": 1
+   },
+   "b": {
+    "texto": "Sou criativo(a).",
+    "dim": "P3",
+    "alvo": 9
+   },
+   "nucleo": true
+  },
+  {
+   "id": "EF14",
+   "tipo": "escolha",
+   "prioridade": 1,
+   "texto": "Qual frase é mais você?",
+   "explica": "Qual elogio você mais recebe? As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Sou bom(boa) ouvinte.",
+    "dim": "P1",
+    "alvo": 2
+   },
+   "b": {
+    "texto": "Sou bom(boa) de papo.",
+    "dim": "P1",
+    "alvo": 9
+   },
+   "nucleo": true
+  },
+  {
+   "id": "EF15",
+   "tipo": "escolha",
+   "prioridade": 3,
+   "texto": "Qual frase é mais você?",
+   "explica": "Num grupo que você gosta, onde você se sente melhor? As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Gosto de ser o líder.",
+    "dim": "C3",
+    "alvo": 8
+   },
+   "b": {
+    "texto": "Gosto de ser o braço direito do líder.",
+    "dim": "C1",
+    "alvo": 2
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF16",
+   "tipo": "escolha",
+   "prioridade": 2,
+   "texto": "Qual frase é mais você?",
+   "explica": "Na hora de decidir algo importante. As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Eu escuto meu instinto.",
+    "dim": "C2",
+    "alvo": 9
+   },
+   "b": {
+    "texto": "Eu escuto meu coração.",
+    "dim": "P2",
+    "alvo": 9
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF17",
+   "tipo": "escolha",
+   "prioridade": 3,
+   "texto": "Qual frase é mais você?",
+   "explica": "Daqui a 50 anos, o que você queria que falassem? As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Quero ser lembrado(a) por ter vencido.",
+    "dim": "C4",
+    "alvo": 8
+   },
+   "b": {
+    "texto": "Quero ser lembrado(a) por ter amado o que fiz.",
+    "dim": "C4",
+    "alvo": 1
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF18",
+   "tipo": "escolha",
+   "prioridade": 3,
+   "texto": "Qual frase é mais você?",
+   "explica": "Pense num projeto seu. As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Prefiro um caminho que ninguém tentou.",
+    "dim": "C6",
+    "alvo": 9
+   },
+   "b": {
+    "texto": "Prefiro um caminho que já provou que funciona.",
+    "dim": "C6",
+    "alvo": 1
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF19",
+   "tipo": "escolha",
+   "prioridade": 3,
+   "texto": "Qual frase é mais você?",
+   "explica": "Banco Imobiliário, Uno, truco… As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Sou competitivo(a) até em jogo de tabuleiro.",
+    "dim": "P5",
+    "alvo": 8
+   },
+   "b": {
+    "texto": "Jogo pra me divertir; ganhar é bônus.",
+    "dim": "C4",
+    "alvo": 1
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF20",
+   "tipo": "escolha",
+   "prioridade": 4,
+   "texto": "Qual frase é mais você?",
+   "explica": "Qual é o seu papel natural na galera? As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Eu organizo o grupo.",
+    "dim": "P3",
+    "alvo": 2
+   },
+   "b": {
+    "texto": "Eu animo o grupo.",
+    "dim": "P1",
+    "alvo": 9
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF21",
+   "tipo": "escolha",
+   "prioridade": 4,
+   "texto": "Qual frase é mais você?",
+   "explica": "Na hora de resolver um problema difícil. As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Resolvo melhor sozinho(a).",
+    "dim": "P4",
+    "alvo": 1
+   },
+   "b": {
+    "texto": "Resolvo melhor em dupla.",
+    "dim": "P4",
+    "alvo": 8
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF22",
+   "tipo": "escolha",
+   "prioridade": 4,
+   "texto": "Qual frase é mais você?",
+   "explica": "Num time, qual é você? As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Sou o tipo que muda o jogo.",
+    "dim": "C1",
+    "alvo": 9
+   },
+   "b": {
+    "texto": "Sou o tipo que segura o jogo.",
+    "dim": "C1",
+    "alvo": 2
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF23",
+   "tipo": "escolha",
+   "prioridade": 4,
+   "texto": "Qual frase é mais você?",
+   "explica": "Depois de errar algo. As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Analiso meus erros a fundo.",
+    "dim": "C2",
+    "alvo": 2
+   },
+   "b": {
+    "texto": "Esqueço o erro rápido e sigo em frente.",
+    "dim": "P5",
+    "alvo": 1
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF24",
+   "tipo": "escolha",
+   "prioridade": 2,
+   "texto": "Qual frase é mais você?",
+   "explica": "No trabalho, na escola ou no jogo. As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Gosto de seguir regras claras.",
+    "dim": "C3",
+    "alvo": 2
+   },
+   "b": {
+    "texto": "Gosto de criar minhas próprias regras.",
+    "dim": "C3",
+    "alvo": 9
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF25",
+   "tipo": "escolha",
+   "prioridade": 4,
+   "texto": "Qual frase é mais você?",
+   "explica": "Qual é mais verdade sobre você? As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Me emociono fácil.",
+    "dim": "P2",
+    "alvo": 9
+   },
+   "b": {
+    "texto": "Me controlo fácil.",
+    "dim": "P5",
+    "alvo": 1
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF26",
+   "tipo": "escolha",
+   "prioridade": 4,
+   "texto": "Qual frase é mais você?",
+   "explica": "Pense no seu círculo de amizades. As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Me dou bem com todo tipo de gente.",
+    "dim": "C3",
+    "alvo": 1
+   },
+   "b": {
+    "texto": "Tenho poucos amigos, mas verdadeiros.",
+    "dim": "P1",
+    "alvo": 2
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF27",
+   "tipo": "escolha",
+   "prioridade": 3,
+   "texto": "Qual frase é mais você?",
+   "explica": "Qual palavra te define melhor? As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Sou paciente.",
+    "dim": "P5",
+    "alvo": 1
+   },
+   "b": {
+    "texto": "Sou intenso(a).",
+    "dim": "P5",
+    "alvo": 9
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF28",
+   "tipo": "escolha",
+   "prioridade": 3,
+   "texto": "Qual frase é mais você?",
+   "explica": "Quando alguém do seu grupo erra. As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Sou exigente com os outros.",
+    "dim": "P6",
+    "alvo": 2
+   },
+   "b": {
+    "texto": "Sou compreensivo(a) com os outros.",
+    "dim": "P6",
+    "alvo": 8
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF29",
+   "tipo": "escolha",
+   "prioridade": 4,
+   "texto": "Qual frase é mais você?",
+   "explica": "Quando você rende mais? As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Fico melhor sob pressão.",
+    "dim": "C6",
+    "alvo": 7
+   },
+   "b": {
+    "texto": "Fico melhor com tempo pra me preparar.",
+    "dim": "P3",
+    "alvo": 1
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF30",
+   "tipo": "escolha",
+   "prioridade": 3,
+   "texto": "Qual frase é mais você?",
+   "explica": "Final de campeonato. As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Prefiro ganhar de um jeito bonito.",
+    "dim": "C6",
+    "alvo": 8
+   },
+   "b": {
+    "texto": "Prefiro ganhar de um jeito garantido.",
+    "dim": "C6",
+    "alvo": 2
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF31",
+   "tipo": "escolha",
+   "prioridade": 3,
+   "texto": "Qual frase é mais você?",
+   "explica": "O que mais te puxa pra cima? As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Ter um rival à altura me faz evoluir mais rápido.",
+    "dim": "C4",
+    "alvo": 8
+   },
+   "b": {
+    "texto": "Competir comigo mesmo(a) me faz evoluir mais rápido.",
+    "dim": "C4",
+    "alvo": 1
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF32",
+   "tipo": "escolha",
+   "prioridade": 4,
+   "texto": "Qual frase é mais você?",
+   "explica": "Quando o tempo está correndo. As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Prefiro a ideia certa.",
+    "dim": "C2",
+    "alvo": 1
+   },
+   "b": {
+    "texto": "Prefiro a ideia rápida.",
+    "dim": "C2",
+    "alvo": 9
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF33",
+   "tipo": "escolha",
+   "prioridade": 4,
+   "texto": "Qual frase é mais você?",
+   "explica": "Como seus amigos te veem? As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Sou o tipo que inspira.",
+    "dim": "C1",
+    "alvo": 8
+   },
+   "b": {
+    "texto": "Sou o tipo que apoia.",
+    "dim": "C1",
+    "alvo": 2
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF34",
+   "tipo": "escolha",
+   "prioridade": 5,
+   "texto": "Qual frase é mais você?",
+   "explica": "Qual descrição você ouve mais? As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Meus amigos me descrevem como engraçado(a).",
+    "dim": "P1",
+    "alvo": 8
+   },
+   "b": {
+    "texto": "Meus amigos me descrevem como confiável.",
+    "dim": "P3",
+    "alvo": 2
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF35",
+   "tipo": "escolha",
+   "prioridade": 4,
+   "texto": "Qual frase é mais você?",
+   "explica": "Num jogo ou numa apresentação. As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Gosto de surpreender.",
+    "dim": "C6",
+    "alvo": 8
+   },
+   "b": {
+    "texto": "Gosto de não errar.",
+    "dim": "C6",
+    "alvo": 1
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF36",
+   "tipo": "escolha",
+   "prioridade": 3,
+   "texto": "Qual frase é mais você?",
+   "explica": "Algo muito importante pra você está em jogo. As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Quando algo me importa, peço ajuda sem vergonha.",
+    "dim": "P4",
+    "alvo": 8
+   },
+   "b": {
+    "texto": "Quando algo me importa, dou um jeito sozinho(a).",
+    "dim": "P4",
+    "alvo": 1
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF37",
+   "tipo": "escolha",
+   "prioridade": 5,
+   "texto": "Qual frase é mais você?",
+   "explica": "O que te dá mais orgulho? As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Gosto de ensinar o que sei.",
+    "dim": "P6",
+    "alvo": 8
+   },
+   "b": {
+    "texto": "Gosto de treinar até ser o melhor.",
+    "dim": "C1",
+    "alvo": 8
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF38",
+   "tipo": "escolha",
+   "prioridade": 3,
+   "texto": "Qual frase é mais você?",
+   "explica": "Montando um móvel, aprendendo um jogo novo. As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Prefiro descobrir fazendo.",
+    "dim": "C2",
+    "alvo": 8
+   },
+   "b": {
+    "texto": "Prefiro entender antes de fazer.",
+    "dim": "C2",
+    "alvo": 1
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF39",
+   "tipo": "escolha",
+   "prioridade": 5,
+   "texto": "Qual frase é mais você?",
+   "explica": "Sobre o seu futuro. As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Tenho um sonho bem definido.",
+    "dim": "P3",
+    "alvo": 2
+   },
+   "b": {
+    "texto": "Vou descobrindo o que quero no caminho.",
+    "dim": "P3",
+    "alvo": 8
+   },
+   "nucleo": false
+  },
+  {
+   "id": "EF40",
+   "tipo": "escolha",
+   "prioridade": 1,
+   "texto": "Qual frase é mais você?",
+   "explica": "Imagine que o técnico ou o chefe te trocou de função. As duas frases são qualidades. Escolha a que mais aparece no seu dia a dia; se ficar dividido(a), use 'Um pouco'.",
+   "a": {
+    "texto": "Se me tiram da minha posição, eu reconquisto ela.",
+    "dim": "C3",
+    "alvo": 8
+   },
+   "b": {
+    "texto": "Se me tiram da minha posição, viro o melhor na nova.",
+    "dim": "C3",
+    "alvo": 1
+   },
+   "nucleo": true
+  },
+  {
+   "id": "SI01",
+   "tipo": "situacao",
+   "prioridade": 1,
+   "texto": "Faltam 2 minutos, jogo empatado, a bola chega em você na entrada da área.",
+   "explica": "Imagine uma pelada valendo algo importante pra você. Não precisa entender de futebol: é o momento em que tudo depende de uma decisão sua.",
+   "opcoes": [
+    {
+     "texto": "Chuto. Esse gol é meu.",
+     "efeitos": {
+      "C1": 10,
+      "C6": 7
+     }
+    },
+    {
+     "texto": "Olho em volta e passo pra quem está mais livre.",
+     "efeitos": {
+      "C1": 2,
+      "C2": 2
+     }
+    },
+    {
+     "texto": "Driblo. Se for pra ser, vai ser bonito.",
+     "efeitos": {
+      "C6": 10,
+      "C2": 9
+     }
+    },
+    {
+     "texto": "Seguro a bola e espero a brecha certa.",
+     "efeitos": {
+      "C6": 1,
+      "C2": 2
+     }
+    }
+   ],
+   "nucleo": true
+  },
+  {
+   "id": "SI02",
+   "tipo": "situacao",
+   "prioridade": 2,
+   "texto": "O técnico (ou chefe) muda sua função sem te consultar.",
+   "explica": "Tipo: você sempre foi atacante e te colocam na defesa. Ou sempre foi do atendimento e te mandam pro estoque.",
+   "opcoes": [
+    {
+     "texto": "Aceito e tento virar o melhor nessa nova função.",
+     "efeitos": {
+      "C3": 1,
+      "C5": 9
+     }
+    },
+    {
+     "texto": "Treino em dobro pra provar que ele errou.",
+     "efeitos": {
+      "C4": 9,
+      "C3": 7
+     }
+    },
+    {
+     "texto": "Vou conversar e mostrar que rendo mais na minha.",
+     "efeitos": {
+      "P2": 2,
+      "C2": 1
+     }
+    },
+    {
+     "texto": "Fico chateado(a), mas não falo nada.",
+     "efeitos": {
+      "P4": 7,
+      "P1": 2
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI03",
+   "tipo": "situacao",
+   "prioridade": 1,
+   "texto": "Chega alguém novo no seu grupo que é claramente mais talentoso que você.",
+   "explica": "Na escola, no time, no trabalho ou no jogo online: a pessoa é melhor que você naquilo que você mais gosta.",
+   "opcoes": [
+    {
+     "texto": "Estudo ele até entender o que ele faz de diferente.",
+     "efeitos": {
+      "C5": 10,
+      "P6": 7
+     }
+    },
+    {
+     "texto": "Foi sorte. Ainda vou passar ele.",
+     "efeitos": {
+      "C5": 3,
+      "C4": 9
+     }
+    },
+    {
+     "texto": "Me aproximo. Com ele do lado, o grupo voa.",
+     "efeitos": {
+      "C1": 2,
+      "P4": 8
+     }
+    },
+    {
+     "texto": "Ignoro. Meu caminho é meu.",
+     "efeitos": {
+      "P4": 1,
+      "C4": 1
+     }
+    }
+   ],
+   "nucleo": true
+  },
+  {
+   "id": "SI04",
+   "tipo": "situacao",
+   "prioridade": 2,
+   "texto": "Sexta à noite livre. O que você faz?",
+   "explica": "Sem obrigações, sem prova, sem trabalho. Só você e a sua vontade.",
+   "opcoes": [
+    {
+     "texto": "Rolê com bastante gente.",
+     "efeitos": {
+      "P1": 10
+     }
+    },
+    {
+     "texto": "Algo com uma ou duas pessoas próximas.",
+     "efeitos": {
+      "P1": 4,
+      "P4": 7
+     }
+    },
+    {
+     "texto": "Fico no meu projeto ou no meu treino.",
+     "efeitos": {
+      "P1": 1,
+      "P4": 2
+     }
+    },
+    {
+     "texto": "Decido na hora.",
+     "efeitos": {
+      "P3": 10
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI05",
+   "tipo": "situacao",
+   "prioridade": 1,
+   "texto": "Você erra feio na frente de todo mundo.",
+   "explica": "Tropeçou na apresentação, perdeu o gol feito, respondeu errado em voz alta.",
+   "opcoes": [
+    {
+     "texto": "Rio de mim mesmo(a) e sigo.",
+     "efeitos": {
+      "P5": 2,
+      "P6": 7
+     }
+    },
+    {
+     "texto": "Fico remoendo por dias.",
+     "efeitos": {
+      "P2": 9,
+      "C5": 4
+     }
+    },
+    {
+     "texto": "Fico com raiva e quero revanche na hora.",
+     "efeitos": {
+      "P5": 10,
+      "C4": 8
+     }
+    },
+    {
+     "texto": "Analiso o que deu errado e anoto.",
+     "efeitos": {
+      "P2": 1,
+      "C5": 9
+     }
+    }
+   ],
+   "nucleo": true
+  },
+  {
+   "id": "SI06",
+   "tipo": "situacao",
+   "prioridade": 1,
+   "texto": "Como você se prepara para uma prova importante?",
+   "explica": "Pode ser ENEM, vestibular, concurso, prova da escola ou do trabalho.",
+   "opcoes": [
+    {
+     "texto": "Cronograma, simulados e revisão.",
+     "efeitos": {
+      "P3": 0,
+      "C2": 1
+     }
+    },
+    {
+     "texto": "Na véspera, no embalo.",
+     "efeitos": {
+      "P3": 9,
+      "C6": 8
+     }
+    },
+    {
+     "texto": "Com música, andando pela casa, do meu jeito.",
+     "efeitos": {
+      "P3": 8,
+      "C4": 2
+     }
+    },
+    {
+     "texto": "Em grupo, explicando a matéria pros outros.",
+     "efeitos": {
+      "P1": 8,
+      "P4": 8
+     }
+    }
+   ],
+   "nucleo": true
+  },
+  {
+   "id": "SI07",
+   "tipo": "situacao",
+   "prioridade": 1,
+   "texto": "Num time, qual papel é mais você?",
+   "explica": "Pode ser time de esporte, de trabalho, de escola ou de jogo online.",
+   "opcoes": [
+    {
+     "texto": "O rei: o time gira em volta de mim.",
+     "efeitos": {
+      "C1": 10,
+      "C3": 10
+     }
+    },
+    {
+     "texto": "O cérebro: organizo e faço o outro brilhar.",
+     "efeitos": {
+      "C1": 2,
+      "C2": 2
+     }
+    },
+    {
+     "texto": "O coringa: encaixo onde precisar.",
+     "efeitos": {
+      "C3": 1,
+      "C1": 4
+     }
+    },
+    {
+     "texto": "O fator caos: ninguém prevê, nem eu.",
+     "efeitos": {
+      "C2": 10,
+      "C6": 10
+     }
+    }
+   ],
+   "nucleo": true
+  },
+  {
+   "id": "SI08",
+   "tipo": "situacao",
+   "prioridade": 1,
+   "texto": "Alguém que você admira muito muda de sonho e diz que não precisa mais de você.",
+   "explica": "Pode ser um irmão mais velho, um amigo, um parceiro de dupla ou um ídolo próximo que sempre andou com você.",
+   "opcoes": [
+    {
+     "texto": "Dói, mas vira combustível pra superar essa pessoa.",
+     "efeitos": {
+      "C4": 10,
+      "P5": 8
+     }
+    },
+    {
+     "texto": "Respeito e vou atrás do meu próprio sonho.",
+     "efeitos": {
+      "C4": 1,
+      "P4": 2
+     }
+    },
+    {
+     "texto": "Tento entender o que eu fiz pra perder meu lugar.",
+     "efeitos": {
+      "P4": 10,
+      "C5": 4
+     }
+    },
+    {
+     "texto": "Fico frio(a). Nunca dependi de ninguém.",
+     "efeitos": {
+      "P6": 1,
+      "P4": 0
+     }
+    }
+   ],
+   "nucleo": true
+  },
+  {
+   "id": "SI09",
+   "tipo": "situacao",
+   "prioridade": 2,
+   "texto": "Um amigo pede sua opinião sincera sobre algo que ele fez, e está ruim.",
+   "explica": "Um desenho, uma música, um trabalho, um vídeo. Ele está esperando sua resposta.",
+   "opcoes": [
+    {
+     "texto": "Falo na lata.",
+     "efeitos": {
+      "P6": 1
+     }
+    },
+    {
+     "texto": "Falo a verdade com cuidado e aponto o que melhorar.",
+     "efeitos": {
+      "P6": 7,
+      "P2": 5
+     }
+    },
+    {
+     "texto": "Digo que está bom pra não magoar.",
+     "efeitos": {
+      "P6": 9,
+      "P4": 8
+     }
+    },
+    {
+     "texto": "Mostro na prática como eu faria.",
+     "efeitos": {
+      "C1": 7,
+      "C3": 8
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI10",
+   "tipo": "situacao",
+   "prioridade": 2,
+   "texto": "O que mais te dá prazer numa vitória?",
+   "explica": "Pense numa vitória de verdade: um jogo, uma prova, uma conquista.",
+   "opcoes": [
+    {
+     "texto": "Ver a cara de quem perdeu.",
+     "efeitos": {
+      "C4": 9,
+      "P6": 1
+     }
+    },
+    {
+     "texto": "A jogada em si, o momento.",
+     "efeitos": {
+      "C4": 0,
+      "C2": 8
+     }
+    },
+    {
+     "texto": "Ter provado que o plano funcionou.",
+     "efeitos": {
+      "C2": 0,
+      "P3": 2
+     }
+    },
+    {
+     "texto": "Comemorar junto com o time.",
+     "efeitos": {
+      "P4": 9,
+      "P1": 9
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI11",
+   "tipo": "situacao",
+   "prioridade": 1,
+   "texto": "Você entra num lugar novo: escola, emprego, time.",
+   "explica": "O primeiro dia. Ninguém te conhece ainda.",
+   "opcoes": [
+    {
+     "texto": "Observo tudo antes de me mostrar.",
+     "efeitos": {
+      "P1": 2,
+      "C2": 2
+     }
+    },
+    {
+     "texto": "Chego me apresentando com confiança.",
+     "efeitos": {
+      "P1": 10,
+      "C3": 8
+     }
+    },
+    {
+     "texto": "Procuro quem está sozinho ou por baixo e fico do lado dele.",
+     "efeitos": {
+      "P6": 9,
+      "C1": 2
+     }
+    },
+    {
+     "texto": "Faço o meu. Quem quiser, que venha.",
+     "efeitos": {
+      "P4": 1,
+      "C3": 7
+     }
+    }
+   ],
+   "nucleo": true
+  },
+  {
+   "id": "SI12",
+   "tipo": "situacao",
+   "prioridade": 1,
+   "texto": "Final de campeonato, pressão máxima. Por dentro você está…",
+   "explica": "Não importa qual campeonato: o momento mais importante do ano pra você.",
+   "opcoes": [
+    {
+     "texto": "Gelado(a). É só mais um jogo.",
+     "efeitos": {
+      "P5": 0,
+      "P2": 1
+     }
+    },
+    {
+     "texto": "Elétrico(a), vivo(a), adorando.",
+     "efeitos": {
+      "P5": 9,
+      "C6": 8
+     }
+    },
+    {
+     "texto": "Ansioso(a), mas focado(a) no que eu controlo.",
+     "efeitos": {
+      "P2": 6,
+      "C5": 8
+     }
+    },
+    {
+     "texto": "Em flow. Nem penso.",
+     "efeitos": {
+      "C2": 10,
+      "P3": 9
+     }
+    }
+   ],
+   "nucleo": true
+  },
+  {
+   "id": "SI13",
+   "tipo": "situacao",
+   "prioridade": 2,
+   "texto": "Seu grupo de trabalho está atrasado e ninguém se mexe.",
+   "explica": "Faltam 2 dias pra entrega e o grupo do WhatsApp está em silêncio.",
+   "opcoes": [
+    {
+     "texto": "Assumo e divido as tarefas.",
+     "efeitos": {
+      "C3": 9,
+      "P3": 2
+     }
+    },
+    {
+     "texto": "Faço a minha parte bem feita e pronto.",
+     "efeitos": {
+      "P4": 1,
+      "C1": 5
+     }
+    },
+    {
+     "texto": "Chamo todo mundo pra uma call e animo o grupo.",
+     "efeitos": {
+      "P1": 9,
+      "P4": 8
+     }
+    },
+    {
+     "texto": "Espero alguém tomar a frente.",
+     "efeitos": {
+      "C3": 1,
+      "P1": 2
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI14",
+   "tipo": "situacao",
+   "prioridade": 3,
+   "texto": "Você ganha R$ 500 inesperados.",
+   "explica": "Caiu do céu. Ninguém vai te cobrar o que fez com ele.",
+   "opcoes": [
+    {
+     "texto": "Guardo.",
+     "efeitos": {
+      "C6": 1,
+      "P3": 1
+     }
+    },
+    {
+     "texto": "Invisto em algo que pode render muito (ou nada).",
+     "efeitos": {
+      "C6": 9
+     }
+    },
+    {
+     "texto": "Gasto numa experiência com amigos.",
+     "efeitos": {
+      "P4": 8,
+      "P1": 8
+     }
+    },
+    {
+     "texto": "Compro algo que ajuda no meu objetivo.",
+     "efeitos": {
+      "P3": 2,
+      "C5": 7
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI15",
+   "tipo": "situacao",
+   "prioridade": 3,
+   "texto": "Num jogo online, seu time está perdendo feio.",
+   "explica": "Partida ranqueada, time tomando de lavada.",
+   "opcoes": [
+    {
+     "texto": "Continuo tentando jogadas novas.",
+     "efeitos": {
+      "C5": 8,
+      "C6": 8
+     }
+    },
+    {
+     "texto": "Fico irritado(a) e reclamo no chat.",
+     "efeitos": {
+      "P5": 9,
+      "P6": 2
+     }
+    },
+    {
+     "texto": "Analiso o que o outro time está fazendo.",
+     "efeitos": {
+      "C2": 1
+     }
+    },
+    {
+     "texto": "Animo o time: ainda dá.",
+     "efeitos": {
+      "P6": 8,
+      "P1": 7
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI16",
+   "tipo": "situacao",
+   "prioridade": 3,
+   "texto": "Um professor ou chefe te elogia na frente de todo mundo.",
+   "explica": "Elogio público, em voz alta.",
+   "opcoes": [
+    {
+     "texto": "Adoro, me dá energia.",
+     "efeitos": {
+      "C4": 8,
+      "P1": 8
+     }
+    },
+    {
+     "texto": "Fico sem graça.",
+     "efeitos": {
+      "P1": 1
+     }
+    },
+    {
+     "texto": "Agradeço e já penso no próximo passo.",
+     "efeitos": {
+      "C4": 2,
+      "C5": 8
+     }
+    },
+    {
+     "texto": "Penso: já era hora de perceberem.",
+     "efeitos": {
+      "C3": 8,
+      "C1": 9
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI17",
+   "tipo": "situacao",
+   "prioridade": 3,
+   "texto": "Seu melhor amigo começa a andar mais com outra pessoa.",
+   "explica": "Vocês eram inseparáveis e agora ele vive com outro alguém.",
+   "opcoes": [
+    {
+     "texto": "Converso direto com ele sobre isso.",
+     "efeitos": {
+      "P6": 4,
+      "P2": 4
+     }
+    },
+    {
+     "texto": "Fico mal, mas não falo.",
+     "efeitos": {
+      "P4": 9,
+      "P1": 2
+     }
+    },
+    {
+     "texto": "Sigo a vida, cada um no seu caminho.",
+     "efeitos": {
+      "P4": 1
+     }
+    },
+    {
+     "texto": "Me aproximo dos dois.",
+     "efeitos": {
+      "P6": 8,
+      "C3": 2
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI18",
+   "tipo": "situacao",
+   "prioridade": 2,
+   "texto": "Você tem uma ideia que ninguém do grupo entende.",
+   "explica": "Você vê claramente, mas os outros fazem cara de dúvida.",
+   "opcoes": [
+    {
+     "texto": "Insisto até convencer.",
+     "efeitos": {
+      "C3": 9
+     }
+    },
+    {
+     "texto": "Faço sozinho(a) pra provar que funciona.",
+     "efeitos": {
+      "C4": 8,
+      "P4": 1
+     }
+    },
+    {
+     "texto": "Adapto a ideia pro que o grupo entende.",
+     "efeitos": {
+      "C3": 1,
+      "P6": 7
+     }
+    },
+    {
+     "texto": "Largo a ideia.",
+     "efeitos": {
+      "C5": 3,
+      "C3": 1
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI19",
+   "tipo": "situacao",
+   "prioridade": 3,
+   "texto": "Treino ou estudo marcado, está chovendo e você está sem vontade.",
+   "explica": "Ninguém vai saber se você faltar.",
+   "opcoes": [
+    {
+     "texto": "Vou mesmo assim: combinado é combinado.",
+     "efeitos": {
+      "P3": 0
+     }
+    },
+    {
+     "texto": "Vou se alguém for comigo.",
+     "efeitos": {
+      "P4": 9
+     }
+    },
+    {
+     "texto": "Fico em casa e faço do meu jeito.",
+     "efeitos": {
+      "P3": 8,
+      "C3": 6
+     }
+    },
+    {
+     "texto": "Não vou; amanhã compenso.",
+     "efeitos": {
+      "P3": 9,
+      "C6": 5
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI20",
+   "tipo": "situacao",
+   "prioridade": 2,
+   "texto": "Você descobre que é o(a) pior do grupo em algo.",
+   "explica": "Todo mundo ali faz melhor do que você aquilo que vocês fazem juntos.",
+   "opcoes": [
+    {
+     "texto": "Treino escondido até alcançar.",
+     "efeitos": {
+      "C5": 9,
+      "C4": 7
+     }
+    },
+    {
+     "texto": "Peço pra quem é bom me ensinar.",
+     "efeitos": {
+      "C5": 9,
+      "P4": 7
+     }
+    },
+    {
+     "texto": "Foco no que eu já sou bom.",
+     "efeitos": {
+      "C5": 3,
+      "C3": 2
+     }
+    },
+    {
+     "texto": "Fico desanimado(a) uns dias.",
+     "efeitos": {
+      "P2": 8,
+      "C5": 3
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI21",
+   "tipo": "situacao",
+   "prioridade": 3,
+   "texto": "Num debate, alguém fala uma coisa errada com muita confiança.",
+   "explica": "Na aula, no grupo de amigos ou na reunião.",
+   "opcoes": [
+    {
+     "texto": "Corrijo na hora, com fatos.",
+     "efeitos": {
+      "P2": 1,
+      "P6": 3
+     }
+    },
+    {
+     "texto": "Deixo, não vale a briga.",
+     "efeitos": {
+      "P5": 1,
+      "C3": 2
+     }
+    },
+    {
+     "texto": "Faço uma piada sobre isso.",
+     "efeitos": {
+      "P1": 9,
+      "C6": 7
+     }
+    },
+    {
+     "texto": "Corrijo depois, em particular.",
+     "efeitos": {
+      "P6": 8
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI22",
+   "tipo": "situacao",
+   "prioridade": 3,
+   "texto": "Você tem uma apresentação importante amanhã.",
+   "explica": "Seminário, entrevista de emprego, pitch, discurso.",
+   "opcoes": [
+    {
+     "texto": "Ensaio várias vezes.",
+     "efeitos": {
+      "P3": 1,
+      "C2": 1
+     }
+    },
+    {
+     "texto": "Deixo fluir na hora.",
+     "efeitos": {
+      "P3": 9,
+      "C2": 9
+     }
+    },
+    {
+     "texto": "Treino a postura e o jeito de falar.",
+     "efeitos": {
+      "P1": 8,
+      "C1": 8
+     }
+    },
+    {
+     "texto": "Peço pra alguém assistir e opinar.",
+     "efeitos": {
+      "P4": 8,
+      "C5": 8
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI23",
+   "tipo": "situacao",
+   "prioridade": 3,
+   "texto": "Te oferecem duas vagas: uma segura e mediana, outra incrível mas instável.",
+   "explica": "Pode ser emprego, time ou curso.",
+   "opcoes": [
+    {
+     "texto": "A segura.",
+     "efeitos": {
+      "C6": 1
+     }
+    },
+    {
+     "texto": "A incrível.",
+     "efeitos": {
+      "C6": 9
+     }
+    },
+    {
+     "texto": "A que tem pessoas que eu admiro.",
+     "efeitos": {
+      "P4": 8
+     }
+    },
+    {
+     "texto": "A que me deixa mais livre.",
+     "efeitos": {
+      "P3": 8,
+      "P4": 2
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI24",
+   "tipo": "situacao",
+   "prioridade": 4,
+   "texto": "Pelada com amigos e seu time está ganhando fácil.",
+   "explica": "Jogo sem valer nada, só diversão.",
+   "opcoes": [
+    {
+     "texto": "Tento lances de efeito.",
+     "efeitos": {
+      "C6": 9,
+      "C4": 3
+     }
+    },
+    {
+     "texto": "Dou chance pros outros fazerem gol.",
+     "efeitos": {
+      "C1": 1,
+      "P6": 8
+     }
+    },
+    {
+     "texto": "Faço mais gols, quero o placar máximo.",
+     "efeitos": {
+      "C1": 9,
+      "C4": 7
+     }
+    },
+    {
+     "texto": "Mantenho o jogo sério.",
+     "efeitos": {
+      "P3": 2,
+      "P5": 3
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI25",
+   "tipo": "situacao",
+   "prioridade": 2,
+   "texto": "Alguém te diz: 'duvido você conseguir'.",
+   "explica": "Um amigo, um rival ou até alguém da família.",
+   "opcoes": [
+    {
+     "texto": "Aí é que eu faço.",
+     "efeitos": {
+      "C4": 10,
+      "P5": 7
+     }
+    },
+    {
+     "texto": "Não preciso provar nada.",
+     "efeitos": {
+      "C4": 0
+     }
+    },
+    {
+     "texto": "Penso se vale a pena antes.",
+     "efeitos": {
+      "C2": 1,
+      "C6": 2
+     }
+    },
+    {
+     "texto": "Dou risada e mudo de assunto.",
+     "efeitos": {
+      "P5": 1,
+      "P1": 6
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI26",
+   "tipo": "situacao",
+   "prioridade": 3,
+   "texto": "Você está num lugar novo e não conhece as regras não ditas.",
+   "explica": "Aquele jeito de agir que ninguém explica, mas todo mundo segue.",
+   "opcoes": [
+    {
+     "texto": "Observo e copio o jeito dos outros.",
+     "efeitos": {
+      "C3": 1,
+      "C2": 2
+     }
+    },
+    {
+     "texto": "Sou eu mesmo(a); quem quiser se adapta.",
+     "efeitos": {
+      "C3": 9
+     }
+    },
+    {
+     "texto": "Pergunto pra alguém.",
+     "efeitos": {
+      "P4": 7,
+      "P1": 6
+     }
+    },
+    {
+     "texto": "Vou testando e errando.",
+     "efeitos": {
+      "C2": 8,
+      "C6": 7
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI27",
+   "tipo": "situacao",
+   "prioridade": 3,
+   "texto": "Você erra uma coisa fácil num momento importante.",
+   "explica": "Um pênalti, uma questão que você sabia, uma fala que você tinha decorado.",
+   "opcoes": [
+    {
+     "texto": "Peço pra tentar de novo na próxima.",
+     "efeitos": {
+      "C5": 9,
+      "C6": 8
+     }
+    },
+    {
+     "texto": "Fico remoendo.",
+     "efeitos": {
+      "P2": 9,
+      "C5": 4
+     }
+    },
+    {
+     "texto": "Penso no que deu errado tecnicamente.",
+     "efeitos": {
+      "C2": 1,
+      "C5": 8
+     }
+    },
+    {
+     "texto": "Fico com raiva de mim e de tudo.",
+     "efeitos": {
+      "P5": 10
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI28",
+   "tipo": "situacao",
+   "prioridade": 2,
+   "texto": "Seu time te coloca no banco.",
+   "explica": "Você era titular e agora está fora.",
+   "opcoes": [
+    {
+     "texto": "Treino mais pra voltar.",
+     "efeitos": {
+      "C5": 9,
+      "C4": 7
+     }
+    },
+    {
+     "texto": "Fico frustrado(a) e mostro isso.",
+     "efeitos": {
+      "P5": 8,
+      "C3": 8
+     }
+    },
+    {
+     "texto": "Ajudo de onde estiver.",
+     "efeitos": {
+      "C1": 1,
+      "P6": 8
+     }
+    },
+    {
+     "texto": "Procuro outro time.",
+     "efeitos": {
+      "P4": 1,
+      "C5": 3
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI29",
+   "tipo": "situacao",
+   "prioridade": 4,
+   "texto": "Você tem um dia inteiro livre, sem planos.",
+   "explica": "Nenhum compromisso das 8h às 22h.",
+   "opcoes": [
+    {
+     "texto": "Faço um plano pro dia.",
+     "efeitos": {
+      "P3": 1
+     }
+    },
+    {
+     "texto": "Deixo acontecer.",
+     "efeitos": {
+      "P3": 10
+     }
+    },
+    {
+     "texto": "Chamo alguém.",
+     "efeitos": {
+      "P1": 8,
+      "P4": 8
+     }
+    },
+    {
+     "texto": "Avanço num projeto meu.",
+     "efeitos": {
+      "P4": 1,
+      "C4": 1
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI30",
+   "tipo": "situacao",
+   "prioridade": 4,
+   "texto": "Um colega pede sua ajuda bem na hora em que você está ocupado(a).",
+   "explica": "Você está no meio de algo seu, importante.",
+   "opcoes": [
+    {
+     "texto": "Ajudo na hora.",
+     "efeitos": {
+      "P6": 9
+     }
+    },
+    {
+     "texto": "Digo não, com sinceridade.",
+     "efeitos": {
+      "P6": 3,
+      "P4": 1
+     }
+    },
+    {
+     "texto": "Ajudo, mas fico irritado(a).",
+     "efeitos": {
+      "P5": 7
+     }
+    },
+    {
+     "texto": "Ensino ele a se virar sozinho.",
+     "efeitos": {
+      "P2": 2,
+      "C5": 7
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI31",
+   "tipo": "situacao",
+   "prioridade": 4,
+   "texto": "Num jogo de cartas ou tabuleiro, você está perdendo.",
+   "explica": "Uno, truco, xadrez, Banco Imobiliário.",
+   "opcoes": [
+    {
+     "texto": "Tento uma jogada arriscada.",
+     "efeitos": {
+      "C6": 9
+     }
+    },
+    {
+     "texto": "Jogo seguro pra perder por pouco.",
+     "efeitos": {
+      "C6": 1
+     }
+    },
+    {
+     "texto": "Começo a estudar os outros jogadores.",
+     "efeitos": {
+      "C2": 1
+     }
+    },
+    {
+     "texto": "Perco o interesse.",
+     "efeitos": {
+      "C4": 5,
+      "C5": 3
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI32",
+   "tipo": "situacao",
+   "prioridade": 2,
+   "texto": "Você entra num time onde já existe um craque.",
+   "explica": "Todo mundo passa a bola pra ele. Ele é o nome do time.",
+   "opcoes": [
+    {
+     "texto": "Quero ser melhor que ele.",
+     "efeitos": {
+      "C4": 9,
+      "C1": 9
+     }
+    },
+    {
+     "texto": "Quero jogar com ele e fazer ele brilhar.",
+     "efeitos": {
+      "C1": 1,
+      "P4": 7
+     }
+    },
+    {
+     "texto": "Estudo ele pra aprender.",
+     "efeitos": {
+      "C5": 9,
+      "C2": 2
+     }
+    },
+    {
+     "texto": "Procuro um espaço onde ele não esteja.",
+     "efeitos": {
+      "C3": 2,
+      "C6": 3
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI33",
+   "tipo": "situacao",
+   "prioridade": 2,
+   "texto": "Você recebe uma crítica injusta em público.",
+   "explica": "Na frente da sala, do time ou da equipe.",
+   "opcoes": [
+    {
+     "texto": "Rebato na hora.",
+     "efeitos": {
+      "P5": 9,
+      "C3": 8
+     }
+    },
+    {
+     "texto": "Engulo e resolvo depois.",
+     "efeitos": {
+      "P5": 2,
+      "P6": 6
+     }
+    },
+    {
+     "texto": "Uso como combustível.",
+     "efeitos": {
+      "C4": 9
+     }
+    },
+    {
+     "texto": "Isso me afeta por dias.",
+     "efeitos": {
+      "P4": 9,
+      "P2": 8
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI34",
+   "tipo": "situacao",
+   "prioridade": 4,
+   "texto": "Planejando uma viagem com amigos.",
+   "explica": "Quatro amigos, uma semana, orçamento apertado.",
+   "opcoes": [
+    {
+     "texto": "Faço a planilha.",
+     "efeitos": {
+      "P3": 0,
+      "C3": 7
+     }
+    },
+    {
+     "texto": "Topo o que decidirem.",
+     "efeitos": {
+      "C3": 1,
+      "P4": 7
+     }
+    },
+    {
+     "texto": "Sugiro algo diferente e ousado.",
+     "efeitos": {
+      "C6": 9
+     }
+    },
+    {
+     "texto": "Cuido pra ninguém ficar de fora.",
+     "efeitos": {
+      "P6": 9
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI35",
+   "tipo": "situacao",
+   "prioridade": 4,
+   "texto": "Assistindo a um jogo em que você não torce pra ninguém, você torce por…",
+   "explica": "Uma final qualquer na TV.",
+   "opcoes": [
+    {
+     "texto": "Quem joga mais bonito.",
+     "efeitos": {
+      "C6": 8,
+      "C4": 1
+     }
+    },
+    {
+     "texto": "O azarão.",
+     "efeitos": {
+      "P6": 8,
+      "C1": 3
+     }
+    },
+    {
+     "texto": "O favorito, que joga certo.",
+     "efeitos": {
+      "C6": 2,
+      "C2": 2
+     }
+    },
+    {
+     "texto": "Por quem meus amigos torcem.",
+     "efeitos": {
+      "P4": 8,
+      "C3": 1
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI36",
+   "tipo": "situacao",
+   "prioridade": 3,
+   "texto": "Você vai aprender uma habilidade nova.",
+   "explica": "Um instrumento, um jogo, um esporte, um programa.",
+   "opcoes": [
+    {
+     "texto": "Sigo um passo a passo.",
+     "efeitos": {
+      "P3": 1,
+      "C2": 1
+     }
+    },
+    {
+     "texto": "Fuço até descobrir.",
+     "efeitos": {
+      "C2": 9,
+      "P3": 8
+     }
+    },
+    {
+     "texto": "Assisto quem é bom e copio.",
+     "efeitos": {
+      "C3": 1,
+      "C5": 8
+     }
+    },
+    {
+     "texto": "Faço aula com alguém.",
+     "efeitos": {
+      "P4": 8,
+      "P3": 3
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI37",
+   "tipo": "situacao",
+   "prioridade": 3,
+   "texto": "Você e um amigo disputam a mesma vaga.",
+   "explica": "Só tem uma vaga no time, no estágio ou na bolsa.",
+   "opcoes": [
+    {
+     "texto": "Dou tudo, amizade à parte.",
+     "efeitos": {
+      "C4": 8,
+      "P6": 3
+     }
+    },
+    {
+     "texto": "Fico desconfortável e me seguro.",
+     "efeitos": {
+      "P6": 8,
+      "P4": 8
+     }
+    },
+    {
+     "texto": "Quem for melhor que fique, sem drama.",
+     "efeitos": {
+      "C4": 2,
+      "P5": 1
+     }
+    },
+    {
+     "texto": "Combino com ele de um ajudar o outro.",
+     "efeitos": {
+      "C1": 2,
+      "P6": 8
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI38",
+   "tipo": "situacao",
+   "prioridade": 3,
+   "texto": "Seu time vence, mas você jogou mal.",
+   "explica": "O placar foi bom; você, nem tanto.",
+   "opcoes": [
+    {
+     "texto": "Fico feliz pelo time.",
+     "efeitos": {
+      "C1": 1,
+      "P6": 8
+     }
+    },
+    {
+     "texto": "Fico mal: não fui eu.",
+     "efeitos": {
+      "C1": 9,
+      "C4": 7
+     }
+    },
+    {
+     "texto": "Anoto o que melhorar.",
+     "efeitos": {
+      "C5": 9
+     }
+    },
+    {
+     "texto": "Esqueço; venceu, tá bom.",
+     "efeitos": {
+      "P5": 1,
+      "C5": 4
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI39",
+   "tipo": "situacao",
+   "prioridade": 4,
+   "texto": "Uma regra nova muda tudo no seu jogo favorito.",
+   "explica": "Atualização do jogo, regra nova da escola, mudança no trabalho.",
+   "opcoes": [
+    {
+     "texto": "Aprendo a nova regra e fico melhor.",
+     "efeitos": {
+      "C3": 1,
+      "C5": 9
+     }
+    },
+    {
+     "texto": "Reclamo; estava melhor antes.",
+     "efeitos": {
+      "C3": 8,
+      "C5": 3
+     }
+    },
+    {
+     "texto": "Procuro a brecha da regra.",
+     "efeitos": {
+      "C2": 3,
+      "C6": 8
+     }
+    },
+    {
+     "texto": "Paro de jogar.",
+     "efeitos": {
+      "C4": 4,
+      "C5": 2
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI40",
+   "tipo": "situacao",
+   "prioridade": 5,
+   "texto": "Alguém que você mal conhece te pede um favor grande.",
+   "explica": "Um colega de sala ou de trabalho com quem você quase não fala.",
+   "opcoes": [
+    {
+     "texto": "Ajudo.",
+     "efeitos": {
+      "P6": 9
+     }
+    },
+    {
+     "texto": "Ajudo, se for recíproco.",
+     "efeitos": {
+      "P6": 3,
+      "C2": 2
+     }
+    },
+    {
+     "texto": "Penso bem antes.",
+     "efeitos": {
+      "C2": 1,
+      "C6": 2
+     }
+    },
+    {
+     "texto": "Recuso, com educação.",
+     "efeitos": {
+      "P4": 1,
+      "P6": 4
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI41",
+   "tipo": "situacao",
+   "prioridade": 3,
+   "texto": "Você está ganhando de muito e o adversário está humilhado.",
+   "explica": "Placar elástico, o outro lado está desanimado.",
+   "opcoes": [
+    {
+     "texto": "Paro de forçar.",
+     "efeitos": {
+      "P6": 9
+     }
+    },
+    {
+     "texto": "Continuo; jogo é jogo.",
+     "efeitos": {
+      "P6": 2,
+      "C1": 8
+     }
+    },
+    {
+     "texto": "Aproveito pra testar coisas novas.",
+     "efeitos": {
+      "C5": 8,
+      "C6": 7
+     }
+    },
+    {
+     "texto": "Provoco um pouco.",
+     "efeitos": {
+      "P6": 1,
+      "C4": 8,
+      "P5": 8
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI42",
+   "tipo": "situacao",
+   "prioridade": 4,
+   "texto": "Quando você acorda num dia comum, sua cabeça já está…",
+   "explica": "Os primeiros 5 minutos do dia.",
+   "opcoes": [
+    {
+     "texto": "No plano do dia.",
+     "efeitos": {
+      "P3": 1
+     }
+    },
+    {
+     "texto": "Em qualquer coisa; depende do humor.",
+     "efeitos": {
+      "P3": 9,
+      "P5": 6
+     }
+    },
+    {
+     "texto": "Nas pessoas que vou ver.",
+     "efeitos": {
+      "P4": 8
+     }
+    },
+    {
+     "texto": "No que eu quero conquistar.",
+     "efeitos": {
+      "C1": 8,
+      "C4": 6
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI43",
+   "tipo": "situacao",
+   "prioridade": 5,
+   "texto": "Você descobre um atalho que ninguém usa.",
+   "explica": "Um jeito mais rápido de fazer algo no jogo, na escola ou no trabalho.",
+   "opcoes": [
+    {
+     "texto": "Uso, mas não conto pra ninguém.",
+     "efeitos": {
+      "C1": 8,
+      "C2": 3
+     }
+    },
+    {
+     "texto": "Conto pro grupo.",
+     "efeitos": {
+      "P6": 9,
+      "C1": 2
+     }
+    },
+    {
+     "texto": "Testo várias vezes antes de confiar.",
+     "efeitos": {
+      "C6": 1,
+      "C2": 1
+     }
+    },
+    {
+     "texto": "Uso e já procuro outro.",
+     "efeitos": {
+      "C6": 9,
+      "P3": 8
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI44",
+   "tipo": "situacao",
+   "prioridade": 4,
+   "texto": "Fim de semana de prova e, no mesmo dia, festa de um amigo.",
+   "explica": "Os dois importam.",
+   "opcoes": [
+    {
+     "texto": "Estudo; a festa fica pra próxima.",
+     "efeitos": {
+      "P3": 1,
+      "P1": 3
+     }
+    },
+    {
+     "texto": "Vou na festa e estudo depois.",
+     "efeitos": {
+      "P1": 9,
+      "P3": 9
+     }
+    },
+    {
+     "texto": "Vou um pouco e volto pra estudar.",
+     "efeitos": {
+      "C3": 2,
+      "P3": 4
+     }
+    },
+    {
+     "texto": "Vou se meu melhor amigo for.",
+     "efeitos": {
+      "P4": 9
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI45",
+   "tipo": "situacao",
+   "prioridade": 2,
+   "texto": "O técnico ou chefe pede que você faça exatamente o que ele manda.",
+   "explica": "Sem espaço pra ideia sua.",
+   "opcoes": [
+    {
+     "texto": "Faço; ele sabe o que faz.",
+     "efeitos": {
+      "C3": 1,
+      "C4": 7
+     }
+    },
+    {
+     "texto": "Faço, mas do meu jeito.",
+     "efeitos": {
+      "C3": 8,
+      "C2": 7
+     }
+    },
+    {
+     "texto": "Questiono até entender.",
+     "efeitos": {
+      "C2": 1,
+      "P2": 2
+     }
+    },
+    {
+     "texto": "Faço e depois mostro uma ideia melhor.",
+     "efeitos": {
+      "C5": 8,
+      "C1": 7
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI46",
+   "tipo": "situacao",
+   "prioridade": 3,
+   "texto": "Você conquistou algo importante. A primeira coisa que faz…",
+   "explica": "Passou, ganhou, foi aprovado(a).",
+   "opcoes": [
+    {
+     "texto": "Conto pra todo mundo.",
+     "efeitos": {
+      "P1": 10,
+      "C4": 8
+     }
+    },
+    {
+     "texto": "Conto pra uma pessoa especial.",
+     "efeitos": {
+      "P4": 9
+     }
+    },
+    {
+     "texto": "Fico quieto(a) e curto.",
+     "efeitos": {
+      "P1": 1,
+      "C4": 1
+     }
+    },
+    {
+     "texto": "Já penso no próximo objetivo.",
+     "efeitos": {
+      "C5": 9,
+      "P5": 3
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI47",
+   "tipo": "situacao",
+   "prioridade": 3,
+   "texto": "Algo que você construiu dá errado no último minuto.",
+   "explica": "Um trabalho, um projeto, um plano de semanas.",
+   "opcoes": [
+    {
+     "texto": "Recomeço na hora.",
+     "efeitos": {
+      "C5": 9,
+      "P5": 3
+     }
+    },
+    {
+     "texto": "Fico muito frustrado(a).",
+     "efeitos": {
+      "P5": 9,
+      "P2": 8
+     }
+    },
+    {
+     "texto": "Procuro o culpado.",
+     "efeitos": {
+      "C5": 2,
+      "P6": 2
+     }
+    },
+    {
+     "texto": "Improviso pra salvar.",
+     "efeitos": {
+      "C2": 9,
+      "P3": 9
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "SI48",
+   "tipo": "situacao",
+   "prioridade": 2,
+   "texto": "No grupo, todo mundo concorda com algo que você acha errado.",
+   "explica": "Você é o único que pensa diferente.",
+   "opcoes": [
+    {
+     "texto": "Falo, mesmo sozinho(a).",
+     "efeitos": {
+      "C3": 9,
+      "P6": 3
+     }
+    },
+    {
+     "texto": "Fico quieto(a) pra não criar clima.",
+     "efeitos": {
+      "P4": 8,
+      "C3": 1
+     }
+    },
+    {
+     "texto": "Pergunto com jeito, pra fazerem pensar.",
+     "efeitos": {
+      "P6": 8,
+      "C2": 2
+     }
+    },
+    {
+     "texto": "Deixo errarem e aprenderem.",
+     "efeitos": {
+      "P4": 1,
+      "P6": 3
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "RK01",
+   "tipo": "ranking",
+   "prioridade": 3,
+   "texto": "Ordene: o que mais importa num time?",
+   "explica": "Arraste do mais importante (topo) pro menos importante.",
+   "itens": [
+    {
+     "texto": "Ter um craque que decide",
+     "efeitos": {
+      "C1": 9
+     }
+    },
+    {
+     "texto": "Todo mundo fazer sua parte",
+     "efeitos": {
+      "C1": 1
+     }
+    },
+    {
+     "texto": "Clima bom entre todos",
+     "efeitos": {
+      "P6": 9
+     }
+    },
+    {
+     "texto": "Ter um plano claro",
+     "efeitos": {
+      "P3": 1
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "RK02",
+   "tipo": "ranking",
+   "prioridade": 1,
+   "texto": "Ordene: o que mais te motiva?",
+   "explica": "Pense no que te faz levantar da cama pra treinar, estudar ou trabalhar.",
+   "itens": [
+    {
+     "texto": "Vencer um rival",
+     "efeitos": {
+      "C4": 9
+     }
+    },
+    {
+     "texto": "O prazer de fazer",
+     "efeitos": {
+      "C4": 0
+     }
+    },
+    {
+     "texto": "Evoluir",
+     "efeitos": {
+      "C5": 10
+     }
+    },
+    {
+     "texto": "Ser admirado(a)",
+     "efeitos": {
+      "C4": 8,
+      "P4": 7
+     }
+    }
+   ],
+   "nucleo": true
+  },
+  {
+   "id": "RK03",
+   "tipo": "ranking",
+   "prioridade": 3,
+   "texto": "Ordene: o que você mais valoriza em você?",
+   "explica": "Do que mais te orgulha pro que menos.",
+   "itens": [
+    {
+     "texto": "Inteligência",
+     "efeitos": {
+      "P2": 1
+     }
+    },
+    {
+     "texto": "Coragem",
+     "efeitos": {
+      "C6": 8
+     }
+    },
+    {
+     "texto": "Lealdade",
+     "efeitos": {
+      "P4": 8
+     }
+    },
+    {
+     "texto": "Criatividade",
+     "efeitos": {
+      "P3": 9
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "RK04",
+   "tipo": "ranking",
+   "prioridade": 2,
+   "texto": "Ordene: com a bola no pé, você prefere…",
+   "explica": "Mesmo se você não joga bola: imagine que está com ela.",
+   "itens": [
+    {
+     "texto": "Chutar",
+     "efeitos": {
+      "C1": 9
+     }
+    },
+    {
+     "texto": "Driblar",
+     "efeitos": {
+      "C6": 9
+     }
+    },
+    {
+     "texto": "Passar",
+     "efeitos": {
+      "C1": 1
+     }
+    },
+    {
+     "texto": "Esperar e ler o jogo",
+     "efeitos": {
+      "C2": 1
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "RK05",
+   "tipo": "ranking",
+   "prioridade": 4,
+   "texto": "Ordene seu fim de semana perfeito.",
+   "explica": "Do que você mais quer pro que menos quer.",
+   "itens": [
+    {
+     "texto": "Muita gente e festa",
+     "efeitos": {
+      "P1": 9
+     }
+    },
+    {
+     "texto": "Um projeto meu",
+     "efeitos": {
+      "P4": 1
+     }
+    },
+    {
+     "texto": "Algo novo e arriscado",
+     "efeitos": {
+      "C6": 9
+     }
+    },
+    {
+     "texto": "Descanso planejado",
+     "efeitos": {
+      "P3": 1
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "RK06",
+   "tipo": "ranking",
+   "prioridade": 4,
+   "texto": "Ordene: o que mais te irrita?",
+   "explica": "Do que mais te tira do sério pro que menos.",
+   "itens": [
+    {
+     "texto": "Gente lenta",
+     "efeitos": {
+      "P6": 1
+     }
+    },
+    {
+     "texto": "Gente fria",
+     "efeitos": {
+      "P6": 9
+     }
+    },
+    {
+     "texto": "Regras sem sentido",
+     "efeitos": {
+      "C3": 8
+     }
+    },
+    {
+     "texto": "Imprevistos",
+     "efeitos": {
+      "P3": 1
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "RK07",
+   "tipo": "ranking",
+   "prioridade": 3,
+   "texto": "Ordene: como você quer ser lembrado(a)?",
+   "explica": "Daqui a muitos anos.",
+   "itens": [
+    {
+     "texto": "Como quem venceu",
+     "efeitos": {
+      "C4": 8
+     }
+    },
+    {
+     "texto": "Como quem inspirou",
+     "efeitos": {
+      "C1": 7
+     }
+    },
+    {
+     "texto": "Como quem ajudou",
+     "efeitos": {
+      "C1": 1,
+      "P6": 8
+     }
+    },
+    {
+     "texto": "Como quem criou algo único",
+     "efeitos": {
+      "C6": 8,
+      "C4": 1
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "RK08",
+   "tipo": "ranking",
+   "prioridade": 4,
+   "texto": "Ordene: na pressão, você confia mais em…",
+   "explica": "Momento decisivo, tudo em jogo.",
+   "itens": [
+    {
+     "texto": "No meu instinto",
+     "efeitos": {
+      "C2": 9
+     }
+    },
+    {
+     "texto": "No meu plano",
+     "efeitos": {
+      "C2": 1
+     }
+    },
+    {
+     "texto": "No meu time",
+     "efeitos": {
+      "P4": 8
+     }
+    },
+    {
+     "texto": "Na minha garra",
+     "efeitos": {
+      "P5": 9
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "FI01",
+   "tipo": "fichas",
+   "prioridade": 3,
+   "texto": "Você tem 10 fichas de energia pra semana. Distribua.",
+   "explica": "Cada ficha é um pedaço do seu tempo e da sua energia.",
+   "total": 10,
+   "opcoes": [
+    {
+     "texto": "Treinar ou estudar",
+     "efeitos": {
+      "P3": 2,
+      "C5": 7
+     }
+    },
+    {
+     "texto": "Amigos",
+     "efeitos": {
+      "P4": 8,
+      "P1": 8
+     }
+    },
+    {
+     "texto": "Descansar",
+     "efeitos": {
+      "P5": 2
+     }
+    },
+    {
+     "texto": "Projeto pessoal",
+     "efeitos": {
+      "C4": 1,
+      "P4": 2
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "FI02",
+   "tipo": "fichas",
+   "prioridade": 2,
+   "texto": "Monte seu jogador ideal com 10 pontos.",
+   "explica": "Pode ser jogador de qualquer esporte ou jogo.",
+   "total": 10,
+   "opcoes": [
+    {
+     "texto": "Visão de jogo",
+     "efeitos": {
+      "C2": 1
+     }
+    },
+    {
+     "texto": "Instinto",
+     "efeitos": {
+      "C2": 9
+     }
+    },
+    {
+     "texto": "Força e presença",
+     "efeitos": {
+      "C3": 8
+     }
+    },
+    {
+     "texto": "Técnica e drible",
+     "efeitos": {
+      "C6": 8
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "FI03",
+   "tipo": "fichas",
+   "prioridade": 1,
+   "texto": "O que te faz continuar quando dá vontade de desistir? 10 fichas.",
+   "explica": "Distribua conforme o quanto cada coisa pesa de verdade.",
+   "total": 10,
+   "opcoes": [
+    {
+     "texto": "Provar pros outros",
+     "efeitos": {
+      "C4": 9
+     }
+    },
+    {
+     "texto": "Amor pelo que faço",
+     "efeitos": {
+      "C4": 0
+     }
+    },
+    {
+     "texto": "Alguém que conta comigo",
+     "efeitos": {
+      "P4": 9
+     }
+    },
+    {
+     "texto": "Saber que estou evoluindo",
+     "efeitos": {
+      "C5": 9
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "FI04",
+   "tipo": "fichas",
+   "prioridade": 4,
+   "texto": "Num trabalho em grupo, como você gasta seu tempo? 10 fichas.",
+   "explica": "Pense no último trabalho em grupo que você fez.",
+   "total": 10,
+   "opcoes": [
+    {
+     "texto": "Fazendo a minha parte",
+     "efeitos": {
+      "P4": 2
+     }
+    },
+    {
+     "texto": "Ajudando os outros",
+     "efeitos": {
+      "C1": 1,
+      "P6": 8
+     }
+    },
+    {
+     "texto": "Garantindo que fique do meu jeito",
+     "efeitos": {
+      "C3": 9
+     }
+    },
+    {
+     "texto": "Planejando",
+     "efeitos": {
+      "P3": 1
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "FI05",
+   "tipo": "fichas",
+   "prioridade": 4,
+   "texto": "Seu dinheiro imaginário: 10 fichas.",
+   "explica": "Imagine que cada ficha vale R$ 100.",
+   "total": 10,
+   "opcoes": [
+    {
+     "texto": "Poupança",
+     "efeitos": {
+      "C6": 1
+     }
+    },
+    {
+     "texto": "Investimento arriscado",
+     "efeitos": {
+      "C6": 9
+     }
+    },
+    {
+     "texto": "Experiências com pessoas",
+     "efeitos": {
+      "P4": 8
+     }
+    },
+    {
+     "texto": "Coisas pra evoluir",
+     "efeitos": {
+      "C5": 8
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "FI06",
+   "tipo": "fichas",
+   "prioridade": 3,
+   "texto": "No jogo decisivo, onde está sua mente? 10 fichas.",
+   "explica": "Divida a sua atenção.",
+   "total": 10,
+   "opcoes": [
+    {
+     "texto": "No plano",
+     "efeitos": {
+      "C2": 1
+     }
+    },
+    {
+     "texto": "No momento, no flow",
+     "efeitos": {
+      "C2": 9,
+      "P3": 9
+     }
+    },
+    {
+     "texto": "Na vitória e no troféu",
+     "efeitos": {
+      "C4": 8
+     }
+    },
+    {
+     "texto": "No meu time",
+     "efeitos": {
+      "P4": 8,
+      "C1": 2
+     }
+    }
+   ],
+   "nucleo": false
+  },
+  {
+   "id": "JG01",
+   "tipo": "jogo",
+   "subtipo": "balao",
+   "prioridade": 1,
+   "texto": "Balão do risco: cada toque enche o balão e vale 1 ponto. Ele pode estourar a qualquer momento, e aí você perde os pontos daquele balão. Pare quando quiser.",
+   "explica": "É como apostar: quanto mais você enche, mais ganha, mas pode perder tudo daquele balão. Não existe jeito certo: faça como você faria na vida.",
+   "config": {
+    "baloes": 3,
+    "estouroMin": 4,
+    "estouroMax": 24
+   },
+   "pontuacao": "média de toques nos balões que NÃO estouraram: 0–3 toques → C6=1; 20+ → C6=10 (linear). Peso 1.5. Se estourou e no balão seguinte bombeou MAIS: +0.5 em C6 e C5=7 (peso 0.4).",
+   "nucleo": true
+  },
+  {
+   "id": "JG02",
+   "tipo": "jogo",
+   "subtipo": "agora_ou_depois",
+   "prioridade": 2,
+   "texto": "Agora ou depois? Escolha em cada rodada.",
+   "explica": "Você escolhe entre ganhar algo pequeno agora ou algo maior mais tarde. É como guardar dinheiro ou gastar logo.",
+   "config": {
+    "rodadas": [
+     [
+      "50 pontos agora",
+      "80 pontos daqui a 5 perguntas"
+     ],
+     [
+      "50 pontos agora",
+      "100 pontos daqui a 10 perguntas"
+     ],
+     [
+      "50 pontos agora",
+      "150 pontos daqui a 20 perguntas"
+     ]
+    ]
+   },
+   "pontuacao": "nº de escolhas 'depois' (0–3): 0 → P3=9, P5=7; 3 → P3=1, P5=2 (linear). Peso 1.0. Os pontos aparecem de verdade no placar do teste (gamificação) e são entregues no momento prometido.",
+   "nucleo": false
+  },
+  {
+   "id": "JG03",
+   "tipo": "jogo",
+   "subtipo": "desafio",
+   "prioridade": 2,
+   "texto": "Escolha o nível do seu desafio.",
+   "explica": "Quanto mais difícil, mais pontos, mas menor a chance de conseguir. Depois de ver o resultado você decide se tenta de novo.",
+   "config": {
+    "niveis": [
+     [
+      "Fácil",
+      0.9,
+      1
+     ],
+     [
+      "Médio",
+      0.5,
+      3
+     ],
+     [
+      "Difícil",
+      0.2,
+      8
+     ],
+     [
+      "Impossível",
+      0.05,
+      25
+     ]
+    ],
+    "segundaRodada": [
+     "Tentar de novo no mesmo nível",
+     "Subir de nível",
+     "Descer de nível",
+     "Parar por aqui"
+    ]
+   },
+   "pontuacao": "Nível escolhido → C6: Fácil 1, Médio 4, Difícil 7, Impossível 10 (peso 1.2). Resultado sorteado com a chance mostrada. 2ª rodada: se FALHOU e escolheu 'mesmo nível' ou 'subir' → C5=9 (peso 0.8); 'descer' → C5=4; 'parar' → C5=2. Se ACERTOU e escolheu 'subir' → C6=9 (peso 0.5).",
+   "nucleo": false
+  },
+  {
+   "id": "JG04",
+   "tipo": "jogo",
+   "subtipo": "campo",
+   "prioridade": 1,
+   "texto": "Jogada 1: você está com a bola perto da área. Toque onde quer que a bola vá. Você tem 6 segundos.",
+   "explica": "É um mini campo visto de cima. Toque no gol pra chutar, num companheiro pra passar, na seta pra driblar ou atrás pra recuar. Se não souber de futebol, vá no que parecer certo pra você.",
+   "config": {
+    "cena": "atacante na meia-lua, 1 zagueiro na frente, 1 companheiro livre à direita, goleiro adiantado",
+    "alvos": {
+     "gol": {
+      "C1": 9,
+      "C6": 6
+     },
+     "companheiro": {
+      "C1": 2,
+      "C2": 3
+     },
+     "driblar": {
+      "C6": 9,
+      "C2": 9
+     },
+     "recuar": {
+      "C6": 1,
+      "C2": 1
+     }
+    },
+    "tempo": 6
+   },
+   "pontuacao": "Alvo tocado → efeitos (peso 1.2). Tempo de decisão < 1,5 s → C2=9 (peso 0.4); > 4 s → C2=2 (peso 0.4). Se o tempo acabar → C2=1, C6=2 (peso 0.8).",
+   "nucleo": true
+  },
+  {
+   "id": "JG05",
+   "tipo": "jogo",
+   "subtipo": "campo",
+   "prioridade": 3,
+   "texto": "Jogada 2: contra-ataque, você está no meio-campo com espaço. Toque onde quer que a bola vá.",
+   "explica": "Mesmo mini campo. Agora você pode lançar longe, tocar curto, conduzir sozinho(a) ou segurar e esperar o time.",
+   "config": {
+    "cena": "meio-campista com bola, 2 companheiros correndo (um longe, um perto), defesa desorganizada",
+    "alvos": {
+     "lancamento_longo": {
+      "C6": 8,
+      "C2": 3
+     },
+     "toque_curto": {
+      "C1": 2,
+      "C6": 2
+     },
+     "conduzir": {
+      "C1": 9,
+      "C3": 8
+     },
+     "segurar": {
+      "C2": 1,
+      "C3": 2
+     }
+    },
+    "tempo": 6
+   },
+   "pontuacao": "Igual à Jogada 1.",
+   "nucleo": false
+  },
+  {
+   "id": "JG06",
+   "tipo": "jogo",
+   "subtipo": "penalti",
+   "prioridade": 2,
+   "texto": "Pênalti decisivo. Toque onde quer bater.",
+   "explica": "Um gol dividido em 6 partes e o goleiro no meio. Também dá pra bater de cavadinha ou pedir pra outra pessoa bater.",
+   "config": {
+    "zonas": {
+     "angulo_superior": {
+      "C6": 8
+     },
+     "canto_baixo": {
+      "C6": 4
+     },
+     "meio_cavadinha": {
+      "C6": 10,
+      "C3": 8
+     },
+     "pedir_outro": {
+      "C1": 1,
+      "C6": 1
+     }
+    }
+   },
+   "pontuacao": "Zona → efeitos (peso 1.0). Depois mostra se foi gol com chances fixas (ângulo 70%, canto 75%, cavadinha 60%), só pra diversão.",
+   "nucleo": false
+  },
+  {
+   "id": "JG07",
+   "tipo": "jogo",
+   "subtipo": "relampago",
+   "prioridade": 3,
+   "texto": "Rodada relâmpago: 5 perguntas, 3 segundos cada. Vá no primeiro impulso!",
+   "explica": "Não pense: toque na primeira que vier. Não existe resposta errada.",
+   "config": {
+    "itens": [
+     [
+      "Cachorro",
+      "Gato"
+     ],
+     [
+      "Praia",
+      "Montanha"
+     ],
+     [
+      "Atacar",
+      "Defender"
+     ],
+     [
+      "Plano",
+      "Improviso"
+     ],
+     [
+      "Sozinho",
+      "Em grupo"
+     ]
+    ],
+    "efeitosItens": {
+     "Atacar": {
+      "C1": 7
+     },
+     "Defender": {
+      "C1": 3
+     },
+     "Plano": {
+      "P3": 2
+     },
+     "Improviso": {
+      "P3": 8
+     },
+     "Sozinho": {
+      "P4": 2
+     },
+     "Em grupo": {
+      "P4": 7
+     }
+    }
+   },
+   "pontuacao": "Efeitos das escolhas com peso 0.5. Tempo médio de resposta: < 1 s → C2=9; > 2 s → C2=3 (peso 0.6). Itens sem efeito servem para aquecer e esconder o que está sendo medido.",
+   "nucleo": false
+  },
+  {
+   "id": "JG08",
+   "tipo": "jogo",
+   "subtipo": "meu_dia",
+   "prioridade": 4,
+   "texto": "Monte seu sábado ideal: arraste blocos pros 6 horários.",
+   "explica": "Arraste as atividades pros horários do dia. Pode deixar horário vazio como 'improviso'.",
+   "config": {
+    "blocos": [
+     "Treino",
+     "Amigos",
+     "Descanso",
+     "Projeto meu",
+     "Família",
+     "Rolê novo"
+    ],
+    "horarios": [
+     "8h",
+     "10h",
+     "13h",
+     "16h",
+     "19h",
+     "22h"
+    ]
+   },
+   "pontuacao": "Horários vazios (improviso): 0 → P3=1; 3+ → P3=9. Amigos/Rolê novo ≥ 2 → P1=8 (peso 0.6). Projeto meu ≥ 2 → P4=2 (peso 0.5). Rolê novo → C6=7 (peso 0.4). Peso base 0.8.",
+   "nucleo": false
+  }
+ ]
+}
