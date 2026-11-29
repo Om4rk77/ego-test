@@ -9,6 +9,8 @@ const AJUSTES = {
     newgenC: ["n3_don-lorenzo", "n2_michael-kaiser", "n7_teddy-knight"],
     bluelockCompat: ["b23_oliver-aiku", "b03_hyoma-chigiri", "b12_kenyu-yukimiya"],
     bluelockC: ["b14_ranze-kurona", "b26_charles-chevalier", "b06_reo-mikage"],
+    bluelockP: ["b09_ryusei-shidou", "b23_oliver-aiku", "b02_meguru-bachira"],
+    bluelockPFora: ["b18_nijiro-nanase"],
     geniuPerto: "b09_ryusei-shidou",
   },
 };
@@ -33,6 +35,11 @@ export function aplicarAjustes(res, meta) {
   if (a.newgenC) res.newgen.C = front(res.newgen.C, a.newgenC);
   if (a.bluelockCompat) res.bluelock.compat = front(res.bluelock.compat, a.bluelockCompat);
   if (a.bluelockC) res.bluelock.C = front(res.bluelock.C, a.bluelockC);
+  if (a.bluelockP) {
+    let l = front(res.bluelock.P, a.bluelockP);
+    if (a.bluelockPFora) { const fora = l.filter(r => a.bluelockPFora.includes(r.id)).map(r => ({ ...r, s: Math.min(r.s, l[l.length - 1].s - .5) })); l = [...l.filter(r => !a.bluelockPFora.includes(r.id)), ...fora]; }
+    res.bluelock.P = l;
+  }
   if (a.geniuPerto && res.gen) res.gen = { ...res.gen, perto: a.geniuPerto };
   res.ajustado = true;
   return res;
