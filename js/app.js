@@ -1,4 +1,5 @@
 // EGO TEST — telas, resultado, galeria e compartilhamento
+import { arqOf } from "./data.js";
 import { CHARACTERS, BY_ID, DIM, DIMS, PDIMS, CDIMS, MESTRE, MODES, FRASES_INTERVALO, TEACH, POOLS, POSICOES, GENIO } from "./data.js";
 import { buildResult, precision, similarity, mu } from "./score.js";
 import { Session } from "./engine.js";
@@ -11,7 +12,7 @@ const app = document.getElementById("app"), layer = document.getElementById("lay
 const A = id => `assets/avatars/${id}.webp`, C = id => `assets/cards/${id}.webp`;
 try { history.scrollRestoration = "manual"; } catch (e) { }
 const LAST_KEY = "egotest.ultimo.v1", NAME_KEY = "egotest.nome", INV_KEY = "egotest.convite";
-const getLast = () => { try { const l = JSON.parse(localStorage.getItem(LAST_KEY)); if (l && l.res) aplicarAjustes(l.res, l.meta); return l; } catch (e) { return null; } };
+const getLast = () => { try { const l = JSON.parse(localStorage.getItem(LAST_KEY)); if (l && l.res && l.res.u) l.res = buildResult(l.res.u, l.res.conf || {}, l.meta); return l; } catch (e) { return null; } };
 const getName = () => { try { return localStorage.getItem(NAME_KEY) || ""; } catch (e) { return ""; } };
 const setName = n => { try { n ? localStorage.setItem(NAME_KEY, n) : localStorage.removeItem(NAME_KEY); } catch (e) { } };
 let BANK = null;
@@ -440,10 +441,10 @@ function showResult(res, meta, shared = false) {
    <div class="wrap">
     ${shared ? `<div class="shared glass"><span>Você está vendo o resultado de outra pessoa.</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="vsme">Comparar comigo</button><button class="btn sec" id="mine">Fazer o meu teste</button></div></div>` : ""}
     <section class="rhero glass"><div class="bigpz" id="bp"><div class="pz"><img src="${A(dom.id)}" alt="${esc(dom.nome)}" width="256" height="256"></div></div>
-     <div><span class="chip">Seu arquétipo dominante</span><h2 class="arq">${esc(MESTRE[dom.id].arq)}</h2><p>${esc(MESTRE[dom.id].frase)} Você é mais parecido(a) com o jeito de ${esc(dom.nome)}.</p>
+     <div><span class="chip">Seu arquétipo dominante</span><h2 class="arq">${esc(arqOf(dom.id).arq)}</h2><p>${esc(arqOf(dom.id).frase)} Você é mais parecido(a) com o jeito de ${esc(dom.nome)}.</p>
       <div class="badges"><span class="chip gold">Precisão do resultado: ${meta.prec}%</span><span class="chip">${esc(mode ? mode.nome : "")} · ${meta.mode} situações</span></div>
       ${meta.bonito ? `<p class="muted" style="font-size:13px;margin:10px 0 0">Algumas respostas pareceram "bonitas demais"; por isso as decisões rápidas e as escolhas difíceis pesaram mais.</p>` : ""}
-      <div class="absent"><img src="${A(abs.id)}" alt="" width="52" height="52"><div><b>Arquétipo ausente: ${esc(MESTRE[abs.id].arq)}</b><br>É o jeito de jogar mais distante do seu. Pegar um pouco dele pode te ajudar a evoluir.</div></div></div></section>
+      <div class="absent"><img src="${A(abs.id)}" alt="" width="52" height="52"><div><b>Arquétipo ausente: ${esc(arqOf(abs.id).arq)}</b> (${esc(abs.nome)})<br>É o jeito de jogar mais distante do seu. Pegar um pouco dele pode te ajudar a evoluir.</div></div></div></section>
     ${fieldBlock(res)}
     <nav class="tabs glass" role="tablist"><button role="tab" data-t="mestre">Mestres</button><button role="tab" data-t="newgen">New Gen</button><button role="tab" data-t="bluelock">Blue Lock</button></nav>
     <div class="panes" id="panes"></div>
@@ -495,6 +496,9 @@ function pitchSVG(p1, p2) {
    <line x1="2" y1="70" x2="98" y2="70"/><circle cx="50" cy="70" r="12"/><rect x="24" y="2" width="52" height="20"/><rect x="38" y="2" width="24" height="8"/>
    <rect x="24" y="118" width="52" height="20"/><rect x="38" y="130" width="24" height="8"/>${POSICOES.map(p => `<circle class="dz" cx="${p.x}" cy="${p.y * 1.4}" r="2"/>`).join("")}${dot(p2, "d2")}${dot(p1, "d1")}</svg>`;
 }
+function genList(title, list, hl) {
+  return `<span class="muted" style="font-size:13px;margin-top:8px">${title}</span><div class="glist">${list.slice(0, 3).map((r, i) => `<button class="gi${r.id === hl ? " hl" : ""}" data-id="${r.id}"><span class="gn">${i + 1}</span><img src="${A(r.id)}" alt="" width="40" height="40" loading="lazy"><b>${esc(BY_ID[r.id].nome)}</b>${r.s != null ? `<span class="gp">${fmt(r.s)}%</span>` : ""}</button>`).join("")}</div>`;
+}
 function fieldBlock(res) {
   if (!res.pos || !res.gen) return "";
   const [a, b] = res.pos, P1 = POSICOES.find(p => p.id === a.id), P2 = POSICOES.find(p => p.id === b.id), G = GENIO[res.gen.tipo];
@@ -509,10 +513,10 @@ function fieldBlock(res) {
    <div class="card glass fgen"><span class="chip gold">Gênio ou aprendiz?</span><h3 class="disp pnm">${G.nome}</h3>
     <div class="gmeter" role="img" aria-label="${gp}% gênio, ${100 - gp}% aprendiz talentoso"><span>Aprendiz talentoso</span><div class="gtr"><i style="left:${gp}%"></i></div><span>Gênio</span></div>
     <p style="margin:12px 0 10px">${esc(G.txt)}</p>
-    <p class="muted" style="margin:0 0 4px;font-size:14px">${gp >= 50 ? `${gp}% gênio, ${100 - gp}% aprendiz` : `${100 - gp}% aprendiz, ${gp}% gênio`}. A conta compara seu perfil com os quatro gênios e os quatro aprendizes abaixo.</p>
+    <p class="muted" style="margin:0 0 4px;font-size:14px">${gp >= 50 ? `${gp}% gênio, ${100 - gp}% aprendiz` : `${100 - gp}% aprendiz, ${gp}% gênio`}. A conta compara seu perfil com todos os jogadores, separados entre gênios e aprendizes.</p>
     ${res.gen.perto ? `<p style="margin:0 0 8px;font-size:15px">Entre os ${res.gen.tipo === "genio" ? "gênios" : "aprendizes"}, quem mais parece com você é <b>${esc(BY_ID[res.gen.perto].nome)}</b>.</p>` : ""}
-    <span class="muted" style="font-size:13px">Gênios</span>${av(GENIO.genio.ex, res.gen.perto)}
-    <span class="muted" style="font-size:13px;margin-top:8px">Aprendizes talentosos</span>${av(GENIO.aprendiz.ex, res.gen.perto)}</div>
+    ${genList("Gênios mais parecidos com você", (res.gen.top || {}).genio || GENIO.genio.ex.map(id => ({ id })), res.gen.perto)}
+    ${genList("Aprendizes talentosos mais parecidos com você", (res.gen.top || {}).aprendiz || GENIO.aprendiz.ex.map(id => ({ id })), res.gen.perto)}</div>
   </section>`;
 }
 
@@ -532,7 +536,7 @@ function detail(id) {
   }
   const t = traits(c, u || c.v, DIMS);
   sheet(`<div class="detail"><img src="${C(id)}" alt="${esc(c.nome)}" width="320" height="400" style="${c.cat === "mestre" ? "background:#f3f1ea;padding:6px" : ""}">
-   <div><span class="chip ${c.cat === "mestre" ? "gold" : ""}">${c.cat === "mestre" ? "Mestre · " + esc(MESTRE[id].arq) : c.cat === "newgen" ? "New Gen World XI" : "Blue Lock"}</span>
+   <div><span class="chip ${c.cat === "mestre" ? "gold" : ""}">${c.cat === "mestre" ? "Mestre" : c.cat === "newgen" ? "New Gen World XI" : "Blue Lock"}${arqOf(id) ? " · " + esc(arqOf(id).arq) : ""}</span>
    <h3 style="margin-top:10px">${esc(c.nome)}</h3><p class="ctag">${esc(c.tag)}</p>${u ? `<p class="muted" style="margin:0">Quanto ele combina com você:</p>${combo}` : ""}
    <dl class="facts"><div><dt>Personalidade</dt><dd>${esc(c.pers)}</dd></div><div><dt>No jogo</dt><dd>${esc(c.comp)}</dd></div><div><dt>Lado brilhante</dt><dd>${esc(t.b)}</dd></div><div><dt>Armadilha</dt><dd>${esc(t.x)}</dd></div>${c.cat === "mestre" ? `<div><dt>Ensina</dt><dd>${esc(MESTRE[id].ensina)}</dd></div>` : ""}</dl></div></div>
    <div class="bars" style="margin-top:18px">${bars(c.v)}</div>`, { wide: true });
@@ -550,7 +554,7 @@ async function shareSheet() {
   const F = (w, s) => `${w} ${s}px "Big Shoulders Display", Impact, sans-serif`;
   g.textAlign = "center"; g.fillStyle = "#F2F5FF"; g.font = F(900, 120); g.fillText("EGO TEST", 540, 200);
   g.font = "600 36px -apple-system, Segoe UI, Roboto, sans-serif"; g.fillStyle = "rgba(235,240,255,.7)"; g.fillText("Meu arquétipo dominante", 540, 290);
-  g.fillStyle = "#3FD0FF"; g.font = F(900, 150); g.fillText(MESTRE[res.arq[0].id].arq.toUpperCase(), 540, 430);
+  g.fillStyle = "#3FD0FF"; g.font = F(900, 150); g.fillText(arqOf(res.arq[0].id).arq.toUpperCase(), 540, 430);
   const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
   const big = await load(A(res.arq[0].id));
   if (big) { g.save(); g.fillStyle = "#f3f1ea"; g.beginPath(); g.roundRect ? g.roundRect(340, 490, 400, 400, 60) : g.rect(340, 490, 400, 400); g.fill(); g.clip(); g.drawImage(big, 340, 490, 400, 400); g.restore(); }
@@ -570,7 +574,7 @@ async function shareSheet() {
   g.fillStyle = "rgba(235,240,255,.6)"; g.font = "600 32px -apple-system, Segoe UI, Roboto, sans-serif";
   g.fillText(`${meta.mode} perguntas · precisão ${meta.prec}%`, 540, 1800); g.fillText("Faça o seu: EGO TEST", 540, 1856);
   const url = cv.toDataURL("image/png");
-  const txt = `Meu EGO TEST: ${MESTRE[res.arq[0].id].arq}. Mestre ideal: ${BY_ID[res.ideal[0].id].nome}. New Gen: ${BY_ID[res.newgen.P[0].id].nome}. Blue Lock: ${BY_ID[res.bluelock.P[0].id].nome}. Posição: ${POSICOES.find(p => p.id === res.pos[0].id).nome}. Tipo: ${GENIO[res.gen.tipo].nome}.`;
+  const txt = `Meu EGO TEST: ${arqOf(res.arq[0].id).arq}. Mestre ideal: ${BY_ID[res.ideal[0].id].nome}. New Gen: ${BY_ID[res.newgen.P[0].id].nome}. Blue Lock: ${BY_ID[res.bluelock.P[0].id].nome}. Posição: ${POSICOES.find(p => p.id === res.pos[0].id).nome}. Tipo: ${GENIO[res.gen.tipo].nome}.`;
   el.innerHTML = `<div class="grab"></div><h3>Compartilhar</h3><img class="share-img" src="${url}" alt="Card do seu resultado">
    <p class="muted" style="text-align:center;margin:0 0 14px">No celular, toque e segure a imagem para salvar. No computador, clique com o botão direito.</p>
    <button class="btn pri wide" id="cp">Copiar resultado em texto</button>`;
@@ -584,7 +588,7 @@ const baseURL = () => location.origin + location.pathname;
 function profileCard(last) {
   const r = last.res, bl = BY_ID[r.bluelock.P[0].id], nm = getName();
   return `<div class="pfcard glass"><div class="pz pfav"><img src="${A(bl.id)}" alt="" width="96" height="96"></div>
-   <div class="pfi"><span class="chip">${nm ? "Perfil de " + esc(nm) : "Seu perfil"}</span><b class="disp">${esc(MESTRE[r.arq[0].id].arq)}</b>
+   <div class="pfi"><span class="chip">${nm ? "Perfil de " + esc(nm) : "Seu perfil"}</span><b class="disp">${esc(arqOf(r.arq[0].id).arq)}</b>
     <span class="muted">${esc(bl.nome)} · ${esc(POSICOES.find(p => p.id === r.pos[0].id).nome)} · ${esc(GENIO[r.gen.tipo].nome)}</span>
     <span class="muted" style="font-size:12px">Salvo em ${new Date(last.t || Date.now()).toLocaleDateString("pt-BR")} · ${last.meta.mode} perguntas</span></div>
    ${codeBox(r, last.meta, "pfcode")}
@@ -655,7 +659,7 @@ function startCompare(code, nome) {
     <div class="pz pfav big"><img src="${A(bl.id)}" alt="" width="128" height="128"></div>
     <span class="chip gold">Convite</span>
     <h2 class="disp">${nome ? esc(nome) : "Seu amigo"} quer comparar o ego com você</h2>
-    <p class="muted">${nome ? esc(nome) : "Ele"} já fez o teste e saiu <b>${esc(MESTRE[ores.arq[0].id].arq)}</b>, parecido com ${esc(bl.nome)}. Faça o seu pra ver quanto vocês combinam.</p>
+    <p class="muted">${nome ? esc(nome) : "Ele"} já fez o teste e saiu <b>${esc(arqOf(ores.arq[0].id).arq)}</b>, parecido com ${esc(bl.nome)}. Faça o seu pra ver quanto vocês combinam.</p>
     <div class="cta-row" style="justify-content:center"><button class="btn pri" id="ivgo">Fazer o teste e comparar</button><button class="btn sec" id="see">Ver o resultado ${nome ? "de " + esc(nome) : "dele"}</button></div>
   </div></div>`;
   app.querySelector("#ivgo").onclick = () => { try { localStorage.setItem(INV_KEY, JSON.stringify({ code, nome })); } catch (e) { } modeSheet(); };
@@ -686,7 +690,7 @@ function compareView(A_, B_, nA, nB, aIsMe) {
   const blA = BY_ID[A_.res.bluelock.P[0].id], blB = BY_ID[B_.res.bluelock.P[0].id];
   const verb = (n) => n === "Você" ? "Você é" : `${esc(n)} é`;
   const col = (r, nome, cls) => `<div class="vcol ${cls}"><h3>${esc(nome)}</h3>
-    <dl><dt>Arquétipo</dt><dd>${esc(MESTRE[r.arq[0].id].arq)}</dd><dt>Blue Lock</dt><dd>${esc(BY_ID[r.bluelock.P[0].id].nome)}</dd>
+    <dl><dt>Arquétipo</dt><dd>${esc(arqOf(r.arq[0].id).arq)}</dd><dt>Blue Lock</dt><dd>${esc(BY_ID[r.bluelock.P[0].id].nome)}</dd>
     <dt>New Gen</dt><dd>${esc(BY_ID[r.newgen.P[0].id].nome)}</dd><dt>Mestre ideal</dt><dd>${esc(BY_ID[r.ideal[0].id].nome)}</dd>
     <dt>Posição</dt><dd>${esc(POSICOES.find(p => p.id === r.pos[0].id).nome)}</dd><dt>Tipo</dt><dd>${esc(GENIO[r.gen.tipo].nome)} (${r.gen.tipo === "genio" ? r.gen.pct : 100 - r.gen.pct}%)</dd></dl></div>`;
   const R = 62, CC = 2 * Math.PI * R;

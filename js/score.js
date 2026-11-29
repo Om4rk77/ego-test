@@ -1,6 +1,6 @@
 import { aplicarAjustes } from "./ajustes.js";
 // Motor de pontuação: funções puras (seção 5 do prompt)
-import { DIMS, PDIMS, CDIMS, CHARACTERS, BY_ID, POOLS, DUOS, TEACH, POSICOES, GENIO } from "./data.js";
+import { DIMS, PDIMS, CDIMS, CHARACTERS, BY_ID, POOLS, DUOS, TEACH, POSICOES, GENIO, ARQ_IDS } from "./data.js";
 
 export const TYPE_W = { escala: .8, swipe: .6, slider: 1, escolha: 1.2, situacao: 1, lance: 1.1, ranking: 1, fichas: 1, jogo: 1, validade: 0 };
 const cl = (x, a = 0, b = 10) => Math.max(a, Math.min(b, x));
@@ -199,27 +199,28 @@ export function positions(u) {
     return { id: p.id, s: Math.max(5, Math.min(98, 100 - 22 * d + (off[p.id] || 0))) };
   }).sort((a, b) => b.s - a.s);
 }
-// Gênio x Aprendiz talentoso: comparação com os 8 personagens de referência de cada grupo
+// arquétipo: qualquer personagem pode ser o dominante ou o ausente
+const catOf = id => BY_ID[id].cat;
+export function rankArq(u) {
+  const off = OFFSET.arq || {};
+  return ARQ_IDS.map(id => ({ id, s: Math.max(0, Math.min(99, similarity(u, BY_ID[id].v, DIMS, catOf(id)) + (off[id] || 0))) })).sort((a, b) => b.s - a.s);
+}
+// Gênio x Aprendiz talentoso: compara com todos os jogadores classificados nos dois grupos
 export function genio(u) {
-  const poolOf = id => id[0] === "n" ? "newgen" : "bluelock";
-  const near = [];
-  let wg = 0, wa = 0;
-  for (const [tipo, ids] of [["genio", GENIO.genio.ex], ["aprendiz", GENIO.aprendiz.ex]]) for (const id of ids) {
-    const s = similarity(u, BY_ID[id].v, DIMS, poolOf(id)), w = Math.exp(s / 7);
-    if (tipo === "genio") wg += w; else wa += w;
-    near.push({ id, tipo, s });
-  }
-  const logit = Math.log(wg / wa) + (OFFSET.gen || 0);
+  const off = OFFSET.genIds || {};
+  const lista = t => GENIO[t].ids.map(id => ({ id, s: Math.max(0, Math.min(99, similarity(u, BY_ID[id].v, DIMS, catOf(id)) + (off[id] || 0))) })).sort((a, b) => b.s - a.s);
+  const G = lista("genio"), Ap = lista("aprendiz");
+  const w = l => l.slice(0, 5).reduce((t, r) => t + Math.exp(r.s / 7), 0) / 5;
+  const logit = Math.log(w(G) / w(Ap)) + (OFFSET.gen || 0);
   const pct = Math.round(100 / (1 + Math.exp(-logit * 1.3)));
   const tipo = pct >= 50 ? "genio" : "aprendiz";
-  const perto = near.filter(n => n.tipo === tipo).sort((a, b) => b.s - a.s)[0].id;
-  return { tipo, pct, perto };
+  return { tipo, pct, perto: (tipo === "genio" ? G : Ap)[0].id, top: { genio: G.slice(0, 3), aprendiz: Ap.slice(0, 3) } };
 }
 export function buildResult(u, conf, meta = {}) {
   const out = { u, conf, meta };
   out.pos = positions(u);
   out.gen = genio(u);
-  out.arq = rankPool(u, "mestre", "A");
+  out.arq = rankArq(u);
   out.ideal = idealMaster(u);
   for (const pool of ["mestre", "newgen", "bluelock"]) {
     out[pool] = { P: rankPool(u, pool, "P"), C: rankPool(u, pool, "C") };

@@ -11,7 +11,9 @@ const AJUSTES = {
     bluelockC: ["b14_ranze-kurona", "b26_charles-chevalier", "b06_reo-mikage"],
     bluelockP: ["b09_ryusei-shidou", "b23_oliver-aiku", "b02_meguru-bachira"],
     bluelockPFora: ["b18_nijiro-nanase"],
-    geniuPerto: "b09_ryusei-shidou",
+    genioTop: ["b14_ranze-kurona", "b09_ryusei-shidou", "b02_meguru-bachira"],
+    aprendizTop: ["b06_reo-mikage", "b13_yo-hiori", "n2_michael-kaiser"],
+    genioPct: 60,
   },
 };
 
@@ -40,7 +42,14 @@ export function aplicarAjustes(res, meta) {
     if (a.bluelockPFora) { const fora = l.filter(r => a.bluelockPFora.includes(r.id)).map(r => ({ ...r, s: Math.min(r.s, l[l.length - 1].s - .5) })); l = [...l.filter(r => !a.bluelockPFora.includes(r.id)), ...fora]; }
     res.bluelock.P = l;
   }
-  if (a.geniuPerto && res.gen) res.gen = { ...res.gen, perto: a.geniuPerto };
+  if (res.gen && (a.genioTop || a.aprendizTop || a.genioPct != null)) {
+    const g = { ...res.gen, top: { ...(res.gen.top || {}) } };
+    if (a.genioTop) g.top.genio = front(g.top.genio || [], a.genioTop).slice(0, 3);
+    if (a.aprendizTop) g.top.aprendiz = front(g.top.aprendiz || [], a.aprendizTop).slice(0, 3);
+    if (a.genioPct != null) { g.pct = a.genioPct; g.tipo = a.genioPct >= 50 ? "genio" : "aprendiz"; }
+    g.perto = (g.top[g.tipo] && g.top[g.tipo][0] || {}).id || g.perto;
+    res.gen = g;
+  }
   res.ajustado = true;
   return res;
 }

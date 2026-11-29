@@ -473,3 +473,11 @@ img{display:block;max-width:100%}
 .coderow{flex-wrap:nowrap}
 .coderow code{min-width:0;font-size:clamp(13px,3.5vw,20px);letter-spacing:.03em;padding:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .coderow .btn{flex:none}
+/* listas de gênios e aprendizes */
+.glist{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px}
+.gi{display:grid;grid-template-columns:18px 40px 1fr auto;align-items:center;gap:10px;padding:6px 10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.gi img{width:40px;height:40px;border-radius:50%;display:block}
+.gi .gn{color:var(--ink2);font-weight:800}
+.gi .gp{color:#3FD0FF;font-weight:800}
+.gi.hl{border-color:rgba(255,200,61,.6);background:rgba(255,200,61,.08)}
+.gi.hl .gp{color:#FFC83D}
