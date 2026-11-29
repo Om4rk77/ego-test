@@ -14,7 +14,7 @@ const AJUSTES = {
     genioTop: ["b14_ranze-kurona", "b09_ryusei-shidou", "b02_meguru-bachira"],
     aprendizTop: ["b06_reo-mikage", "b13_yo-hiori", "n2_michael-kaiser"],
     genioPct: 60,
-    arqAusente: "b04_rensuke-kunigami",
+    arqAusente: "b17_ikki-niko",
   },
 };
 
