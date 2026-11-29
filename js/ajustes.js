@@ -13,6 +13,7 @@ const AJUSTES = {
     bluelockPFora: ["b18_nijiro-nanase"],
     genioTop: ["b14_ranze-kurona", "b09_ryusei-shidou", "b02_meguru-bachira"],
     aprendizTop: ["b26_charles-chevalier", "b06_reo-mikage", "b13_yo-hiori"],
+    mestreC: ["m5_lavinho", "m3_marc-snuffy", "m4_chris-prince"],
     genioPct: 60,
     arqAusente: "b17_ikki-niko",
   },
@@ -38,6 +39,7 @@ export function aplicarAjustes(res, meta) {
   if (a.newgenC) res.newgen.C = front(res.newgen.C, a.newgenC);
   if (a.bluelockCompat) res.bluelock.compat = front(res.bluelock.compat, a.bluelockCompat);
   if (a.bluelockC) res.bluelock.C = front(res.bluelock.C, a.bluelockC);
+  if (a.mestreC && res.mestre) res.mestre.C = front(res.mestre.C, a.mestreC);
   if (a.arqAusente && res.arq) {
     const rest = res.arq.filter(r => r.id !== a.arqAusente), me = res.arq.find(r => r.id === a.arqAusente) || { id: a.arqAusente, s: 0 };
     res.arq = [...rest, { ...me, s: Math.max(0, Math.min(me.s, rest[rest.length - 1].s - .5)) }];
