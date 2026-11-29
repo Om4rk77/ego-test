@@ -3,6 +3,7 @@ import { CHARACTERS, BY_ID, DIM, DIMS, PDIMS, CDIMS, MESTRE, MODES, FRASES_INTER
 import { buildResult, precision, similarity, mu } from "./score.js";
 import { Session } from "./engine.js";
 import { comparePeople, nivel } from "./compare.js";
+import { makeCode, readCode } from "./codigo.js";
 import { renderQuestion, LABEL, esc, buzz } from "./ui-q.js";
 
 const app = document.getElementById("app"), layer = document.getElementById("layer"), wall = document.getElementById("wall");
@@ -97,7 +98,7 @@ function home() {
     <h1 class="brand" style="margin-top:18px">EGO<span>TEST</span></h1>
     <p class="tagline">300 atacantes entraram no Blue Lock. Qual deles tem o seu ego?</p>
     <p class="lead">Você responde situações do dia a dia, algumas decisões rápidas de jogo e umas frases sobre você. No fim aparecem o Mestre que mais combina pra te treinar, seu New Gen, seu personagem do Blue Lock, sua posição em campo e se você é mais gênio ou aprendiz.</p>
-    ${last ? "" : `<div class="cta-row"><button class="btn pri" id="start">Começar o teste</button></div>`}
+    ${last ? "" : `<div class="cta-row"><button class="btn pri" id="start">Começar o teste</button><button class="btn sec" id="hascode">Tenho um código de amigo</button></div>`}
     ${saved ? `<button class="resume glass" id="resume"><span class="dot">▶</span><span><b>Continuar de onde parou</b><span class="muted">${MODES.find(m => m.n === saved.mode)?.nome || saved.mode} · ${saved.history.length} de ${saved.mode} respondidas</span></span></button>` : ""}
    </div>
    <div class="stage" aria-hidden="true">
@@ -121,7 +122,9 @@ function home() {
     app.querySelector("#pf-open").onclick = () => showResult(last.res, last.meta);
     app.querySelector("#pf-cmp").onclick = () => inviteSheet(last.res, last.meta);
     app.querySelector("#pf-redo").onclick = modeSheet;
+    bindCodeCopy(app);
   }
+  app.querySelector("#hascode") && (app.querySelector("#hascode").onclick = codeFirstSheet);
   app.querySelector("#resume") && (app.querySelector("#resume").onclick = async () => { await bankP; S.ses = Session.restore(BANK, saved); startTest(); });
   app.querySelectorAll(".strip [data-id]").forEach(b => b.onclick = () => detail(b.dataset.id));
   scrollTo(0, 0);
@@ -445,6 +448,7 @@ function showResult(res, meta, shared = false) {
     <div class="panes" id="panes"></div>
     <h2 class="sec-t">Seu perfil</h2>
     <section class="profile glass"><div>${radar(u)}</div><div class="bars">${bars(u)}</div></section>
+    ${shared ? "" : `<div class="glass mycode">${codeBox(res, meta)}<p class="muted" style="margin:6px 0 0;font-size:13px">Passe esse código pros seus amigos. Eles colam em "Comparar com amigo" e veem quanto vocês combinam.</p></div>`}
     <div class="actions">${shared ? "" : `<button class="btn pri" id="cmp">${ICON.vs} Comparar com amigo</button>`}<button class="btn ${shared ? "pri" : "sec"}" id="shr2">${ICON.share.replace("<svg", '<svg width="20" height="20"')} Compartilhar</button><button class="btn sec" id="again">Refazer teste</button><button class="btn sec" id="gal2">Ver todos os personagens</button></div>
    </div><footer class="foot">Projeto de fã, sem fins lucrativos. Blue Lock © Muneyuki Kaneshiro, Yusuke Nomura / Kodansha.</footer></div>`;
   scrollTo(0, 0);
@@ -480,6 +484,7 @@ function showResult(res, meta, shared = false) {
   app.querySelector("#mine") && (app.querySelector("#mine").onclick = () => { home(); modeSheet(); });
   app.querySelector("#vsme") && (app.querySelector("#vsme").onclick = () => startCompare(encode(res, meta).slice(2), ""));
   app.querySelector("#cmp") && (app.querySelector("#cmp").onclick = () => inviteSheet(res, meta));
+  bindCodeCopy(app);
 }
 
 // ---------- POSIÇÃO E GÊNIO ----------
@@ -581,23 +586,62 @@ function profileCard(last) {
    <div class="pfi"><span class="chip">${nm ? "Perfil de " + esc(nm) : "Seu perfil"}</span><b class="disp">${esc(MESTRE[r.arq[0].id].arq)}</b>
     <span class="muted">${esc(bl.nome)} · ${esc(POSICOES.find(p => p.id === r.pos[0].id).nome)} · ${esc(GENIO[r.gen.tipo].nome)}</span>
     <span class="muted" style="font-size:12px">Salvo em ${new Date(last.t || Date.now()).toLocaleDateString("pt-BR")} · ${last.meta.mode} perguntas</span></div>
+   ${codeBox(r, last.meta, "pfcode")}
    <div class="pfb"><button class="btn pri" id="pf-open">Ver meu resultado</button><button class="btn sec" id="pf-cmp">${ICON.vs} Comparar com amigo</button><button class="btn sec" id="pf-redo">Refazer o teste</button></div></div>`;
 }
+function copyTxt(txt, ok = "Copiado!") { (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast(ok), () => toast("Não deu pra copiar. Segure o texto pra copiar.")); }
+function codeBox(res, meta, id = "mycode") {
+  const c = makeCode(res.u, meta);
+  return `<div class="codebox"><span class="muted">Seu código de perfil</span><div class="coderow"><code id="${id}">${c}</code><button class="btn sec sm" data-copycode="${c}">Copiar</button></div></div>`;
+}
+function bindCodeCopy(root) { root.querySelectorAll("[data-copycode]").forEach(b => b.onclick = () => copyTxt(b.dataset.copycode, "Código copiado!")); }
+// comparar: colar o código do amigo, ou mandar o seu código / link
 function inviteSheet(res, meta) {
-  const code = encode(res, meta).slice(2);
+  const code = encode(res, meta).slice(2), mine = makeCode(res.u, meta);
   const link = n => `${baseURL()}#v-${code}${n ? "." + encName(n) : ""}`;
   const { el, close } = sheet(`<h3>Comparar com amigo</h3>
-   <p class="muted" style="margin:0 0 12px">Mande o link pro seu amigo. Ele faz o teste (ou usa o resultado que já tem salvo) e vocês veem quanto combinam, quem faz o quê em campo e qual dupla do Blue Lock vocês lembram.</p>
-   <label class="muted" for="nm" style="font-size:13px">Seu nome (aparece pro seu amigo)</label>
-   <input id="nm" class="field" maxlength="24" placeholder="Ex.: Pedro" value="${esc(getName())}">
-   <div class="linkbox" id="lk"></div>
-   <div class="sheet-nav"><button class="btn sec" id="cp">Copiar link</button>${navigator.share ? `<button class="btn pri" id="sh">Enviar</button>` : ""}</div>`);
-  const nm = el.querySelector("#nm"), lk = el.querySelector("#lk");
+   <div class="cmpsec"><b>Tem o código do seu amigo?</b>
+    <input id="fc" class="field code" maxlength="32" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de perfil do amigo">
+    <input id="fn" class="field" maxlength="24" placeholder="Nome do amigo (opcional)" aria-label="Nome do amigo">
+    <p class="err" id="er" role="alert"></p>
+    <button class="btn pri wide" id="fgo">Comparar</button></div>
+   <div class="cmpsec"><b>Ou mande o seu</b>
+    <div class="coderow"><code>${mine}</code><button class="btn sec sm" id="cc">Copiar código</button></div>
+    <p class="muted" style="margin:10px 0 4px;font-size:14px">Se preferir, mande um link. O amigo abre, faz o teste e a comparação aparece no final.</p>
+    <input id="nm" class="field" maxlength="24" placeholder="Seu nome (aparece pro seu amigo)" value="${esc(getName())}" aria-label="Seu nome">
+    <div class="linkbox" id="lk"></div>
+    <div class="sheet-nav"><button class="btn sec" id="cp">Copiar link</button>${navigator.share ? `<button class="btn pri" id="sh">Enviar link</button>` : ""}</div></div>`);
+  const nm = el.querySelector("#nm"), lk = el.querySelector("#lk"), fc = el.querySelector("#fc"), er = el.querySelector("#er");
   const upd = () => { lk.textContent = link(nm.value.trim()); };
-  upd(); nm.oninput = () => { upd(); };
+  upd(); nm.oninput = upd;
   const keep = () => setName(nm.value.trim());
-  el.querySelector("#cp").onclick = async () => { keep(); try { await navigator.clipboard.writeText(link(nm.value.trim())); toast("Link copiado!"); } catch (e) { toast("Não deu pra copiar. Segure o link pra copiar."); } };
+  fc.oninput = () => { er.textContent = ""; };
+  const go = () => {
+    const p = readCode(fc.value);
+    if (!p) { er.textContent = "Código inválido. Confira se copiou os 20 caracteres certinho."; buzz(30); return; }
+    if (makeCode(p.u, p.meta) === mine) { er.textContent = "Esse é o seu próprio código. Cole o código do seu amigo."; return; }
+    keep(); close();
+    setTimeout(() => compareView({ res, meta }, { res: buildResult(p.u, {}, p.meta), meta: p.meta }, getName(), el.querySelector("#fn").value.trim(), true), 250);
+  };
+  el.querySelector("#fgo").onclick = go; fc.onkeydown = e => { if (e.key === "Enter") go(); };
+  el.querySelector("#cc").onclick = () => copyTxt(mine, "Código copiado!");
+  el.querySelector("#cp").onclick = () => { keep(); copyTxt(link(nm.value.trim()), "Link copiado!"); };
   el.querySelector("#sh") && (el.querySelector("#sh").onclick = async () => { keep(); try { await navigator.share({ title: "EGO TEST", text: "Faz o EGO TEST e vê quanto a gente combina:", url: link(nm.value.trim()) }); close(); } catch (e) { } });
+}
+// sem resultado salvo: guarda o código do amigo e leva pro teste
+function codeFirstSheet() {
+  const { el, close } = sheet(`<h3>Código de amigo</h3><p class="muted" style="margin:0 0 10px">Cole o código de perfil do seu amigo. Você faz o teste e a comparação aparece no final.</p>
+   <input id="fc" class="field code" maxlength="32" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de perfil do amigo">
+   <input id="fn" class="field" maxlength="24" placeholder="Nome do amigo (opcional)" aria-label="Nome do amigo">
+   <p class="err" id="er" role="alert"></p><button class="btn pri wide" id="fgo">Continuar para o teste</button>`);
+  const fc = el.querySelector("#fc"), er = el.querySelector("#er");
+  fc.oninput = () => { er.textContent = ""; };
+  el.querySelector("#fgo").onclick = () => {
+    const p = readCode(fc.value);
+    if (!p) { er.textContent = "Código inválido. Confira se copiou os 20 caracteres certinho."; buzz(30); return; }
+    try { localStorage.setItem(INV_KEY, JSON.stringify({ code: encode({ u: p.u }, p.meta).slice(2), nome: el.querySelector("#fn").value.trim() })); } catch (e) { }
+    close(); setTimeout(modeSheet, 300);
+  };
 }
 // abre a comparação com quem mandou o link (ou leva pro teste se a pessoa ainda não tem resultado)
 function startCompare(code, nome) {
