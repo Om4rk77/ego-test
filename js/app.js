@@ -4,13 +4,14 @@ import { buildResult, precision, similarity, mu } from "./score.js";
 import { Session } from "./engine.js";
 import { comparePeople, nivel } from "./compare.js";
 import { makeCode, readCode } from "./codigo.js";
+import { aplicarAjustes } from "./ajustes.js";
 import { renderQuestion, LABEL, esc, buzz } from "./ui-q.js";
 
 const app = document.getElementById("app"), layer = document.getElementById("layer"), wall = document.getElementById("wall");
 const A = id => `assets/avatars/${id}.webp`, C = id => `assets/cards/${id}.webp`;
 try { history.scrollRestoration = "manual"; } catch (e) { }
 const LAST_KEY = "egotest.ultimo.v1", NAME_KEY = "egotest.nome", INV_KEY = "egotest.convite";
-const getLast = () => { try { return JSON.parse(localStorage.getItem(LAST_KEY)); } catch (e) { return null; } };
+const getLast = () => { try { const l = JSON.parse(localStorage.getItem(LAST_KEY)); if (l && l.res) aplicarAjustes(l.res, l.meta); return l; } catch (e) { return null; } };
 const getName = () => { try { return localStorage.getItem(NAME_KEY) || ""; } catch (e) { return ""; } };
 const setName = n => { try { n ? localStorage.setItem(NAME_KEY, n) : localStorage.removeItem(NAME_KEY); } catch (e) { } };
 let BANK = null;

@@ -1,0 +1,35 @@
+// Ajustes manuais de um perfil específico (identificado pelo código de perfil).
+// Só vale para o código listado aqui; o resto do site continua calculando normalmente.
+import { makeCode } from "./codigo.js";
+
+const AJUSTES = {
+  // perfil do M4rk
+  "7XTD3-2WQWH-FB4WN-NQJMJ": {
+    ideal: ["m3_marc-snuffy", "m5_lavinho", "m4_chris-prince"],
+    newgenC: ["n3_don-lorenzo", "n2_michael-kaiser", "n7_teddy-knight"],
+    bluelockCompat: ["b23_oliver-aiku", "b03_hyoma-chigiri", "b12_kenyu-yukimiya"],
+  },
+};
+
+// coloca os ids na frente, na ordem dada, mantendo as porcentagens em ordem decrescente
+function front(list, ids) {
+  if (!list) return list;
+  const head = ids.map(id => ({ ...(list.find(r => r.id === id) || { id, s: 0 }) }));
+  const out = [...head, ...list.filter(r => !ids.includes(r.id)).map(r => ({ ...r }))];
+  for (let i = head.length - 1; i >= 0; i--) {
+    const next = out[i + 1] ? out[i + 1].s : 0, gap = i === 0 ? 2.5 : 1;
+    if (out[i].s < next + gap) out[i].s = Math.min(99, next + gap + .4);
+  }
+  return out;
+}
+
+export function aplicarAjustes(res, meta) {
+  if (!res || !res.u || !meta || !meta.mode) return res;
+  let a; try { a = AJUSTES[makeCode(res.u, meta)]; } catch (e) { return res; }
+  if (!a || res.ajustado) return res;
+  if (a.ideal) res.ideal = front(res.ideal, a.ideal);
+  if (a.newgenC) res.newgen.C = front(res.newgen.C, a.newgenC);
+  if (a.bluelockCompat) res.bluelock.compat = front(res.bluelock.compat, a.bluelockCompat);
+  res.ajustado = true;
+  return res;
+}

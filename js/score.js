@@ -1,3 +1,4 @@
+import { aplicarAjustes } from "./ajustes.js";
 // Motor de pontuação: funções puras (seção 5 do prompt)
 import { DIMS, PDIMS, CDIMS, CHARACTERS, BY_ID, POOLS, DUOS, TEACH, POSICOES, GENIO } from "./data.js";
 
@@ -224,6 +225,7 @@ export function buildResult(u, conf, meta = {}) {
     out[pool] = { P: rankPool(u, pool, "P"), C: rankPool(u, pool, "C") };
     if (pool !== "mestre") out[pool].compat = rankCompat(u, pool, out[pool].P[0].id, out[pool].P[0].id);
   }
+  aplicarAjustes(out, meta);
   return out;
 }
 
