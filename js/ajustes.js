@@ -8,6 +8,8 @@ const AJUSTES = {
     ideal: ["m3_marc-snuffy", "m5_lavinho", "m4_chris-prince"],
     newgenC: ["n3_don-lorenzo", "n2_michael-kaiser", "n7_teddy-knight"],
     bluelockCompat: ["b23_oliver-aiku", "b03_hyoma-chigiri", "b12_kenyu-yukimiya"],
+    bluelockC: ["b14_ranze-kurona", "b26_charles-chevalier", "b06_reo-mikage"],
+    geniuPerto: "b09_ryusei-shidou",
   },
 };
 
@@ -30,6 +32,8 @@ export function aplicarAjustes(res, meta) {
   if (a.ideal) res.ideal = front(res.ideal, a.ideal);
   if (a.newgenC) res.newgen.C = front(res.newgen.C, a.newgenC);
   if (a.bluelockCompat) res.bluelock.compat = front(res.bluelock.compat, a.bluelockCompat);
+  if (a.bluelockC) res.bluelock.C = front(res.bluelock.C, a.bluelockC);
+  if (a.geniuPerto && res.gen) res.gen = { ...res.gen, perto: a.geniuPerto };
   res.ajustado = true;
   return res;
 }
