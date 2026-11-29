@@ -2,17 +2,24 @@
 import { CHARACTERS, BY_ID, DIM, DIMS, PDIMS, CDIMS, MESTRE, MODES, FRASES_INTERVALO, TEACH, POOLS, POSICOES, GENIO } from "./data.js";
 import { buildResult, precision, similarity, mu } from "./score.js";
 import { Session } from "./engine.js";
+import { comparePeople, nivel } from "./compare.js";
 import { renderQuestion, LABEL, esc, buzz } from "./ui-q.js";
 
 const app = document.getElementById("app"), layer = document.getElementById("layer"), wall = document.getElementById("wall");
 const A = id => `assets/avatars/${id}.webp`, C = id => `assets/cards/${id}.webp`;
-const LAST_KEY = "egotest.ultimo.v1";
+try { history.scrollRestoration = "manual"; } catch (e) { }
+const LAST_KEY = "egotest.ultimo.v1", NAME_KEY = "egotest.nome", INV_KEY = "egotest.convite";
+const getLast = () => { try { return JSON.parse(localStorage.getItem(LAST_KEY)); } catch (e) { return null; } };
+const getName = () => { try { return localStorage.getItem(NAME_KEY) || ""; } catch (e) { return ""; } };
+const setName = n => { try { n ? localStorage.setItem(NAME_KEY, n) : localStorage.removeItem(NAME_KEY); } catch (e) { } };
 let BANK = null;
 const bankP = fetch("perguntas.json").then(r => r.json()).then(b => (BANK = b));
 const S = { sound: false, ses: null, res: null, shared: false };
 const cl = (x, a, b) => Math.max(a, Math.min(b, x));
 const fmt = x => Math.round(x);
 const ICON = {
+  home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>`,
+  vs: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><circle cx="16" cy="16" r="3.2"/><path d="M14 4h6v6M10 20H4v-6"/></svg>`,
   back: `<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   pause: `<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg>`,
   bolt: `<svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg>`,
@@ -80,17 +87,17 @@ addEventListener("scroll", () => { if (!S.inTest) nudgeWall(-Math.min(30, scroll
 function home() {
   S.inTest = false; setHash("");
   const saved = Session.loadSaved();
-  const last = (() => { try { return JSON.parse(localStorage.getItem(LAST_KEY)); } catch (e) { return null; } })();
+  const last = getLast();
   const M = ["b01_yoichi-isagi", "b05_seishiro-nagi", "b02_meguru-bachira", "b08_rin-itoshi", "b09_ryusei-shidou"];
   const pos = [[2, 6, -6], [52, 0, 5], [30, 34, -3], [0, 60, 4], [58, 50, -5]];
   app.innerHTML = `<div class="view">
-  <div class="wrap"><section class="hero">
+  <div class="wrap">${last ? profileCard(last) : ""}<section class="hero">
    <div>
     <span class="chip">Teste de personalidade · tema Blue Lock</span>
     <h1 class="brand" style="margin-top:18px">EGO<span>TEST</span></h1>
     <p class="tagline">300 atacantes entraram no Blue Lock. Qual deles tem o seu ego?</p>
     <p class="lead">Você responde situações do dia a dia, algumas decisões rápidas de jogo e umas frases sobre você. No fim aparecem o Mestre que mais combina pra te treinar, seu New Gen, seu personagem do Blue Lock, sua posição em campo e se você é mais gênio ou aprendiz.</p>
-    <div class="cta-row"><button class="btn pri" id="start">Começar o teste</button>${last ? `<button class="btn sec" id="last">Ver meu último resultado</button>` : ""}</div>
+    ${last ? "" : `<div class="cta-row"><button class="btn pri" id="start">Começar o teste</button></div>`}
     ${saved ? `<button class="resume glass" id="resume"><span class="dot">▶</span><span><b>Continuar de onde parou</b><span class="muted">${MODES.find(m => m.n === saved.mode)?.nome || saved.mode} · ${saved.history.length} de ${saved.mode} respondidas</span></span></button>` : ""}
    </div>
    <div class="stage" aria-hidden="true">
@@ -109,8 +116,12 @@ function home() {
   }).join("")}
   </section></div>
   <footer class="foot">Projeto de fã, sem fins lucrativos. Blue Lock © Muneyuki Kaneshiro, Yusuke Nomura / Kodansha.</footer></div>`;
-  app.querySelector("#start").onclick = modeSheet;
-  app.querySelector("#last") && (app.querySelector("#last").onclick = () => showResult(last.res, last.meta));
+  app.querySelector("#start") && (app.querySelector("#start").onclick = modeSheet);
+  if (last) {
+    app.querySelector("#pf-open").onclick = () => showResult(last.res, last.meta);
+    app.querySelector("#pf-cmp").onclick = () => inviteSheet(last.res, last.meta);
+    app.querySelector("#pf-redo").onclick = modeSheet;
+  }
   app.querySelector("#resume") && (app.querySelector("#resume").onclick = async () => { await bankP; S.ses = Session.restore(BANK, saved); startTest(); });
   app.querySelectorAll(".strip [data-id]").forEach(b => b.onclick = () => detail(b.dataset.id));
   scrollTo(0, 0);
@@ -118,7 +129,7 @@ function home() {
 
 function modeSheet() {
   let sel = 100;
-  const { el, close } = sheet(`<h3>Escolha seu modo</h3><p class="muted" style="margin:0 0 6px">Quanto mais situações, mais fiel o resultado. Dá pra pausar e continuar depois.</p>
+  const { el, close } = sheet(`<h3>Escolha seu modo</h3><p class="muted" style="margin:0 0 6px">Quanto mais situações, mais fiel o resultado. Dá pra pausar e continuar depois.${getLast() ? " Seu resultado atual continua salvo até você terminar o novo teste." : ""}</p>
    <div class="modes" id="modes">${MODES.map(m => `<button class="mode ${m.n === sel ? "sel" : ""}" data-n="${m.n}" aria-pressed="${m.n === sel}">
      ${m.rec ? `<span class="chip gold" style="align-self:flex-start">Recomendado</span>` : `<span class="chip" style="align-self:flex-start">${m.tempo}</span>`}
      <span class="n">${m.n}</span><span class="nm">${m.nome}</span><small>${m.desc}</small>
@@ -299,7 +310,13 @@ function finish() {
   const ct = app.querySelector("#ct");
   setTimeout(() => ct.textContent = "Encaixando as peças…", 700);
   setTimeout(() => { ct.textContent = "Despertando o ego…"; app.querySelector("#aura").setAttribute("opacity", "1"); }, 1400);
-  setTimeout(() => { clearInterval(iv); showResult(res, meta); }, 2100);
+  setTimeout(() => {
+    clearInterval(iv);
+    let inv = null; try { inv = JSON.parse(localStorage.getItem(INV_KEY)); localStorage.removeItem(INV_KEY); } catch (e) { }
+    const other = inv && decode("r-" + inv.code);
+    if (other) compareView({ res, meta }, { res: buildResult(other.u, {}, other.meta), meta: other.meta }, getName(), inv.nome, true);
+    else showResult(res, meta);
+  }, 2100);
 }
 
 // ---------- RESULTADO ----------
@@ -417,7 +434,7 @@ function showResult(res, meta, shared = false) {
   app.innerHTML = `<div class="res view">
    <div class="lt" id="lt"><div class="wrap"><h1>Seu Ego</h1><div style="display:flex;gap:8px"><button class="ib" id="gal" aria-label="Ver todos os personagens">${ICON.grid}</button><button class="ib" id="shr" aria-label="Compartilhar">${ICON.share}</button></div></div></div>
    <div class="wrap">
-    ${shared ? `<div class="shared glass"><span>Você está vendo o resultado de outra pessoa.</span><button class="btn pri" id="mine">Fazer o meu teste</button></div>` : ""}
+    ${shared ? `<div class="shared glass"><span>Você está vendo o resultado de outra pessoa.</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="vsme">Comparar comigo</button><button class="btn sec" id="mine">Fazer o meu teste</button></div></div>` : ""}
     <section class="rhero glass"><div class="bigpz" id="bp"><div class="pz"><img src="${A(dom.id)}" alt="${esc(dom.nome)}" width="256" height="256"></div></div>
      <div><span class="chip">Seu arquétipo dominante</span><h2 class="arq">${esc(MESTRE[dom.id].arq)}</h2><p>${esc(MESTRE[dom.id].frase)} Você é mais parecido(a) com o jeito de ${esc(dom.nome)}.</p>
       <div class="badges"><span class="chip gold">Precisão do resultado: ${meta.prec}%</span><span class="chip">${esc(mode ? mode.nome : "")} · ${meta.mode} situações</span></div>
@@ -428,7 +445,7 @@ function showResult(res, meta, shared = false) {
     <div class="panes" id="panes"></div>
     <h2 class="sec-t">Seu perfil</h2>
     <section class="profile glass"><div>${radar(u)}</div><div class="bars">${bars(u)}</div></section>
-    <div class="actions"><button class="btn pri" id="shr2">${ICON.share.replace("<svg", '<svg width="20" height="20"')} Compartilhar</button><button class="btn sec" id="again">Refazer teste</button><button class="btn sec" id="gal2">Ver todos os personagens</button></div>
+    <div class="actions">${shared ? "" : `<button class="btn pri" id="cmp">${ICON.vs} Comparar com amigo</button>`}<button class="btn ${shared ? "pri" : "sec"}" id="shr2">${ICON.share.replace("<svg", '<svg width="20" height="20"')} Compartilhar</button><button class="btn sec" id="again">Refazer teste</button><button class="btn sec" id="gal2">Ver todos os personagens</button></div>
    </div><footer class="foot">Projeto de fã, sem fins lucrativos. Blue Lock © Muneyuki Kaneshiro, Yusuke Nomura / Kodansha.</footer></div>`;
   scrollTo(0, 0);
   // correntes quebrando
@@ -461,6 +478,8 @@ function showResult(res, meta, shared = false) {
   app.querySelector("#gal").onclick = app.querySelector("#gal2").onclick = gallery;
   app.querySelector("#again").onclick = () => { setHash(""); modeSheet(); };
   app.querySelector("#mine") && (app.querySelector("#mine").onclick = () => { home(); modeSheet(); });
+  app.querySelector("#vsme") && (app.querySelector("#vsme").onclick = () => startCompare(encode(res, meta).slice(2), ""));
+  app.querySelector("#cmp") && (app.querySelector("#cmp").onclick = () => inviteSheet(res, meta));
 }
 
 // ---------- POSIÇÃO E GÊNIO ----------
@@ -552,9 +571,120 @@ async function shareSheet() {
   el.querySelector("#cp").onclick = async () => { try { await navigator.clipboard.writeText(txt); toast("Copiado!"); } catch (e) { toast("Não deu para copiar aqui."); } };
 }
 
+// ---------- COMPARAR COM AMIGO ----------
+const encName = n => encodeURIComponent(n || "").replace(/\./g, "%2E");
+const decName = s => { try { return decodeURIComponent(s || "").slice(0, 24); } catch (e) { return ""; } };
+const baseURL = () => location.origin + location.pathname;
+function profileCard(last) {
+  const r = last.res, bl = BY_ID[r.bluelock.P[0].id], nm = getName();
+  return `<div class="pfcard glass"><div class="pz pfav"><img src="${A(bl.id)}" alt="" width="96" height="96"></div>
+   <div class="pfi"><span class="chip">${nm ? "Perfil de " + esc(nm) : "Seu perfil"}</span><b class="disp">${esc(MESTRE[r.arq[0].id].arq)}</b>
+    <span class="muted">${esc(bl.nome)} · ${esc(POSICOES.find(p => p.id === r.pos[0].id).nome)} · ${esc(GENIO[r.gen.tipo].nome)}</span>
+    <span class="muted" style="font-size:12px">Salvo em ${new Date(last.t || Date.now()).toLocaleDateString("pt-BR")} · ${last.meta.mode} perguntas</span></div>
+   <div class="pfb"><button class="btn pri" id="pf-open">Ver meu resultado</button><button class="btn sec" id="pf-cmp">${ICON.vs} Comparar com amigo</button><button class="btn sec" id="pf-redo">Refazer o teste</button></div></div>`;
+}
+function inviteSheet(res, meta) {
+  const code = encode(res, meta).slice(2);
+  const link = n => `${baseURL()}#v-${code}${n ? "." + encName(n) : ""}`;
+  const { el, close } = sheet(`<h3>Comparar com amigo</h3>
+   <p class="muted" style="margin:0 0 12px">Mande o link pro seu amigo. Ele faz o teste (ou usa o resultado que já tem salvo) e vocês veem quanto combinam, quem faz o quê em campo e qual dupla do Blue Lock vocês lembram.</p>
+   <label class="muted" for="nm" style="font-size:13px">Seu nome (aparece pro seu amigo)</label>
+   <input id="nm" class="field" maxlength="24" placeholder="Ex.: Pedro" value="${esc(getName())}">
+   <div class="linkbox" id="lk"></div>
+   <div class="sheet-nav"><button class="btn sec" id="cp">Copiar link</button>${navigator.share ? `<button class="btn pri" id="sh">Enviar</button>` : ""}</div>`);
+  const nm = el.querySelector("#nm"), lk = el.querySelector("#lk");
+  const upd = () => { lk.textContent = link(nm.value.trim()); };
+  upd(); nm.oninput = () => { upd(); };
+  const keep = () => setName(nm.value.trim());
+  el.querySelector("#cp").onclick = async () => { keep(); try { await navigator.clipboard.writeText(link(nm.value.trim())); toast("Link copiado!"); } catch (e) { toast("Não deu pra copiar. Segure o link pra copiar."); } };
+  el.querySelector("#sh") && (el.querySelector("#sh").onclick = async () => { keep(); try { await navigator.share({ title: "EGO TEST", text: "Faz o EGO TEST e vê quanto a gente combina:", url: link(nm.value.trim()) }); close(); } catch (e) { } });
+}
+// abre a comparação com quem mandou o link (ou leva pro teste se a pessoa ainda não tem resultado)
+function startCompare(code, nome) {
+  const other = decode("r-" + code); if (!other) return home();
+  const last = getLast();
+  if (last) return compareView(last, { res: buildResult(other.u, {}, other.meta), meta: other.meta }, getName(), nome, true);
+  S.inTest = false; setHash("v-" + code + (nome ? "." + encName(nome) : ""));
+  const ores = buildResult(other.u, {}, other.meta), bl = BY_ID[ores.bluelock.P[0].id];
+  app.innerHTML = `<div class="center view"><div class="invite glass">
+    <div class="pz pfav big"><img src="${A(bl.id)}" alt="" width="128" height="128"></div>
+    <span class="chip gold">Convite</span>
+    <h2 class="disp">${nome ? esc(nome) : "Seu amigo"} quer comparar o ego com você</h2>
+    <p class="muted">${nome ? esc(nome) : "Ele"} já fez o teste e saiu <b>${esc(MESTRE[ores.arq[0].id].arq)}</b>, parecido com ${esc(bl.nome)}. Faça o seu pra ver quanto vocês combinam.</p>
+    <div class="cta-row" style="justify-content:center"><button class="btn pri" id="ivgo">Fazer o teste e comparar</button><button class="btn sec" id="see">Ver o resultado ${nome ? "de " + esc(nome) : "dele"}</button></div>
+  </div></div>`;
+  app.querySelector("#ivgo").onclick = () => { try { localStorage.setItem(INV_KEY, JSON.stringify({ code, nome })); } catch (e) { } modeSheet(); };
+  app.querySelector("#see").onclick = () => showResult(ores, other.meta, true);
+  scrollTo(0, 0);
+}
+function routeCompare(h) {
+  let m = /^v-([0-9a-z]{27})(?:\.(.*))?$/.exec(h);
+  if (m) { startCompare(m[1], decName(m[2])); return true; }
+  m = /^c-([0-9a-z]{27})\.([0-9a-z]{27})(?:\.([^.]*))?(?:\.([^.]*))?$/.exec(h);
+  if (m) {
+    const a = decode("r-" + m[1]), b = decode("r-" + m[2]); if (!a || !b) return false;
+    const last = getLast(), mine = last && encode(last.res, last.meta).slice(2);
+    const A_ = { res: buildResult(a.u, {}, a.meta), meta: a.meta }, B_ = { res: buildResult(b.u, {}, b.meta), meta: b.meta };
+    if (mine === m[2]) compareView(B_, A_, decName(m[4]), decName(m[3]), true);
+    else compareView(A_, B_, decName(m[3]), decName(m[4]), mine === m[1]);
+    return true;
+  }
+  return false;
+}
+function compareView(A_, B_, nA, nB, aIsMe) {
+  S.inTest = false; S.res = null;
+  const ca = encode(A_.res, A_.meta).slice(2), cb = encode(B_.res, B_.meta).slice(2);
+  { const da = decode("r-" + ca), db = decode("r-" + cb); A_ = { res: buildResult(da.u, {}, da.meta), meta: da.meta, own: A_.res }; B_ = { res: buildResult(db.u, {}, db.meta), meta: db.meta }; }
+  setHash(`c-${ca}.${cb}.${encName(nA)}.${encName(nB)}`);
+  const la = aIsMe ? "Você" : (nA || "Pessoa 1"), lb = nB || (aIsMe ? "Seu amigo" : "Pessoa 2");
+  const a = A_.res.u, b = B_.res.u, c = comparePeople(a, b), lv = nivel(c.pct);
+  const blA = BY_ID[A_.res.bluelock.P[0].id], blB = BY_ID[B_.res.bluelock.P[0].id];
+  const verb = (n) => n === "Você" ? "Você é" : `${esc(n)} é`;
+  const col = (r, nome, cls) => `<div class="vcol ${cls}"><h3>${esc(nome)}</h3>
+    <dl><dt>Arquétipo</dt><dd>${esc(MESTRE[r.arq[0].id].arq)}</dd><dt>Blue Lock</dt><dd>${esc(BY_ID[r.bluelock.P[0].id].nome)}</dd>
+    <dt>New Gen</dt><dd>${esc(BY_ID[r.newgen.P[0].id].nome)}</dd><dt>Mestre ideal</dt><dd>${esc(BY_ID[r.ideal[0].id].nome)}</dd>
+    <dt>Posição</dt><dd>${esc(POSICOES.find(p => p.id === r.pos[0].id).nome)}</dd><dt>Tipo</dt><dd>${esc(GENIO[r.gen.tipo].nome)} (${r.gen.tipo === "genio" ? r.gen.pct : 100 - r.gen.pct}%)</dd></dl></div>`;
+  const R = 62, CC = 2 * Math.PI * R;
+  app.innerHTML = `<div class="res view cmpv">
+   <div class="lt" id="lt"><div class="wrap"><h1>Comparação</h1><div style="display:flex;gap:8px"><button class="ib" id="hm" aria-label="Início">${ICON.home}</button></div></div></div>
+   <div class="wrap">
+    <section class="vshero glass">
+     <div class="vsp"><div class="pz pfav big"><img src="${A(blA.id)}" alt="" width="128" height="128"></div><b>${esc(la)}</b><span class="muted">${esc(blA.nome)}</span></div>
+     <div class="vsmid"><svg viewBox="0 0 150 150" class="bigring"><circle cx="75" cy="75" r="${R}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"/>
+       <circle id="rg" cx="75" cy="75" r="${R}" fill="none" stroke="url(#gr)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${CC}" stroke-dashoffset="${CC}" transform="rotate(-90 75 75)"/>
+       <defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#2F6BFF"/><stop offset="1" stop-color="#3FD0FF"/></linearGradient></defs>
+       <text x="75" y="84" text-anchor="middle" class="rgt" id="rgt">0%</text></svg>
+      <h2 class="disp">${lv.t}</h2><p class="muted">${lv.s}</p></div>
+     <div class="vsp"><div class="pz pfav big"><img src="${A(blB.id)}" alt="" width="128" height="128"></div><b>${esc(lb)}</b><span class="muted">${esc(blB.nome)}</span></div>
+    </section>
+    ${c.dupla ? `<section class="card glass duo"><span class="chip gold">Dupla do Blue Lock</span>
+      <div class="duoimgs"><img src="${A(c.dupla.a)}" alt="" width="64" height="64"><img src="${A(c.dupla.b)}" alt="" width="64" height="64"></div>
+      <p>Vocês lembram <b>${esc(BY_ID[c.dupla.a].nome)}</b> e <b>${esc(BY_ID[c.dupla.b].nome)}</b>. ${esc(la)} seria ${esc(BY_ID[c.dupla.a].nome.split(" ").slice(-1)[0])} e ${esc(lb)} seria ${esc(BY_ID[c.dupla.b].nome.split(" ").slice(-1)[0])}.</p></section>` : ""}
+    <div class="vgrid">
+     <section class="card glass"><h3>Onde vocês se parecem</h3><ul class="vlist">${c.parecidos.length ? c.parecidos.map(k => `<li><b>${DIM[k].nome}</b>: os dois ficam no lado “${short((a[k] + b[k]) / 2, k)}”.</li>`).join("") : `<li>Vocês são bem diferentes em quase tudo.</li>`}</ul></section>
+     <section class="card glass"><h3>Onde vocês são diferentes</h3><ul class="vlist">${c.diferentes.length ? c.diferentes.map(k => { const hi = a[k] >= b[k]; return `<li><b>${DIM[k].nome}</b>: ${verb(hi ? la : lb)} mais ${DIM[k].uHi}, ${verb(hi ? lb : la).replace(/^Você/, "você")} mais ${DIM[k].uLo}.</li>`; }).join("") : `<li>Quase nenhuma diferença grande.</li>`}</ul></section>
+    </div>
+    <section class="card glass"><h3>Em campo</h3><div class="roles">${c.papeis.map(p => `<div class="role"><span class="muted">${p.titulo}</span><b>${p.gap < .3 ? "Os dois" : esc(p.q === "a" ? la : lb)}</b></div>`).join("")}</div></section>
+    <section class="vgrid">${col(A_.res, la, "ca")}${col(B_.res, lb, "cb")}</section>
+    <h2 class="sec-t">Perfis lado a lado</h2>
+    <section class="card glass"><div class="vleg"><span class="ka">${esc(la)}</span><span class="kb">${esc(lb)}</span></div><div class="bars">${DIMS.map(d => `<div class="bar ${d[0] === "P" ? "p" : "c"}"><div class="bl"><span>${DIM[d].lo}</span><b>${DIM[d].nome}</b><span>${DIM[d].hi}</span></div><div class="tr two"><i class="ma" style="left:${a[d] * 10}%"></i><i class="mb" style="left:${b[d] * 10}%"></i></div></div>`).join("")}</div></section>
+    <div class="actions"><button class="btn pri" id="cl">Copiar link da comparação</button>${aIsMe ? `<button class="btn sec" id="me">Ver meu resultado</button><button class="btn sec" id="other">Comparar com outro amigo</button>` : `<button class="btn sec" id="mine2">Fazer o meu teste</button>`}</div>
+   </div><footer class="foot">Projeto de fã, sem fins lucrativos. Blue Lock © Muneyuki Kaneshiro, Yusuke Nomura / Kodansha.</footer></div>`;
+  const rg = app.querySelector("#rg"), rgt = app.querySelector("#rgt"), t0 = performance.now();
+  const anim = now => { const k = Math.min(1, (now - t0) / 1100), e = 1 - Math.pow(1 - k, 3); rg.setAttribute("stroke-dashoffset", CC * (1 - e * c.pct / 100)); rgt.textContent = Math.round(e * c.pct) + "%"; if (k < 1) requestAnimationFrame(anim); };
+  requestAnimationFrame(anim); setTimeout(() => anim(performance.now() + 2000), 1300);
+  app.querySelector("#hm").onclick = home;
+  app.querySelector("#cl").onclick = async () => { try { await navigator.clipboard.writeText(location.href); toast("Link copiado!"); } catch (e) { toast("Não deu pra copiar aqui."); } };
+  app.querySelector("#me") && (app.querySelector("#me").onclick = () => { const l = getLast(); l ? showResult(l.res, l.meta) : showResult(A_.res, A_.meta); });
+  app.querySelector("#other") && (app.querySelector("#other").onclick = () => inviteSheet(A_.res, A_.meta));
+  app.querySelector("#mine2") && (app.querySelector("#mine2").onclick = () => { home(); modeSheet(); });
+  sound("end"); scrollTo(0, 0);
+}
+
 // ---------- início ----------
 (function boot() {
   const h = location.hash.slice(1);
+  if (routeCompare(h)) return;
   const d = h ? decode(h) : null;
   if (d) {
     const res = buildResult(d.u, Object.fromEntries(DIMS.map(k => [k, .8])), d.meta);
@@ -562,4 +692,4 @@ async function shareSheet() {
     showResult(res, d.meta, !mine);
   } else home();
 })();
-addEventListener("hashchange", () => { const d = decode(location.hash.slice(1)); if (d && (!S.res || encode(S.res, S.meta) !== location.hash.slice(1))) showResult(buildResult(d.u, {}, d.meta), d.meta, true); });
+addEventListener("hashchange", () => { if (routeCompare(location.hash.slice(1))) return; const d = decode(location.hash.slice(1)); if (d && (!S.res || encode(S.res, S.meta) !== location.hash.slice(1))) showResult(buildResult(d.u, {}, d.meta), d.meta, true); });

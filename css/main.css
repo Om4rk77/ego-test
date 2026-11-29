@@ -406,3 +406,56 @@ img{display:block;max-width:100%}
 .fgen{display:flex;flex-direction:column}
 .lbar+.tbarline{margin-bottom:14px}
 .exs button.hl{border-color:#FFC83D;box-shadow:0 0 0 3px rgba(255,200,61,.35)}
+/* perfil salvo na home */
+.pfcard{display:grid;grid-template-columns:auto 1fr auto;gap:14px 18px;align-items:center;padding:16px 18px;border-radius:var(--r2);margin-top:18px}
+.pfb{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+@media(max-width:760px){.pfcard{grid-template-columns:auto 1fr}.pfb{grid-column:1/-1;justify-content:stretch}}
+.pfav{width:84px;height:84px}
+.pfav img{width:100%;height:100%;object-fit:cover}
+.pfav.big{width:112px;height:112px;margin:0 auto}
+.pfi{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pfi .chip{width:fit-content}
+.pfi b.disp{font-size:28px;line-height:1}
+
+.pfb .btn{flex:1 1 auto}
+.ib svg{width:22px;height:22px}
+/* convite */
+.invite{max-width:520px;padding:28px 24px;border-radius:28px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;margin:0 16px}
+.invite h2{font-size:clamp(26px,6vw,36px);margin:0;line-height:1.05}
+.invite p{margin:0}
+.linkbox{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px dashed var(--line);font-size:13px;word-break:break-all;color:var(--ink2);user-select:all}
+.field{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:17px;margin:6px 0 4px}
+.field:focus{outline:2px solid #5B8CFF;outline-offset:1px}
+/* comparação */
+.vshero{display:grid;grid-template-columns:1fr 1.3fr 1fr;align-items:center;gap:16px;padding:24px;border-radius:28px;margin-top:14px;text-align:center}
+.vsp{display:flex;flex-direction:column;align-items:center;gap:6px}
+.vsp b{font-size:20px}
+.vsmid h2{font-size:clamp(28px,5vw,40px);margin:6px 0 4px}
+.vsmid p{margin:0}
+.bigring{width:min(170px,40vw);height:auto;display:block;margin:0 auto}
+.rgt{font:800 34px "Big Shoulders Display",system-ui;fill:#fff}
+.cmpv .card{padding:20px;border-radius:var(--r2);margin-top:16px}
+.cmpv .card h3{margin:0 0 10px}
+.duo{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center}
+.duo .chip{grid-column:1/-1;width:fit-content}
+.duo p{margin:0}
+.duoimgs{display:flex}
+.duoimgs img{width:64px;height:64px;border-radius:50%;border:3px solid rgba(255,255,255,.25)}
+.duoimgs img+img{margin-left:-16px}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vgrid>.card{margin-top:16px}
+.vlist{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.role{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:14px;background:rgba(255,255,255,.04)}
+.role b{font-size:18px}
+.vcol{padding:20px;border-radius:var(--r2);margin-top:16px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.vcol h3{margin:0 0 8px}
+.vcol.ca h3{color:#3FD0FF}.vcol.cb h3{color:#FFC83D}
+.vcol dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0}
+.vcol dt{color:var(--ink2);font-size:13px}.vcol dd{margin:0;font-weight:600}
+.vleg{display:flex;gap:16px;margin-bottom:10px;font-weight:700}
+.vleg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.vleg .ka::before{background:#3FD0FF}.vleg .kb::before{background:#FFC83D}
+.bar .tr.two i.ma{background:#3FD0FF}.bar .tr.two i.mb{background:#FFC83D}
+@media(max-width:700px){.vshero{grid-template-columns:1fr 1fr;padding:18px}.vsmid{grid-column:1/-1;order:-1}.vgrid{grid-template-columns:1fr}.roles{grid-template-columns:1fr 1fr}.pfav.big{width:92px;height:92px}}
+.cmpv .card{display:block}
