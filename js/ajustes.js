@@ -12,7 +12,7 @@ const AJUSTES = {
     bluelockP: ["b09_ryusei-shidou", "b23_oliver-aiku", "b02_meguru-bachira"],
     bluelockPFora: ["b18_nijiro-nanase"],
     genioTop: ["b14_ranze-kurona", "b09_ryusei-shidou", "b02_meguru-bachira"],
-    aprendizTop: ["b06_reo-mikage", "b13_yo-hiori", "n2_michael-kaiser"],
+    aprendizTop: ["b26_charles-chevalier", "b06_reo-mikage", "b13_yo-hiori"],
     genioPct: 60,
     arqAusente: "b17_ikki-niko",
   },
